@@ -10,6 +10,7 @@ This calculator only does force and energy calculations, as it assumes that the 
 From the perspective of ASE, this behaves like any other calculator. It will return energy and forces, and will only calculate these anew if it detects the positions of the atoms, or the cell parameters, have changed.
 
 ##Quickstart
+
 `from CP2KD import CP2K, CP2KSECTIONS
 ...
 calc = CP2K(atoms=image,

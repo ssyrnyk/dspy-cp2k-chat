@@ -1,6 +1,8 @@
 # ASE-CP2K filedriver
 
-A small wrapper and calculator for CP2K for ASE. 
+A small wrapper and calculator for CP2K for ASE. The calculator included in ASE relies on hardcoded expectations for outputs from CP2K_Shell - which is bad practice as the output from both CP2K_Shell and CP2K are intended for humans to view, and can change fluidly with one version to the next. This wrapper tries to avoid that by instead parsing Cp2K's stdout, and thus avoid the confusing and infuriating debug process, and instead allows one to manually view the output from Cp2k, and thus determine why it may or may not work.
+
+This calculator only does force and energy calculations, as it assumes that the molecular dynamics, NEB, or geometry optimization will be done by ASE. 
 
 ## Getting started
 

@@ -9,17 +9,16 @@ This calculator only does force and energy calculations, as it assumes that the 
 
 From the perspective of ASE, this behaves like any other calculator. It will return energy and forces, and will only calculate these anew if it detects the positions of the atoms, or the cell parameters, have changed.
 
-##Quickstart
+## Quickstart
 
-`from CP2KD import CP2K, CP2KSECTIONS
+``from CP2KD import CP2K, CP2KSECTIONS
 ...
 calc = CP2K(atoms=image,
                 kinds=['kinds section'...],
                 multiplicity="1",binary=['mpirun','-n','16','cp2k.popt'],
                 charge="-1", moreoptions...
                           )
-image.set_calculator(calc)
-`
+image.set_calculator(calc)``
 ## Authors and acknowledgment
 This driver relies on the cp2k-output-parser project to do some reading and interpretation of the output files made by CP2K. It also depends on CP2K itself. Finally, this driver is meant to be used with ASE.
 

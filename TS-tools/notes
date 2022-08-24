@@ -1,0 +1,2 @@
+this will take a ASE traj file, and extract the highest energy image of the last iteration, and use it as a guess for the transition state
+

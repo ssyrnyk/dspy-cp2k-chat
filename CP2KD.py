@@ -19,8 +19,24 @@ from ase.units import Rydberg
 import os
 import random
 from cp2k_tools.cp2k_output_tools import parse_iter
+from ase.calculators.genericfileio import BaseProfile
 from ase.calculators.calculator import (Calculator, all_changes, Parameters,
                                         CalculatorSetupError, FileIOCalculator)
+
+class cp2kprofile(BaseProfile):
+    configvars = {'pp_paths'}
+
+    def __init__(self, command, **kwargs):
+        super().__init__(command, **kwargs)
+
+    def version(self):
+        argv = [*self._split_command, '--version']
+        return check_output(argv, encoding='ascii').strip()
+
+    def get_calculator_command(self, inputfile):
+        return [str(inputfile)]
+
+
 
 class CP2K(FileIOCalculator):
     """My own ASE-Calculator for CP2K that does not rely on the strange
@@ -84,24 +100,14 @@ class CP2K(FileIOCalculator):
     cp2ktemplate = ""
     results = {}
     CP2Kworker = None
-    def _generateTopology(self,atoms):
-        self.results = {'energy':0.0,'forces':np.zeros(shape=(len(atoms), 3))}
-        self._natoms = len(atoms)
-        self.atoms = atoms
-        pbc = atoms.pbc
-        self._default_parameters['cell_periodic'] = ""
-        self._default_parameters['abc'] = ""
-        for i,u in enumerate(['X',"Y",'Z']):
-            if pbc[i]:
-                self._default_parameters['cell_periodic'] +=u
-            self._default_parameters['abc'] += str(sum(atoms.cell[i]))+" "
-
+    
     def __init__(self, restart=None,
                  ignore_bad_restart_file=Calculator._deprecated,
-                 label='CP2KD', atoms=None, command=None,binary=["cp2k"],
+                 label='CP2KD', atoms=None, cmd=None,binary=["cp2k"],
                  debug=False, **kwargs):
         
         self._default_parameters = dict(
+        xtb=False,
         auto_write=False,
         basis_set='DZVP-MOLOPT-SR-GTH',
         basis_set_file_name='BASIS_MOLOPT',
@@ -141,28 +147,22 @@ class CP2K(FileIOCalculator):
         kindsection = "",
         kinds=[],
         calc_id="0",
-        print_level='MEDIUM',
-        wkdir = os.getcwd()+"/cp2k_tmp"+str(self._id)
-        ) #end dict
+        print_level='MEDIUM')
         
         """Construct CP2K-calculator object."""
         self._debug = debug
         self.label = "CP2KD"
-        self.parameters = None        
+        self.parameters = None
+        self.results = {'energy':0.0,'forces':np.zeros(shape=(len(atoms), 3))}
+        
+        self.atoms = None
+        
         self.binary = binary
         self._id = str(random.randint(1,1000))
-        if 'wkdir' in kwargs.keys():
-            self._wkdir = kwargs['wkdir']
-        else:
-            self._wkdir = self._default_parameters['wkdir']
-        try:
-            os.mkdir(self._wkdir)
-        except FileExistsError as fe:
-            print(fe)
-            print("cp2k_tmp",self._id,"exists, making newd")
-            self._id = str(random.randint(1,1000))
-            self._wkdir = os.getcwd()+"/cp2k_tmp"+self._id
-            os.mkdir(self._wkdir)
+        self._wkdir = os.getcwd()+"/cp2k_tmp"+self._id
+        self._natoms = len(atoms)
+        os.mkdir(self._wkdir)
+        
         print("scratch directory:",self._wkdir)
         
         if restart is not None:
@@ -170,21 +170,36 @@ class CP2K(FileIOCalculator):
                 self._default_parameters['inp'] = f.read()
             return #dont do any further processing since everything is written...
         # Several places are check to determine self.command
-        if command is not None:
-            self.command = command
+        if cmd is not None:
+            self.cmd = cmd
         else:
-            self.command = self.binary+[self._wkdir+"/cp2k.inp"]  # default
+            self.cmd = self.binary+[self._wkdir+"/cp2k.inp"]  # default
         #sanity check for mandatory needed stuff
         if "cp2kinp" not in kwargs.keys():
-            with open("template.inp",'r') as f:
-                self.cp2ktemplate = f.read()
-        
+            if "xtb" in kwargs.keys():
+                if kwargs['xtb']:
+                    with open("template_xtb.inp",'r') as f:
+                        self.cp2ktemplate = f.read()
+            else:
+                with open("template.inp",'r') as f:
+                    self.cp2ktemplate = f.read()
+
         if "kinds" not in kwargs.keys():
             raise ValueError("Must supply a list of strings representing KIND for each element!","use the kinds= keywords")
         else:
             self._default_parameters['kindsection'] = ""
             for kind in kwargs['kinds']:
                 self._default_parameters['kindsection'] += kind        
+        #generating topology, charge data from atoms
+        self._default_parameters['charge'] = str(int(sum(atoms.get_initial_charges())))
+        pbc = atoms.get_pbc()
+        self._default_parameters['cell_periodic'] = ""
+        self._default_parameters['abc'] = ""
+        for i,u in enumerate(['X',"Y",'Z']):
+            if pbc[i]:
+                self._default_parameters['cell_periodic'] +=u
+            self._default_parameters['abc'] += str(sum(atoms.cell[i]))+" "
+        
         
         #filling in kwargs
         for key in kwargs:
@@ -196,9 +211,11 @@ class CP2K(FileIOCalculator):
                 self._default_parameters[key] = kwargs[key]
         self._default_parameters['coord_file_name'] = self._wkdir+"/cp2k.xyz"
         self._default_parameters['calc_id'] = str(self._id)
-        self._generateTopology(atoms)
-        super().__init__(label=label, atoms=atoms, **kwargs)
-
+        self.cmd = " ".join(self.cmd)
+        print(self.cmd)
+        self.profile=cp2kprofile(command=self.cmd)
+        self.command = self.cmd
+        super().__init__(label=label, atoms=atoms,profile=self.profile, **kwargs)
     def read(self,outputfile,**kwargs):
         #print(outputfile,kwargs)
         'Read atoms, parameters and calculated results from restart files.'
@@ -211,7 +228,7 @@ class CP2K(FileIOCalculator):
             if 'energies' in result.keys():
                 self.results.update({'energy':result['energies']['total force_eval']})
             if 'forces' in result.keys():
-                forcearray = np.zeros(shape=(self._natoms,3 ))
+                forcearray = np.zeros(shape=(self._natoms,3 ) )
                 for i,atom in enumerate(result['forces']['atomic']['per_atom']):
                     forcearray[i][0] = atom['x']
                     forcearray[i][1] = atom['y']
@@ -226,7 +243,6 @@ class CP2K(FileIOCalculator):
         msg = '"%s" is not a known keyword for the CP2K calculator. ' \
               'To access all features of CP2K by means of an input ' \
               'template, consider using the "inp" keyword instead.'
-        #self._generateTopology(super())
         for key in kwargs:
             if key not in self._default_parameters:
                 raise CalculatorSetupError(msg % key)
@@ -234,6 +250,7 @@ class CP2K(FileIOCalculator):
         if changed_parameters:
             self.reset()
     def prepInputFile(self,text):
+        
         for p in self.params:
             key = p.lower().replace("{{","")
             key = key.replace("}}","")
@@ -250,9 +267,10 @@ class CP2K(FileIOCalculator):
         def spawnCP2K():
             print("launching CP2K worker using",self._wkdir+"/cp2k.inp","for input and",self._wkdir+"/cp2k.out-001"," for output")
             #print(self.command)
+            cmd = self.cmd.split(" ")
             with open(self._wkdir+"/cp2k.out-001",'w') as of:
                 with open(self._wkdir+"/cp2k.stde",'w') as ef:
-                    self.CP2Kworker = subprocess.run(self.command,stdout=of,stderr=ef) #this may be a bad idea to leave it as PIPE
+                    self.CP2Kworker = subprocess.run(cmd,stdout=of,stderr=ef) #this may be a bad idea to leave it as PIPE
                         #if stdout is too big, it *will* hang or crash!
             if self.CP2Kworker.returncode != 0:
                 print("\n\n! An error has occured - inspect",self._wkdir+"/cp2k.stde and /cp2k.out-001","for further details!\n\n")
@@ -262,7 +280,6 @@ class CP2K(FileIOCalculator):
             else:
                 pass
                 #print("done!")
-        
         p = self.prepInputFile(self.cp2ktemplate)
         atoms.write(self._wkdir+"/cp2k.xyz")
         with open(self._wkdir+"/cp2k.inp",'w') as inf:
@@ -314,6 +331,39 @@ class CP2KSECTIONS():
         BASIS_SET DZVP-MOLOPT-SR-GTH-q7
     &END KIND
     """,
+    'Al':"""
+    &KIND Al
+      ELEMENT Al
+      POTENTIAL GTH-PBE-q3
+      BASIS_SET DZVP-MOLOPT-SR-GTH-q3
+    &END KIND
+    """,
+   'In':"""
+    &KIND In
+      ELEMENT In 
+      POTENTIAL GTH-PBE-q13
+      BASIS_SET DZVP-MOLOPT-SR-GTH-q13
+    &END KIND
+    """,
+    'B':"""
+    &KIND B 
+      ELEMENT B
+      POTENTIAL GTH-PBE-q3
+      BASIS_SET DZVP-MOLOPT-SR-GTH-q3
+    &END KIND
+    """,
+    'P':"""
+    &KIND P
+      POTENTIAL GTH-PBE-q5
+      BASIS_SET DZVP-MOLOPT-SR-GTH-q5
+    &END KIND
+    """,
+    'As':"""
+    &KIND As
+      BASIS_SET ORB DZVP-MOLOPT-SR-GTH-q5
+      POTENTIAL GTH-PBE-q5
+    &END KIND
+   """,
     'GaPlus':"""
     &KIND GaPlus
       ELEMENT Ga

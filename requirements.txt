@@ -1,0 +1,13 @@
+ase
+click==8.2.1
+matplotlib
+networkx
+numpy>=2.0.0
+pandas==2.3.0
+pint==0.24.4
+pybel==0.15.5
+pysmiles==2.0.0
+pytest==8.3.5
+regex==2024.11.6
+rich==14.0.0
+ruamel.base==1.0.0

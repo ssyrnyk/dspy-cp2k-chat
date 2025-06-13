@@ -233,6 +233,8 @@ class CP2K(FileIOCalculator):
                     forcearray[i][0] = atom['x']
                     forcearray[i][1] = atom['y']
                     forcearray[i][2] = atom['z']
+                if self.xtb:
+                    forcearray *=-1 #for some reason xtb calculations report forces positively...
                 self.results.update({'forces':forcearray})
     def write(self,inputfile):
         with open(self._wkdir+"/cp2k.inp",'w') as f:

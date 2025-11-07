@@ -8,7 +8,6 @@ Example program to use CP2KD.py
 """
 
 from ase import io
-from ase import io
 import os
 from ase.neb import NEB
 from ase.mep.dyneb import DyNEB
@@ -25,12 +24,42 @@ from ase.io import read,write
 #testconfig.check_calculators()
 helpers = CP2KSECTIONS()
 NIMAGES = 7
+helpers = CP2KSECTIONS()
 USEPREBEAD = False
-if os.path.isfile(os.getcwd()+"/A2B.traj"):
-    print("restarting from traj")
-    images = io.read(os.getcwd()+"/A2B.traj@-0:")
-    images = images[len(images)-NIMAGES:]
-    print("traj file found, restarting!",len(images),"images in restart file")
+
+traj_path = os.path.join(os.getcwd(), "A2B.traj")
+
+if os.path.isfile(traj_path) and os.path.getsize(traj_path) > 0:
+    print("Found A2B.traj, checking contents...")
+
+    try:
+        images = io.read(traj_path + "@-0:")
+        if len(images) == 0:
+            print("A2B.traj is empty or unreadable, starting from scratch.")
+            raise ValueError("Empty traj file")
+        images = images[-NIMAGES:]
+        print(f"Restarting from traj with {len(images)} images.")
+    except Exception as e:
+        print(f"Error reading A2B.traj ({e}), starting from scratch.")
+        images = None
+else:
+    print("No valid A2B.traj file found, starting from scratch.")
+    images = None
+
+# Fallback if images could not be loaded
+if images is None:
+    if USEPREBEAD:
+        image_list = glob.glob("IM*alum*.xyz")
+        image_list.sort()
+        images = [io.read(img) for img in image_list]
+        neb = NEB(images, climb=True)
+    else:
+        initial = io.read('start.xyz')
+        final = io.read('end.xyz')
+        images = [initial] + [initial.copy() for i in range(NIMAGES - 2)] + [final]
+        neb = NEB(images, climb=False)
+        neb.interpolate()
+
 else:
     if USEPREBEAD:
         image_list = glob.glob("IM*alum*.xyz")
@@ -96,6 +125,6 @@ neb = NEB(images,climb=False)
 optimizer = MDMin(neb, trajectory='A2B.traj') #mdmin is an optimizer that uses
 #use Newtonian dynamics with added friction, to converge to an energy minimum. It is apparently more robust for CI-NEB
 optimizer.run(fmax=0.1)
-#Rerun after converging to 0.1, to 
+#Rerun after converging to 0.1, with climbing turned on to improve robustness
 neb.climb=True
 optimizer.run(fmax=0.067)

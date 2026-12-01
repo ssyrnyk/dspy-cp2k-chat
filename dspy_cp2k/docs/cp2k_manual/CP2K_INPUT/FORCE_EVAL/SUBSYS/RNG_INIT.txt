@@ -1,0 +1,21 @@
+# RNG_INIT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/RNG_INIT.html
+
+RNG_INIT
+Information to initialize the parallel random number generator streams
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+string
+Repeatable:
+yes
+Value must be double-quoted if followed by inline comments.
+Usage:
+{RNG
+record
+string}
+Description:
+Specify an initial RNG stream record

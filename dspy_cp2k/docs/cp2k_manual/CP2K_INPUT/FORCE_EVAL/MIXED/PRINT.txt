@@ -1,0 +1,8 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/PRINT.html
+
+PRINT
+Section of possible print options in MIXED env.
+Subsections
+DIPOLE
+PROGRAM_RUN_INFO

@@ -1,0 +1,59 @@
+# RS_PW_TRANSFER — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/RS_PW_TRANSFER.html
+
+RS_PW_TRANSFER
+Describes how to benchmark the rs_pw_transfer routines.
+Subsections
+RS_GRID
+Keywords
+GRID
+HALO_SIZE
+N_LOOP
+RS2PW
+Keyword descriptions
+GRID
+🔗
+Type:
+integer[3]
+Default:
+128 128 128
+Usage:
+GRID_DIMENSIONS
+128
+128
+128
+Description:
+Specify the number of grid points (not all grid points are allowed)
+HALO_SIZE
+🔗
+Type:
+integer
+Default:
+17
+Usage:
+HALO_SIZE
+17
+Description:
+number of grid points of the halo
+N_LOOP
+🔗
+Type:
+integer
+Default:
+10
+Usage:
+N_LOOP
+100
+Description:
+Number of rs_pw_transfers being timed
+RS2PW
+🔗
+Type:
+logical
+Default:
+T
+Usage:
+rs2pw
+TRUE
+Description:
+should the direction be rs2pw (pw2rs otherwise)

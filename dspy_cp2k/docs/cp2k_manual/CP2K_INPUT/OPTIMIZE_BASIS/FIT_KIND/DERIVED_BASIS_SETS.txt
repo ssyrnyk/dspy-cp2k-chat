@@ -1,0 +1,56 @@
+# DERIVED_BASIS_SETS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND/DERIVED_BASIS_SETS.html
+
+DERIVED_BASIS_SETS
+Section can be repeated.
+This section can be used to create subsets of a basis which will be fitted at the same time. This is especially useful if connected bsis sets e.g. TZVP, DZVP, SZV should be fitted.
+Keywords
+BASIS_SET_NAME
+REFERENCE_SET
+REMOVE_CONTRACTION
+REMOVE_SET
+Keyword descriptions
+BASIS_SET_NAME
+🔗
+Type:
+string
+Usage:
+BASIS_SET_NAME
+{word}
+Description:
+Defines the name of the derived basis set, which will be automatically generated otherwise.
+REFERENCE_SET
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+REFERENCE_SET
+INTEGER
+Description:
+Specifies the reference basis ID which is used as template to create the new set. The original basis has ID 0. All following sets are counted in order as specified in the Input. The descriptors always assume the structure of the input basis set.
+REMOVE_CONTRACTION
+🔗
+Type:
+integer[3]
+Repeatable:
+yes
+Usage:
+REMOVE_CONTRACTION
+SET
+L
+ICONTRACTION
+Description:
+Can be used to remove a contraction from the reference basis set. The contraction is speciefied by set number, angular momentum and number of contraction. The descriptors always assume the structure of the input basis set.
+REMOVE_SET
+🔗
+Type:
+integer
+Repeatable:
+yes
+Usage:
+REMOVE_SET
+SET
+Description:
+Can be used to remove a set from the reference basis set.

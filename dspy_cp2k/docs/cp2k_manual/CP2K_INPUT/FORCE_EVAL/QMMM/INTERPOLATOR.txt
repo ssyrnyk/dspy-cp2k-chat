@@ -1,0 +1,114 @@
+# INTERPOLATOR — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/INTERPOLATOR.html
+
+INTERPOLATOR
+kind of interpolation used between the multigrids
+Subsections
+CONV_INFO
+SPL_COEFFS
+Keywords
+AINT_PRECOND
+EPS_R
+EPS_X
+KIND
+MAX_ITER
+PRECOND
+SAFE_COMPUTATION
+Keyword descriptions
+AINT_PRECOND
+🔗
+Type:
+enum
+Default:
+SPL3_NOPBC_AINT1
+Usage:
+aint_precond
+copy
+Description:
+the approximate inverse to use to get the starting point for the linear solver of the spline3 methods
+Valid values:
+COPY
+SPL3_NOPBC_AINT1
+SPL3_NOPBC_PRECOND1
+SPL3_NOPBC_AINT2
+SPL3_NOPBC_PRECOND2
+SPL3_NOPBC_PRECOND3
+EPS_R
+🔗
+Type:
+real
+Default:
+1.00000000E-010
+Usage:
+eps_r
+1.e-15
+Description:
+accuracy on the residual for spline3 the interpolators
+EPS_X
+🔗
+Type:
+real
+Default:
+1.00000000E-010
+Usage:
+eps_x
+1.e-15
+Description:
+accuracy on the solution for spline3 the interpolators
+KIND
+🔗
+Type:
+enum
+Default:
+SPLINE3_NOPBC
+Usage:
+kind
+spline3
+Description:
+the interpolator to use
+Valid values:
+SPLINE3_NOPBC
+MAX_ITER
+🔗
+Type:
+integer
+Default:
+100
+Aliases:
+MAXITER
+Usage:
+max_iter
+200
+Description:
+the maximum number of iterations
+PRECOND
+🔗
+Type:
+enum
+Default:
+SPL3_NOPBC_PRECOND3
+Usage:
+precond
+copy
+Description:
+The preconditioner used for the linear solver of the spline3 methods
+Valid values:
+COPY
+SPL3_NOPBC_AINT1
+SPL3_NOPBC_PRECOND1
+SPL3_NOPBC_AINT2
+SPL3_NOPBC_PRECOND2
+SPL3_NOPBC_PRECOND3
+SAFE_COMPUTATION
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+safe_computation
+OFF
+Description:
+if a non unrolled calculation is to be performed in parallel

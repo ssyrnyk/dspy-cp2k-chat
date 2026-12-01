@@ -1,0 +1,109 @@
+# PW_TRANSFER — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/PW_TRANSFER.html
+
+PW_TRANSFER
+Section can be repeated.
+Benchmark and test the pw_transfer routines.
+Keywords
+DEBUG
+GRID
+N_LOOP
+PW_GRID
+PW_GRID_BLOCKED
+PW_GRID_LAYOUT
+PW_GRID_LAYOUT_ALL
+Keyword descriptions
+DEBUG
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+DEBUG
+Description:
+Do the FFT in debug mode in all cases
+GRID
+🔗
+Type:
+integer[3]
+Default:
+128 128 128
+Usage:
+GRID_DIMENSIONS
+128
+128
+128
+Description:
+Specify the number of grid points (not all grid points are allowed)
+N_LOOP
+🔗
+Type:
+integer
+Default:
+100
+Usage:
+N_LOOP
+100
+Description:
+Number of pw_transfers (backward&forward) being timed
+PW_GRID
+🔗
+Type:
+enum
+Default:
+NS-FULLSPACE
+Usage:
+PW_GRID
+NS-FULLSPACE
+Description:
+What kind of PW_GRID should be employed
+Valid values:
+SPHERICAL
+not tested
+NS-FULLSPACE
+tested
+NS-HALFSPACE
+not tested
+PW_GRID_BLOCKED
+🔗
+Type:
+enum
+Default:
+FALSE
+Usage:
+PW_GRID_BLOCKED
+FREE
+Description:
+Expert use only, leave the default… Can be used to set the distribution in g-space for the pw grids and their FFT.
+Valid values:
+FREE
+CP2K will select the optimal value
+TRUE
+blocked
+FALSE
+not blocked
+PW_GRID_LAYOUT
+🔗
+Type:
+integer[2]
+Default:
+-1 -1
+Usage:
+PW_GRID_LAYOUT
+Description:
+Expert use only, leave the default… Can be used to set the distribution for ray-distributed FFT.
+PW_GRID_LAYOUT_ALL
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+PW_GRID_LAYOUT_ALL
+Description:
+loop overal all PW_GRID_LAYOUTs that are compatible with a given number of CPUs

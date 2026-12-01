@@ -1,0 +1,25 @@
+# STAGING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/STAGING.html
+
+STAGING
+The section that controls the staging transformation
+Keywords
+J
+Q_END
+Keyword descriptions
+J
+🔗
+Type:
+integer
+Default:
+2
+Description:
+Value of the j parameter for the staging transformation
+Q_END
+🔗
+Type:
+integer
+Default:
+2
+Description:
+Value of the nose-hoover mass for the endbead (Q_end)

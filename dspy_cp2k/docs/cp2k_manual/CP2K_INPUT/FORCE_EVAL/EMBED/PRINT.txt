@@ -1,0 +1,7 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EMBED/PRINT.html
+
+PRINT
+Section of possible print options in EMBED env.
+Subsections
+PROGRAM_RUN_INFO

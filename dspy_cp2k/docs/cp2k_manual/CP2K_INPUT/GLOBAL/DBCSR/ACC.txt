@@ -1,0 +1,83 @@
+# ACC — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/DBCSR/ACC.html
+
+ACC
+Configuration options for the ACC-Driver.
+Keywords
+AVOID_AFTER_BUSY
+BINNING_BINSIZE
+BINNING_NBINS
+MIN_FLOP_PROCESS
+MIN_FLOP_SORT
+PROCESS_INHOMOGENOUS
+STACK_SORT
+THREAD_BUFFERS
+Keyword descriptions
+AVOID_AFTER_BUSY
+🔗
+Type:
+logical
+Default:
+F
+Description:
+If enabled, stacks are not processed by the acc-driver after it has signaled congestion during a round of flushing. For the next round of flusing the driver is used again.
+BINNING_BINSIZE
+🔗
+Type:
+integer
+Default:
+16
+Description:
+Size of bins used when ordering the stacks with the binning-scheme.
+BINNING_NBINS
+🔗
+Type:
+integer
+Default:
+4096
+Description:
+Number of bins used when ordering the stacks with the binning-scheme.
+MIN_FLOP_PROCESS
+🔗
+Type:
+integer
+Default:
+0
+Description:
+Only process stacks with more than the given number of floating-point operations per stack-entry (2
+m
+n*k).
+MIN_FLOP_SORT
+🔗
+Type:
+integer
+Default:
+4000
+Description:
+Only sort stacks with more than the given number of floating-point operations per stack-entry (2
+m
+n*k). Alternatively, the stacks are roughly ordered through a binning-scheme by Peter Messmer. (Depends on ACC%STACK_SORT)
+PROCESS_INHOMOGENOUS
+🔗
+Type:
+logical
+Default:
+T
+Description:
+If enabled, inhomogenous stacks are also processed by the acc driver.
+STACK_SORT
+🔗
+Type:
+logical
+Default:
+T
+Description:
+Sort multiplication stacks according to C-access.
+THREAD_BUFFERS
+🔗
+Type:
+integer
+Default:
+8
+Description:
+Number of transfer-buffers associated with each thread and corresponding stream.

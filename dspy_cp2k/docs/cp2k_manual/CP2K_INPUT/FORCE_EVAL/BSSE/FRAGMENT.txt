@@ -1,0 +1,23 @@
+# FRAGMENT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE/FRAGMENT.html
+
+FRAGMENT
+Section can be repeated.
+Specify the atom number belonging to this fragment.
+Keywords
+LIST
+Keyword descriptions
+LIST
+🔗
+Type:
+integer[ ]
+Repeatable:
+yes
+Usage:
+LIST
+{integer}
+{integer}
+..
+{integer}
+Description:
+Specifies a list of atoms.

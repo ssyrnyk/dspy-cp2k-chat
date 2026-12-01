@@ -1,0 +1,10 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/PRINT.html
+
+PRINT
+Section can be repeated.
+Controls the printing properties during a global optimization run
+Subsections
+COMMUNICATION_LOG
+MASTER_RUN_INFO
+WORKER_RUN_INFO

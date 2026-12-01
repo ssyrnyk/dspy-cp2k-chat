@@ -1,0 +1,81 @@
+# MSST — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/MSST.html
+
+MSST
+Parameters for Multi-Scale Shock Technique (MSST) which simulate the effect of a steady planar shock on a unit cell. Reed et. al. Physical Review Letters 90, 235503 (2003).
+Keywords
+CMASS
+ENERGY
+GAMMA
+PRESSURE
+VOLUME
+VSHOCK
+Keyword descriptions
+CMASS
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [m_e]
+Usage:
+CMASS
+real
+Description:
+Effective cell mass
+ENERGY
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [hartree]
+Usage:
+ENERGY
+real
+Description:
+Initial energy
+GAMMA
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [fs^-1]
+Usage:
+GAMMA
+real
+Description:
+Damping coefficient for cell volume
+PRESSURE
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [bar]
+Usage:
+PRESSURE
+real
+Description:
+Initial pressure
+VOLUME
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [angstrom^3]
+Usage:
+VOLUME
+real
+Description:
+Initial volume
+VSHOCK
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [s^-1*m]
+Aliases:
+V_SHOCK
+Usage:
+VSHOCK
+real
+Description:
+Velocity shock

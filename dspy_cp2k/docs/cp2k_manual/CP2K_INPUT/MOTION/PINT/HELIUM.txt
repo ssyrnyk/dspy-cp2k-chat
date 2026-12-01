@@ -1,0 +1,256 @@
+# HELIUM — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/HELIUM.html
+
+HELIUM
+The section that controls optional helium solvent environment (highly experimental, not for general use yet)
+Subsections
+AVERAGES
+CEPERLEY
+COORD
+FORCE
+NNP
+PERM
+PRINT
+RDF
+RHO
+RNG_STATE
+WORM
+Keywords
+SECTION_PARAMETERS
+CELL_SHAPE
+CELL_SIZE
+COORD_INIT_TEMP
+DENSITY
+DROPLET_RADIUS
+GET_FORCES
+HELIUM_ONLY
+INTERACTION_POT_SCAN
+NATOMS
+NBEADS
+NUM_ENV
+N_INNER
+N_OUTER
+PERIODIC
+POTENTIAL_FILE_NAME
+PRESAMPLE
+RNG_SEED
+SAMPLING_METHOD
+SOLUTE_INTERACTION
+SOLUTE_RADIUS
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+silent
+Description:
+Whether or not to actually use this section
+CELL_SHAPE
+🔗
+Type:
+enum
+Default:
+CUBE
+Usage:
+CELL_SHAPE
+(CUBE|OCTAHEDRON)
+Description:
+PBC unit cell shape for helium
+Valid values:
+CUBE
+OCTAHEDRON
+CELL_SIZE
+🔗
+Type:
+real
+Default:
+[angstrom]
+Description:
+PBC unit cell size (NOTE 1: density, number of atoms and volume are interdependent - give only two of them; NOTE 2: for small cell sizes specify NATOMS instead)
+COORD_INIT_TEMP
+🔗
+Type:
+real
+Default:
+3.00000000E+002 [K]
+Description:
+Temperature for thermal gaussian initialization of the helium. Negative values correspond to a hot start.
+DENSITY
+🔗
+Type:
+real
+Default:
+2.18600000E-002 [angstrom^-3]
+Description:
+trial density of helium for determining the helium box size
+DROPLET_RADIUS
+🔗
+Type:
+real
+Default:
+9.51298235E+307 [angstrom]
+Description:
+Reject a move if any of the new positions does not lie within  this range from the center of gravity
+GET_FORCES
+🔗
+Type:
+enum
+Default:
+AVERAGE
+Usage:
+GET_FORCES
+(AVERAGE|LAST)
+Description:
+Get average MC forces or last MC forces to propagate MD
+Valid values:
+AVERAGE
+LAST
+HELIUM_ONLY
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Simulate helium solvent only, disregard solute entirely
+INTERACTION_POT_SCAN
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Scan solute-helium interaction potential, cubefile parameters set in subsection RHO
+NATOMS
+🔗
+Type:
+integer
+Default:
+64
+Description:
+Number of helium atoms
+NBEADS
+🔗
+Type:
+integer
+Default:
+25
+Description:
+Number of helium path integral beads
+NUM_ENV
+🔗
+Type:
+integer
+Default:
+1
+Description:
+Number of independent helium environments
+N_INNER
+🔗
+Type:
+integer
+Default:
+6600
+Aliases:
+INOROT
+Description:
+Number of MC iterations at the same time slice(s) (number of inner MC loop iterations)
+N_OUTER
+🔗
+Type:
+integer
+Default:
+300
+Aliases:
+IROT
+Description:
+how often to reselect the time slice(s) to work on (number of outer MC loop iterations)
+PERIODIC
+🔗
+Type:
+logical
+Default:
+F
+Description:
+Use periodic boundary conditions for helium
+POTENTIAL_FILE_NAME
+🔗
+Type:
+string
+Default:
+HELIUM.POT
+Value must be double-quoted if followed by inline comments.
+Description:
+Name of the Helium interaction potential file
+PRESAMPLE
+🔗
+Type:
+logical
+Default:
+F
+Description:
+Presample He coordinates before first PIMD step
+RNG_SEED
+🔗
+Type:
+integer
+Default:
+12345
+Usage:
+RNG_SEED
+<INTEGER>
+Description:
+Initial seed for the (pseudo)random number generator that controls helium coordinate generation and propagation.
+SAMPLING_METHOD
+🔗
+Type:
+enum
+Default:
+CEPERLEY
+Usage:
+SAMPLING_METHOD
+(CEPERLEY|WORM)
+Description:
+Choose between Ceperley or the worm algorithm
+Valid values:
+CEPERLEY
+WORM
+SOLUTE_INTERACTION
+🔗
+Type:
+enum
+Default:
+NONE
+Usage:
+SOLUTE_INTERACTION
+(NONE
+|
+MWATER
+|
+NNP)
+Description:
+Interaction potential between helium and the solute
+Valid values:
+NONE
+No interaction with solute
+MWATER
+Test interaction with wrong Water
+NNP
+Interaction with NNP
+SOLUTE_RADIUS
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [angstrom]
+Description:
+Radius of the solute molecule for prevention of coordinate collision during initialization

@@ -1,0 +1,47 @@
+# PILE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/PILE.html
+
+PILE
+References:
+Ceriotti2010
+Controls the PI Langevin Equation thermostat. Needs the exact harmonic integrator. May lead to unphysical motions if constraint e.g. FIXED_ATOMS, is applied. RESTART_HELIUM section has to be .FALSE. when restarting the PIGLET job.
+Subsections
+RNG_INIT
+Keywords
+LAMBDA
+TAU
+THERMOSTAT_ENERGY
+Keyword descriptions
+LAMBDA
+🔗
+Type:
+real
+Default:
+5.00000000E-001
+Usage:
+LAMBDA
+{real}
+Description:
+Scaling of friction to mode coupling
+TAU
+🔗
+Type:
+real
+Default:
+2.41888433E+001 [fs]
+Usage:
+TAU
+{real}
+Description:
+Time constant for centroid motion. If zero or negative the centroid is not thermostated.
+THERMOSTAT_ENERGY
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+THERMOSTAT_ENERGY
+{real}
+Description:
+Thermostat energy for conserved quantity. Only useful in restart files.

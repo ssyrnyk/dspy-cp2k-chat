@@ -1,0 +1,225 @@
+# DBM — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/DBM.html
+
+DBM
+Section can be repeated.
+Benchmark and test the dbm routines
+Keywords
+ALPHA
+ALWAYS_CHECKSUM
+ASPARSITY
+BETA
+BSPARSITY
+BS_K
+BS_M
+BS_N
+CSPARSITY
+FILTER_EPS
+K
+KEEPSPARSE
+M
+N
+N_LOOP
+TRANSA
+TRANSB
+Keyword descriptions
+ALPHA
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+ALPHA
+2.0
+Description:
+Multiplication factor
+ALWAYS_CHECKSUM
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+ALWAYS_CHECKSUM
+Description:
+perform a checksum after each multiplication
+ASPARSITY
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+ASPARSITY
+70
+Description:
+Sparsity of A matrix
+BETA
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+BETA
+1.0
+Description:
+Product premultiplication factor
+BSPARSITY
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+BSPARSITY
+80
+Description:
+Sparsity of B matrix
+BS_K
+🔗
+Type:
+integer[ ]
+Default:
+1 13 2 15
+Usage:
+BS_K
+1
+13
+2
+5
+Description:
+Block sizes of inner dimension
+BS_M
+🔗
+Type:
+integer[ ]
+Default:
+1 13 2 15
+Usage:
+BS_M
+1
+13
+2
+5
+Description:
+Row block sizes of C
+BS_N
+🔗
+Type:
+integer[ ]
+Default:
+1 13 2 15
+Usage:
+BS_N
+1
+13
+2
+5
+Description:
+Column block sizes of C
+CSPARSITY
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+CSPARSITY
+90
+Description:
+Sparsity of C matrix
+FILTER_EPS
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Usage:
+FILTER_EPS
+1.0
+Description:
+Threshold for on-the-fly and final filtering.
+K
+🔗
+Type:
+integer
+Default:
+256
+Usage:
+K
+1024
+Description:
+Inner dimension M
+KEEPSPARSE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+KEEPSPARSE
+Description:
+Keep product sparse
+M
+🔗
+Type:
+integer
+Default:
+256
+Usage:
+M
+1024
+Description:
+Dimension 1 of C
+N
+🔗
+Type:
+integer
+Default:
+256
+Usage:
+N
+1024
+Description:
+Dimension 2 of C
+N_LOOP
+🔗
+Type:
+integer
+Default:
+10
+Usage:
+N_LOOP
+10
+Description:
+Number of operations being timed (useful for small matrices).
+TRANSA
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+TRANSA
+Description:
+Transpose matrix A
+TRANSB
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+TRANSB
+Description:
+Transpose matrix B

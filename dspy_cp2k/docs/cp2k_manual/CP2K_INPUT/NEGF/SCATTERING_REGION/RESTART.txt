@@ -1,0 +1,29 @@
+# RESTART — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/SCATTERING_REGION/RESTART.html
+
+RESTART
+Controls reading and writing of the initial restart files for the scattering region, including the coupling to the electrodes.
+Keywords
+FILENAME
+READ_WRITE_HS
+Keyword descriptions
+FILENAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+FILENAME
+./filename
+Description:
+Controls part of the filename.  Use filename to obtain projectname-filename.  Use ./filename to get filename. A middle name (type of matrix, contact number for coupling matrices, spin if 2 spins) and extension are always added to the filename.
+READ_WRITE_HS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Requests reading of the Hamiltonian and overlap matrices from a file. For the scattering region, including the coupling to the electrodes. If at least one of these files doesn’t exist, all Hamiltonian and overlap matrices are calculated and saved. If no name is specified by FILENAME, the default file names are projectname-H, projectname-H-Nn, projectname-S, projectname-S-Nn for restricted calculations with identical spin population, or projectname-H-Ss, projectname-H-Nn-Ss, projectname-S-Ss, projectname-S-Nn-Ss for unrestricted calculations with two spin components, where n is the number of the contact and s is the spin index. Otherwise, projectname is modified.

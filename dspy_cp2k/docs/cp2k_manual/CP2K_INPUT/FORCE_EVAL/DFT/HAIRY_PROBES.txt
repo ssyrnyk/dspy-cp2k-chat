@@ -1,0 +1,82 @@
+# HAIRY_PROBES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/HAIRY_PROBES.html
+
+HAIRY_PROBES
+Section can be repeated.
+Sets up a Hairy Probe calculation.
+Keywords
+SECTION_PARAMETERS
+ALPHA
+ATOM_IDS
+EPS_HP
+MU
+T
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+&HAIRY_PROBES
+ON
+Description:
+Controls the activation of hairy probe
+ALPHA
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+ALPHA
+<REAL>
+Description:
+Parameter for solution probes
+ATOM_IDS
+🔗
+Type:
+integer[ ]
+Usage:
+ATOM_IDS
+<INTEGER>
+..
+<INTEGER>
+Description:
+Indexes of the atoms to which the probes are attached.
+EPS_HP
+🔗
+Type:
+real
+Default:
+1.00000000E-005
+Usage:
+EPS_HP
+<REAL>
+Description:
+Tolerance for accuracy checks on occupation numbers calculated using hair-probes.
+MU
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [eV]
+Usage:
+MU
+<REAL>
+Description:
+Chemical potential of the electrons in the probes [eV]
+T
+🔗
+Type:
+real
+Default:
+3.00000000E+002 [K]
+Usage:
+T
+<REAL>
+Description:
+Electronic temperature [K]

@@ -1,0 +1,24 @@
+# Properties — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/properties/index.html
+
+Properties
+Optical Spectroscopy
+Time-Dependent DFT
+GW
++ Bethe-Salpeter equation
+Real-Time Bethe-Salpeter Propagation
+Simulating Vibronic Effects in Optical Spectra
+X-Ray Spectroscopy
+X-Ray Absorption from ΔSCF
+X-Ray Absorption from TDDFT
+X-Ray Absorption from RTP and
+\(\delta\)
+-Kick perturbation
+X-Ray Ab-Initio Correction Scheme
+Infrared Spectroscopy
+Raman Spectroscopy
+Nuclear Magnetic Resonance
+STM images
+Native inversion representations and symmetry indicators
+Spectral localizers
+Quadratic pseudospectrum

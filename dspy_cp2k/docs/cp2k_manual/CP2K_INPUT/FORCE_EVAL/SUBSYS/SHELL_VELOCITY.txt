@@ -1,0 +1,22 @@
+# SHELL_VELOCITY — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/SHELL_VELOCITY.html
+
+SHELL_VELOCITY
+The velocities of shells for shell-model potentials, in xyz format
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+real[3]
+Repeatable:
+yes
+Usage:
+{Real}
+{Real}
+{Real}
+Description:
+The shell particle velocities in the format:
+\(v_x \ v_y \ v_z\)
+The same order as for the shell particle coordinates is assumed.

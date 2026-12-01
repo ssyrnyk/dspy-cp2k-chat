@@ -1,0 +1,13 @@
+# BSSE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE.html
+
+BSSE
+This section is used to set up the BSSE calculation. It also requires that for each atomic kind X a kind X_ghost is present, with the GHOST keyword specified, in addition to the other required fields.
+Mentions:
+⭐
+Preliminaries
+Subsections
+CONFIGURATION
+FRAGMENT
+FRAGMENT_ENERGIES
+PRINT

@@ -1,0 +1,29 @@
+# TRANSITION_STATE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/TRANSITION_STATE.html
+
+TRANSITION_STATE
+Specifies parameters to perform a transition state search
+Mentions:
+⭐
+Geometry and cell optimization
+Subsections
+DIMER
+Keywords
+METHOD
+Keyword descriptions
+METHOD
+🔗
+Type:
+enum
+Default:
+DIMER
+Usage:
+METHOD
+(DIMER)
+Description:
+Specify which kind of method to use for locating transition states
+Valid values:
+DIMER
+Uses the dimer method to optimize transition states.
+References:
+Henkelman1999

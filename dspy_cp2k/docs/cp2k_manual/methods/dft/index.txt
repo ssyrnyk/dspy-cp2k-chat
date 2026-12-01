@@ -1,0 +1,33 @@
+# Density Functional Theory — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/dft/index.html
+
+Density Functional Theory
+Gaussian Plane Wave
+Gaussian Augmented Plane Waves
+Electrostatics and Poisson Solvers
+Hartree-Fock Exchange
+HFX with ADMM
+HFX-RI for Γ-Point (non-periodic)
+HFX-RI with k-Points
+Basis Sets
+Pseudopotentials
+K-Points
+Orbital Transformation
+How to make a SCF run converge
+How to Converge the CUTOFF and REL_CUTOFF
+Local Resolution of Identity
+Constrained DFT
+Constrained Nuclear-Electronic Orbital DFT
+Linear Scaling DFT
+GauXC
+Density functional theory in CP2K is primarily provided by the Quickstep module. Most production
+calculations use the Gaussian and plane waves (GPW) method with Gaussian basis sets,
+pseudopotentials, and real-space grids for densities and potentials. The Gaussian augmented plane
+waves (GAPW) method extends the same framework to all-electron and more core-sensitive calculations.
+For new inputs, first choose a consistent basis-set and potential pair, then converge the MGRID
+cutoffs and the SCF settings for the target property. The pages in this section collect the main
+Quickstep ingredients: GPW/GAPW, hybrid functionals and ADMM, local RI, constraints, k-points, basis
+sets, pseudopotentials, and grid convergence.
+References
+Kühne2020
+Iannuzzi2026

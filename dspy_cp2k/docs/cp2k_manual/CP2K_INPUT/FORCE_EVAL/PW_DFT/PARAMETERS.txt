@@ -1,0 +1,419 @@
+# PARAMETERS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/PARAMETERS.html
+
+PARAMETERS
+parameters section
+Keywords
+AUTO_RMT
+AW_CUTOFF
+CORE_RELATIVITY
+DENSITY_TOL
+DFTD3_CORRECTION
+DFTD4_CORRECTION
+ELECTRONIC_STRUCTURE_METHOD
+ENERGY_TOL
+EXTRA_CHARGE
+FIXED_MAG
+GAMMA_POINT
+GK_CUTOFF
+HUBBARD_CORRECTION
+LMAX_APW
+LMAX_POT
+LMAX_RHO
+MOLECULE
+NGRIDK
+NN_RADIUS
+NUM_BANDS
+NUM_DFT_ITER
+NUM_FV_STATES
+NUM_MAG_DIMS
+PRECISION_GS
+PRECISION_HS
+PRECISION_WF
+PW_CUTOFF
+REDUCE_AUX_BF
+SHIFTK
+SMEARING
+SMEARING_WIDTH
+SO_CORRECTION
+USE_IBZ
+USE_SCF_CORRECTION
+USE_SYMMETRY
+VALENCE_RELATIVITY
+VDW_FUNCTIONAL
+VEFF_PW_CUTOFF
+XC_DENS_TRE
+XC_FUNCTIONALS_WEIGHT
+Keyword descriptions
+AUTO_RMT
+🔗
+Type:
+integer
+Default:
+1
+Description:
+A choice of scaleing muffin-tin radii automatically.
+AW_CUTOFF
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Cutoff for augmented-wave functions.
+CORE_RELATIVITY
+🔗
+Type:
+enum
+Default:
+NONE
+Description:
+Type of core-states relativity in full-potential LAPW case.
+Valid values:
+NONE
+DIRAC
+DENSITY_TOL
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Description:
+Tolerance for the density mixing.
+DFTD3_CORRECTION
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+True if the dft-d3 dispersion correction is applied.
+DFTD4_CORRECTION
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+True if the dft-d4 dispersion correction is applied.
+ELECTRONIC_STRUCTURE_METHOD
+🔗
+Type:
+enum
+Default:
+FULL_POTENTIAL_LAPWLO
+Description:
+Type of electronic structure method.
+Valid values:
+FULL_POTENTIAL_LAPWLO
+PSEUDOPOTENTIAL
+ENERGY_TOL
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Description:
+Tolerance in total energy change (in units of [Ha]).
+EXTRA_CHARGE
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Introduce extra charge to the system. Positive charge means extra holes, negative charge - extra electrons.
+FIXED_MAG
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Fixed magnetic moment
+GAMMA_POINT
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+True if gamma-point (real) version of the PW code is used.
+GK_CUTOFF
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Cutoff for |G+k| plane-waves in the units of [a.u.^-1].
+HUBBARD_CORRECTION
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+True if Hubbard U correction is applied.
+LMAX_APW
+🔗
+Type:
+integer
+Default:
+8
+Description:
+Maximum l for APW functions.
+LMAX_POT
+🔗
+Type:
+integer
+Default:
+8
+Description:
+Maximum l for potential expansion in real spherical harmonics.
+LMAX_RHO
+🔗
+Type:
+integer
+Default:
+8
+Description:
+Maximum l for density expansion in real spherical harmonics.
+MOLECULE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+True if this is a molecule calculation.
+NGRIDK
+🔗
+Type:
+integer[3]
+Default:
+1 1 1
+Description:
+Regular k-point grid for the SCF ground state.
+NN_RADIUS
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Description:
+Radius of atom nearest-neighbour cluster.
+NUM_BANDS
+🔗
+Type:
+integer
+Default:
+-1
+Description:
+Number of bands.
+NUM_DFT_ITER
+🔗
+Type:
+integer
+Default:
+100
+Description:
+Number of SCF iterations.
+NUM_FV_STATES
+🔗
+Type:
+integer
+Default:
+-1
+Description:
+Number of first-variational states.
+NUM_MAG_DIMS
+🔗
+Type:
+integer
+Default:
+0
+Description:
+Number of dimensions of the magnetization and effective magnetic field vector.
+PRECISION_GS
+🔗
+Type:
+enum
+Default:
+AUTO
+Description:
+The final floating point precision of the ground state DFT calculation (dev options).
+Valid values:
+AUTO
+FP32
+FP64
+PRECISION_HS
+🔗
+Type:
+enum
+Default:
+FP64
+Description:
+The floating point precision of the Hamiltonian subspace matrices.
+Valid values:
+FP64
+FP32
+PRECISION_WF
+🔗
+Type:
+enum
+Default:
+FP64
+Description:
+The floating point precision of the Kohn-Sham wave-functions.
+Valid values:
+FP64
+FP32
+PW_CUTOFF
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Cutoff for plane-waves (for density and potential expansion) in the units of [a.u.^-1]
+REDUCE_AUX_BF
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Reduction of the auxiliary magnetic field at each SCF step.
+SHIFTK
+🔗
+Type:
+integer[3]
+Default:
+0 0 0
+Description:
+Shift in the k-point grid.
+SMEARING
+🔗
+Type:
+enum
+Default:
+GAUSSIAN
+Description:
+Type of occupancy smearing.
+Valid values:
+GAUSSIAN
+COLD
+FERMI_DIRAC
+GAUSSIAN_SPLINE
+METHFESEL_PAXTON
+SMEARING_WIDTH
+🔗
+Type:
+real
+Default:
+1.00000000E-002
+Description:
+Width of the smearing delta-function in the units of [Ha].
+SO_CORRECTION
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+True if spin-orbit correction is applied.
+USE_IBZ
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+Use irreducible Brillouin zone.
+USE_SCF_CORRECTION
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+True if SCF correction to total energy should be computed.
+USE_SYMMETRY
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+True if symmetry is used.
+VALENCE_RELATIVITY
+🔗
+Type:
+enum
+Default:
+NONE
+Description:
+Type of valence states relativity in full-potential LAPW case.
+Valid values:
+NONE
+KOELLING_HARMON
+ZORA
+IORA
+VDW_FUNCTIONAL
+🔗
+Type:
+enum
+Default:
+NONE
+Description:
+Select the Van der Walls functionals corrections type
+Valid values:
+NONE
+No VdW correction
+FUNC_VDWDF
+FUNC_VDWDF
+FUNC_VDWDF2
+FUNC_VDWDF2
+FUNC_VDWDFCX
+FUNC_VDWDFCX
+VEFF_PW_CUTOFF
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Second cutoff for effective potential expansion in the units of [a.u.^-1]
+XC_DENS_TRE
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Description:
+XC density threshold (debug purposes).
+XC_FUNCTIONALS_WEIGHT
+🔗
+Type:
+real[ ]
+Description:
+Weight associated to each functional.

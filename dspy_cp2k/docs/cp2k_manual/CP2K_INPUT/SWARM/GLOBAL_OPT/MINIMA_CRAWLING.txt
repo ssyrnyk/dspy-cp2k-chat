@@ -1,0 +1,81 @@
+# MINIMA_CRAWLING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT/MINIMA_CRAWLING.html
+
+MINIMA_CRAWLING
+Section controls Minima Crawling run.
+Subsections
+MINIMA_TRAJECTORY
+Keywords
+ESCAPE_HISTORY_LENGTH
+TEMPDIST_INIT_WIDTH
+TEMPDIST_UPDATE_HEIGHT
+TEMPDIST_UPDATE_WIDTH
+TEMPERATURE_INIT
+TEMPSTEP_BASE
+TEMPSTEP_MAX
+WORKER_PER_MINIMA
+Keyword descriptions
+ESCAPE_HISTORY_LENGTH
+🔗
+Type:
+integer
+Default:
+10
+Description:
+Number of escapes averaged for scoring of minima.
+TEMPDIST_INIT_WIDTH
+🔗
+Type:
+real
+Default:
+5.00000000E+000
+Description:
+Initial width of temperature distribution.
+TEMPDIST_UPDATE_HEIGHT
+🔗
+Type:
+real
+Default:
+1.00000000E-001
+Description:
+Height of gaussian used to update temperature distribution.
+TEMPDIST_UPDATE_WIDTH
+🔗
+Type:
+real
+Default:
+2.00000000E+000
+Description:
+Width of gaussian used to update temperature distribution.
+TEMPERATURE_INIT
+🔗
+Type:
+real
+Default:
+1.00000000E+002
+Description:
+Initial temperature in Kelvin
+TEMPSTEP_BASE
+🔗
+Type:
+real
+Default:
+1.10000000E+000
+Description:
+Base used to calculate temperature steps base**n
+TEMPSTEP_MAX
+🔗
+Type:
+integer
+Default:
+100
+Description:
+Maximum number of temperature steps.
+WORKER_PER_MINIMA
+🔗
+Type:
+integer
+Default:
+3
+Description:
+Maximum number of active workers per Minima.

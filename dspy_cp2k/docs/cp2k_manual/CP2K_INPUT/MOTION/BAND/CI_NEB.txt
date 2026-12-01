@@ -1,0 +1,16 @@
+# CI_NEB — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/CI_NEB.html
+
+CI_NEB
+Controls parameters for CI-NEB type calculation only.
+Keywords
+NSTEPS_IT
+Keyword descriptions
+NSTEPS_IT
+🔗
+Type:
+integer
+Default:
+5
+Description:
+Specify the number of steps of IT-NEB to perform before switching on the CI algorithm

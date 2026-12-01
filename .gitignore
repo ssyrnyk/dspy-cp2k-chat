@@ -59,6 +59,7 @@ coverage.xml
 # Translations
 *.mo
 *.pot
+.secrets
 
 # Django stuff:
 *.log

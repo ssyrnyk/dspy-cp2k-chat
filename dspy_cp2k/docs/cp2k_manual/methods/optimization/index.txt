@@ -1,0 +1,6 @@
+# Optimization — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/optimization/index.html
+
+Optimization
+Geometry and cell optimization
+Nudged Elastic Band

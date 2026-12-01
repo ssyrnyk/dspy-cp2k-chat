@@ -1,0 +1,46 @@
+# INITIAL_VIBRATION — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/INITIAL_VIBRATION.html
+
+INITIAL_VIBRATION
+References:
+West2006
+Controls the set of parameters for MD initialisation based on vibration analysis data. The starting atomic coordinates should be based on the relaxed positions obtained from a previous geometry/cell optimisation calculation, and the vibrational frequencies and displacements data should be obtained from a vibrational analysis calculation done based on the relaxed coordinates. The MD initialisation process expects the user has performed both geometry optimisation and vibrational analysis before hand, and won’t perform those calculations automatically
+Keywords
+PHASE
+VIB_EIGS_FILE_NAME
+Keyword descriptions
+PHASE
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Usage:
+PHASE
+<REAL>
+Description:
+Controls the initial ratio of potential and kinetic contribution to the total energy. Denote the input value as
+\(p\)
+; the contribution is determined by
+\(\cos^2(2\pi p)\)
+for potential energy and
+\(\sin^2(2\pi p)\)
+for kinetic energy. A negative
+\(p\)
+means that for each vibration mode the phase is determined randomly. A value of
+\(0.0 \lt p \lt 1.0\)
+will be the same for all vibration modes; a value of
+\(p \gt 1.0\)
+will just be treated as 1.0. For example, setting
+\(p = 0.25\)
+would set all modes to begin with entirely kinetic energy — in other words, the initial atomic positions will remain at their optimised location
+VIB_EIGS_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+VIB_EIGS_FILE_NAME
+<FILENAME>
+Description:
+The file name of vibrational frequency (eigenvalue) and displacement (eigenvector) data calculated from the a vibrational analysis calculation done previously. This file must be the same unformatted binary file as referred to by VIBRATIONAL_ANALYSIS%PRINT%CARTESIAN_EIGS keyword. If this keyword is not explicitly defined by the user, then the default file name of: <project_name>-<CARTESIAN_EIGS_FILENAME>.eig will be used

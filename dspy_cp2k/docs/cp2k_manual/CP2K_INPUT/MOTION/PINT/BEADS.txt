@@ -1,0 +1,8 @@
+# BEADS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/BEADS.html
+
+BEADS
+Sets positions and velocities of the beads
+Subsections
+COORD
+VELOCITY

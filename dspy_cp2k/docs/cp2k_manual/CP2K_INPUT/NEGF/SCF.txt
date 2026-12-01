@@ -1,0 +1,29 @@
+# SCF — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/SCF.html
+
+SCF
+Additional parameters for an NEGF SCF run.
+Keywords
+RESTART_SCF
+UPDATE_HS
+Keyword descriptions
+RESTART_SCF
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+Restart SCF from files saved as defined in NEGF%PRINT%RESTART
+UPDATE_HS
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+Change the atomic Hamiltonian during NEGF self-consistent cycle. If .FALSE., only the density matrix is updated.

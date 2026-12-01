@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dspy-cp2k"
+version = "0.1.0"
+description = "An agent-toolkit for computational surface chemistry, built around a custom CP2K/ASE calculator and drivable by a DSPy agent."
+readme = "dspy_cp2k/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "dspy_cp2k contributors" }]
+keywords = ["cp2k", "ase", "dspy", "agent", "materials", "dft", "xtb"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "ase>=3.22",
+]
+
+[project.optional-dependencies]
+# Agent harness (LLM-driven). Optional: the calculator/tool layers work without it.
+agents = ["dspy-ai>=2.4"]
+# Materials Project structure source.
+mp = ["mp-api>=0.40"]
+# Everything, including test tooling.
+all = ["dspy-ai>=2.4", "mp-api>=0.40", "pytest>=7.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+dspy-cp2k = "dspy_cp2k.__main__:main"
+
+[tool.setuptools]
+packages = ["dspy_cp2k"]
+
+[tool.setuptools.package-data]
+dspy_cp2k = ["templates/*.inp", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["dspy_cp2k/tests"]
+addopts = "-q"

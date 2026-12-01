@@ -1,0 +1,19 @@
+# MOTION — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION.html
+
+MOTION
+This section defines a set of tool connected with the motion of the nuclei.
+Subsections
+BAND
+CELL_OPT
+CONSTRAINT
+DRIVER
+FLEXIBLE_PARTITIONING
+FREE_ENERGY
+GEO_OPT
+MC
+MD
+PINT
+PRINT
+SHELL_OPT
+TMC

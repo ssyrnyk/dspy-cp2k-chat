@@ -1,0 +1,305 @@
+# XAS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/XAS.html
+
+XAS
+References:
+Iannuzzi2007
+Controls transition-potential and delta-SCF calculations of core-level excitation spectra. The occupied states from which the excitations are calculated should be specified. Localization of the orbitals may be useful.
+Subsections
+LOCALIZE
+PRINT
+SCF
+Keywords
+SECTION_PARAMETERS
+ADDED_MOS
+ATOMS_LIST
+DIPOLE_FORM
+EPS_ADDED
+MAX_ITER_ADDED
+METHOD
+NGAUSS
+ORBITAL_LIST
+OVERLAP_THRESHOLD
+RESTART
+SPIN_CHANNEL
+STATE_SEARCH
+STATE_TYPE
+WFN_RESTART_FILE_NAME
+XAS_CORE
+XAS_TOT_EL
+XES_CORE
+XES_EMPTY_HOMO
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+&XAS
+T
+Description:
+controls the activation of core-level spectroscopy simulations
+ADDED_MOS
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+ADDED_MOS
+{integer}
+Description:
+Number of additional MOS added spin up only
+ATOMS_LIST
+🔗
+Type:
+integer[ ]
+Repeatable:
+yes
+Aliases:
+AT_LIST
+Usage:
+ATOMS_LIST
+{integer}
+{integer}
+..
+{integer}
+Description:
+Indexes of the atoms to be excited. This keyword can be repeated several times (useful if you have to specify many indexes).
+DIPOLE_FORM
+🔗
+Type:
+enum
+Default:
+VELOCITY
+Aliases:
+DIP_FORM
+Usage:
+DIPOLE_FORM
+string
+Description:
+Type of integral to get the oscillator strengths in the diipole approximation
+Valid values:
+LENGTH
+Length form ⟨ i | e r | j ⟩
+VELOCITY
+Velocity form ⟨ i | d/dr | j ⟩
+EPS_ADDED
+🔗
+Type:
+real
+Default:
+1.00000000E-005
+Usage:
+EPS_ADDED
+1.e-6
+Description:
+target accuracy incalculation of the added orbitals
+MAX_ITER_ADDED
+🔗
+Type:
+integer
+Default:
+2999
+Usage:
+MAX_ITER_ADDED
+100
+Description:
+maximum number of iteration in calculation of added orbitals
+METHOD
+🔗
+Type:
+enum
+Default:
+NONE
+Aliases:
+XAS_METHOD
+Usage:
+METHOD
+TP_HH
+Description:
+Method to be used to calculate core-level excitation spectra
+Valid values:
+NONE
+No core electron spectroscopy
+TP_HH
+Transition potential half-hole
+TP_FH
+Transition potential full-hole
+TP_VAL
+Hole in homo for X-ray emission only
+TP_XHH
+Transition potential excited half-hole
+TP_XFH
+Transition potential excited full-hole
+DSCF
+DSCF calculations to compute the first (core)excited state
+TP_FLEX
+Transition potential with generalized core occupation and total number of electrons
+NGAUSS
+🔗
+Type:
+integer
+Default:
+3
+Usage:
+NGAUSS
+{integer}
+Description:
+Number of gto’s for the expansion of the STO of the type given by STATE_TYPE
+ORBITAL_LIST
+🔗
+Type:
+integer[ ]
+Repeatable:
+yes
+Aliases:
+ORBITAL_LIST
+Usage:
+ORBITAL_LIST
+{integer}
+{integer}
+..
+{integer}
+Description:
+Indices of the localized orbitals to be excited. This keyword can be repeated several times (useful if you have to specify many indexes).
+OVERLAP_THRESHOLD
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+OVERLAP_THRESHOLD
+8.e-1
+Description:
+Threshold for including more than one initial core excited state per atom. The threshold is taken relative to the maximum overlap.
+RESTART
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+RESTART
+Description:
+Restart the excited state if the restart file exists
+SPIN_CHANNEL
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+SPIN_CHANNEL
+1
+Description:
+# Spin channel of the excited orbital
+STATE_SEARCH
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+STATE_SEARCH
+1
+Description:
+# of states where to look for the one to be excited
+STATE_TYPE
+🔗
+Type:
+enum
+Default:
+1S
+Aliases:
+TYPE
+Usage:
+STATE_TYPE
+1S
+Description:
+Type of the orbitals that are excited for the xas spectra calculation
+Valid values:
+1S
+1s orbitals
+2S
+2s orbitals
+2P
+2p orbitals
+3S
+3s orbitals
+3P
+3p orbitals
+3D
+3d orbitals
+4S
+4s orbitals
+4P
+4p orbitals
+4D
+4d orbitals
+4F
+4f orbitals
+WFN_RESTART_FILE_NAME
+🔗
+Type:
+string
+Aliases:
+RESTART_FILE_NAME
+Value must be double-quoted if followed by inline comments.
+Usage:
+WFN_RESTART_FILE_NAME
+<FILENAME>
+Description:
+Root of the file names where to read the MOS from which to restart the calculation of the core level excited states
+XAS_CORE
+🔗
+Type:
+real
+Default:
+5.00000000E-001
+Usage:
+XAS_CORE
+0.5
+Description:
+Occupation of the core state in XAS calculation by TP_FLEX.
+XAS_TOT_EL
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Usage:
+XAS_TOT_EL
+10
+Description:
+Total number of electrons for spin channel alpha, in XAS calculation by TP_FLEX. If it is a negative value, the number of electrons is set to GS number of electrons minus the amount subtracted from the core state
+XES_CORE
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+XES_CORE
+0.5
+Description:
+Occupation of the core state in XES calculation by TP_VAL. The HOMO is emptied by the same amount.
+XES_EMPTY_HOMO
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+XES_EMPTY_HOMO
+Description:
+Set the occupation of the HOMO in XES calculation by TP_VAL. The HOMO can be emptied or not, if the core is still full.

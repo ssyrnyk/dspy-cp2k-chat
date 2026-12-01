@@ -1,0 +1,90 @@
+# MOVE_PROBABILITIES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC/MOVE_PROBABILITIES.html
+
+MOVE_PROBABILITIES
+Parameters for fraction of moves performed for each move type.
+Subsections
+BOX_PROBABILITIES
+MOL_PROBABILITIES
+Keywords
+PMAVBMC
+PMCLTRANS
+PMHMC
+PMSWAP
+PMTRAION
+PMTRANS
+PMVOLUME
+Keyword descriptions
+PMAVBMC
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+PMAVBMC
+{real}
+Description:
+The probability of attempting an AVBMC swap move.
+PMCLTRANS
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+PMCLTRANS
+{real}
+Description:
+The probability of attempting a cluster translation.
+PMHMC
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+PMHMC
+{real}
+Description:
+The probability of attempting a hybrid MC move.
+PMSWAP
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+PMSWAP
+{real}
+Description:
+The probability of attempting a swap move.
+PMTRAION
+🔗
+Type:
+real
+Usage:
+PMTRAION
+{real}
+Description:
+The probability of attempting a conformational change.
+PMTRANS
+🔗
+Type:
+real
+Usage:
+PMTRANS
+{real}
+Description:
+The probability of attempting a molecule translation.
+PMVOLUME
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+PMVOLUME
+{real}
+Description:
+The probability of attempting a volume move.

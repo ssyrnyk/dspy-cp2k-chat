@@ -1,0 +1,17 @@
+# LINEAR — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/LINEAR.html
+
+LINEAR
+Linear combination between two force_eval:  F= lambda F1 + (1-lambda) F2
+Keywords
+LAMBDA
+Keyword descriptions
+LAMBDA
+🔗
+Type:
+real
+Usage:
+lambda
+<REAL>
+Description:
+Specify the mixing parameter lambda in the formula.

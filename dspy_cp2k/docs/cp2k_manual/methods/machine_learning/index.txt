@@ -1,0 +1,10 @@
+# Machine Learning — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/machine_learning/index.html
+
+Machine Learning
+NequIP and Allegro
+MACE
+Neural Network Potentials
+PAO-ML
+DeePMD-kit
+Atomic Cluster Expansion (ACE)

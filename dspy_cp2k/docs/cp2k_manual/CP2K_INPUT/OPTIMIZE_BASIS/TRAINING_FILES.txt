@@ -1,0 +1,34 @@
+# TRAINING_FILES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/TRAINING_FILES.html
+
+TRAINING_FILES
+Section can be repeated.
+specicifies the location in which the files necessary for fitting procedure are located. Each Training set needs a repetition of this section.
+Keywords
+DIRECTORY
+INPUT_FILE_NAME
+Keyword descriptions
+DIRECTORY
+🔗
+Type:
+string
+Default:
+.
+Value must be double-quoted if followed by inline comments.
+Usage:
+DIRECTORY
+/my/path
+Description:
+the directory in which the files are placed
+INPUT_FILE_NAME
+🔗
+Type:
+string
+Default:
+input.inp
+Value must be double-quoted if followed by inline comments.
+Usage:
+INPUT_FILE_NAME
+my_input.inp
+Description:
+the filename of the input file used to run the original calculation

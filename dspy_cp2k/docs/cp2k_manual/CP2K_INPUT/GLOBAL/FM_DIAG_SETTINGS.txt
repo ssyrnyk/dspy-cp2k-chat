@@ -1,0 +1,59 @@
+# FM_DIAG_SETTINGS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/FM_DIAG_SETTINGS.html
+
+FM_DIAG_SETTINGS
+This section defines a set of heuristic rules which are used to calculate the optimal number of CPUs, M, needed to diagonalize a full matrix distributed on N processors (FM type). If M &lt N, the matrix is redistributed onto M processors before it is diagonalized. The optimal value is calculate according to M = ((K+a
+x-1)/(a
+x))*a, where K is the size of the matrix, and {a, x} are integers defined below. The default values have been selected based on timings on a Cray XE6. Supports diagonalization libraries SL and ELPA (see keyword ELPA_FORCE_REDISTRIBUTE).
+Keywords
+ELPA_FORCE_REDISTRIBUTE
+PARAMETER_A
+PARAMETER_X
+PRINT_FM_REDISTRIBUTE
+Keyword descriptions
+ELPA_FORCE_REDISTRIBUTE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+ELPA_FORCE_REDISTRIBUTE
+Description:
+Controls how to perform redistribution when ELPA is used for diagonalization. By default, matrices are redistributed only when required by the ELPA layout. Turning on this keyword also applies the defined rules to reduce the number of processors, using a layout without empty process rows or columns.
+PARAMETER_A
+🔗
+Type:
+integer
+Default:
+4
+Usage:
+PARAMETER_A
+4
+Description:
+Parameter used for defining the rule which determines the optimal number of CPUs needed to diagonalize a full distributed matrix. The optimal number of CPUs will be an integer multiple of this variable.
+PARAMETER_X
+🔗
+Type:
+integer
+Default:
+60
+Usage:
+PARAMETER_X
+60
+Description:
+Parameter used for defining the rule which determines the optimal number of CPUs needed to diagonalize a full distributed matrix. The optimal number of CPUs will be roughly proportional to this value.
+PRINT_FM_REDISTRIBUTE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+PRINT_FM_REDISTRIBUTE
+Description:
+Controls printing of information related to this section. For each diagonalized matrix, prints the size of the matrix, the optimal number of CPUs, as well as notifies if the matrix was redistributed. Useful for testing.

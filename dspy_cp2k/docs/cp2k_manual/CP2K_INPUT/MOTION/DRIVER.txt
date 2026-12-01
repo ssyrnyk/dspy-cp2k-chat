@@ -1,0 +1,84 @@
+# DRIVER — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/DRIVER.html
+
+DRIVER
+References:
+Ceriotti2014
+,
+Kapil2016
+This section defines the parameters needed to run in i-PI driver mode.
+Keywords
+HOST
+PORT
+PREFIX
+SLEEP_TIME
+UNIX
+Keyword descriptions
+HOST
+🔗
+Type:
+string
+Default:
+localhost
+Usage:
+host
+<HOSTNAME>
+Description:
+Host name for the i-PI server.
+Mentions:
+⭐
+i-PI
+PORT
+🔗
+Type:
+integer
+Default:
+12345
+Usage:
+port
+<INTEGER>
+Description:
+Port number for the i-PI server.
+Mentions:
+⭐
+i-PI
+PREFIX
+🔗
+Type:
+string
+Default:
+ipi
+Usage:
+PREFIX
+ipi
+Description:
+Prefix used to build the path of the UNIX socket file, as /tmp/
+_
+. Only relevant if UNIX is set to true.
+SLEEP_TIME
+🔗
+Type:
+real
+Default:
+1.00000000E-002
+Usage:
+SLEEP_TIME
+0.1
+Description:
+Sleeping time while waiting for for driver commands [s].
+UNIX
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+unix
+LOGICAL
+Description:
+Use a UNIX socket rather than an INET socket.
+Mentions:
+⭐
+i-PI

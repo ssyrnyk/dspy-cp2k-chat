@@ -1,0 +1,50 @@
+# AVERAGES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/AVERAGES.html
+
+AVERAGES
+Controls the calculation of the averages during an MD run.
+Subsections
+PRINT_AVERAGES
+RESTART_AVERAGES
+Keywords
+SECTION_PARAMETERS
+ACQUISITION_START_TIME
+AVERAGE_COLVAR
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Usage:
+&AVERAGES
+T
+Description:
+Controls the calculations of the averages.
+ACQUISITION_START_TIME
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [fs]
+Usage:
+ACQUISITION_START_TIME
+<REAL>
+Description:
+Setup up the simulation time when the acquisition process to compute averages is started.
+AVERAGE_COLVAR
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+AVERAGE_COLVAR
+<LOGICAL>
+Description:
+Switch for computing the averages of COLVARs.

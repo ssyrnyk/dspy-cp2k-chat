@@ -1,0 +1,17 @@
+# BASIS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PP_BASIS/BASIS.html
+
+BASIS
+Section used to specify a general basis set for QM calculations.
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+string
+Repeatable:
+yes
+Value must be double-quoted if followed by inline comments.
+Description:
+CP2K Basis Set Standard Format

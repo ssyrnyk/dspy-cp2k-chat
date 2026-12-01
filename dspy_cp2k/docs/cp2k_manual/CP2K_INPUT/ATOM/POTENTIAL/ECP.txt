@@ -1,0 +1,17 @@
+# ECP — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/POTENTIAL/ECP.html
+
+ECP
+Section used to specify ECP’s.
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+string
+Repeatable:
+yes
+Value must be double-quoted if followed by inline comments.
+Description:
+Effective Core Potentials definition

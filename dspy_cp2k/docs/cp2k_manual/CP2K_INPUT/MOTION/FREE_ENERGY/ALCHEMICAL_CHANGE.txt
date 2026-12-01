@@ -1,0 +1,54 @@
+# ALCHEMICAL_CHANGE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/ALCHEMICAL_CHANGE.html
+
+ALCHEMICAL_CHANGE
+Controls the calculation of delta free energies with the alchemical change method. This requires setting up a generic mixed force env with the FORCE_EVAL/MIXED/MIXING_TYPE keyword set as GENMIX and the coupling function defined in the FORCE_EVAL/MIXED/GENERIC section.
+Keywords
+EPS_CONV
+NEQUIL_STEPS
+PARAMETER
+WEIGHTING_FUNCTION
+Keyword descriptions
+EPS_CONV
+🔗
+Type:
+real
+Default:
+1.00000000E-002
+Usage:
+EPS_CONV
+<REAL>
+Description:
+Set the relative tolerance for the convergence of the free energy derivative
+NEQUIL_STEPS
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+NEQUIL_STEPS
+<INTEGER>
+Description:
+Set the number of equilibration steps, skipped to compute averages
+PARAMETER
+🔗
+Type:
+string
+Usage:
+PARAMETER
+k
+Description:
+Defines the symbol for the perturbing parameter of the alchemical change transformation. This must be one of the symbols for the corresponding FORCE_EVAL/MIXED/GENERIC/PARAMETERS keyword.
+WEIGHTING_FUNCTION
+🔗
+Type:
+string
+Default:
+0
+Value must be double-quoted if followed by inline comments.
+Usage:
+WEIGHTING_FUNCTION
+(E1+E2-LOG(E1/E2))
+Description:
+Specifies the weighting function (umbrella potential, part of the mixing function) using the identical symbols for the parameters and variables in FORCE_EVAL/MIXED/GENERIC.

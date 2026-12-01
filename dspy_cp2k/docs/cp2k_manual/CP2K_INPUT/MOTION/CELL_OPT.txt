@@ -1,0 +1,297 @@
+# CELL_OPT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CELL_OPT.html
+
+CELL_OPT
+This section sets the environment for the optimization of the simulation cell. As is noted in FORCE_EVAL/SUBSYS/CELL, the program convention is that the first cell vector A lies along the X-axis and the second cell vector B is in the XY plane, such that the cell vector matrix is a lower triangle. There is no complete, official algorithm support and/or tests for updating the three upper triangular components during a cell optimization; please prepare input accordingly with these three components precisely 0 even for cases like the primitive rhombohedral cell of the FCC lattice.
+Mentions:
+⭐
+Geometry and cell optimization
+Subsections
+BFGS
+CG
+LBFGS
+PRINT
+Keywords
+CONSTRAINT
+EPS_SYMMETRY
+EXTERNAL_PRESSURE
+KEEP_ANGLES
+KEEP_SPACE_GROUP
+KEEP_SYMMETRY
+KEEP_VOLUME
+MAX_DR
+MAX_FORCE
+MAX_ITER
+OPTIMIZER
+PRESSURE_TOLERANCE
+RMS_DR
+RMS_FORCE
+SHOW_SPACE_GROUP
+SPGR_PRINT_ATOMS
+STEP_START_VAL
+SYMM_EXCLUDE_RANGE
+SYMM_REDUCTION
+Keyword descriptions
+CONSTRAINT
+🔗
+Type:
+string[ ]
+Default:
+NONE
+Usage:
+CONSTRAINT
+{NONE}
+|
+({A|B|C|X|Y|Z|XY|XZ|YZ|AX|BX|BY|CX|CY|CZ|ALPHA|BETA|GAMMA}
+...)
+Description:
+Imposes a constraint on the cell optimization by fixing the specified cell components or angles. Cell convention: a lies along x, b lies in the xy plane. The six independent components are AX, BX, BY, CX, CY, CZ. A, B and C fix a complete cell vector: A = AX, B = BX and BY, C = CX, CY and CZ. X, Y and Z follow the legacy direction tokens. X fixes every x component: AX, BX and CX. Y fixes the complete b vector and the y component of c: BX, BY and CY. Z fixes the complete c vector, because only c has a z component: Z equals C. ALPHA, BETA and GAMMA fix the corresponding cell angles. Accepted tokens: NONE, A, B, C, X, Y, Z, XY, XZ, YZ, AX, BX, BY, CX, CY, CZ, ALPHA, BETA, GAMMA. Several tokens may be given on one line. Redundant tokens give a warning and NONE must stand alone.
+Mentions:
+⭐
+Geometry and cell optimization
+EPS_SYMMETRY
+🔗
+Type:
+real
+Default:
+1.00000000E-004
+Usage:
+EPS_SYMMETRY
+{REAL}
+Description:
+Accuracy for space group determination. EPS_SYMMETRY is dimensionless. Roughly speaking, two scaled (fractional) atomic positions v1, v2 are considered identical if |v1 - v2| < EPS_SYMMETRY.
+EXTERNAL_PRESSURE
+🔗
+Type:
+real[ ]
+Default:
+1.00000000E+002 0.00000000E+000 0.00000000E+000 0.00000000E+000 1.00000000E+002 0.00000000E+000 0.00000000E+000 0.00000000E+000 1.00000000E+002 [bar]
+Usage:
+EXTERNAL_PRESSURE
+{REAL}
+..
+{REAL}
+Description:
+Specifies the external pressure (1 value or the full 9 components of the pressure tensor) applied during the cell optimization.
+Mentions:
+⭐
+Geometry and cell optimization
+KEEP_ANGLES
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+KEEP_ANGLES
+TRUE
+Description:
+Keep angles between the cell vectors constant, but allow the lengths of the cell vectors to change independently during cell optimization. This is implemented by projecting out the components of angles in the cell gradient before the cell is updated. Albeit general, this is most useful for triclinic cells; to enforce higher symmetry, see KEEP_SYMMETRY.
+Mentions:
+⭐
+Geometry and cell optimization
+KEEP_SPACE_GROUP
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+KEEP_SPACE_GROUP
+.TRUE.
+Description:
+Detect space group of the system and preserve it during optimization. The space group symmetry is applied to coordinates, forces, the stress tensor, and the CELL_OPT cell metric. It works for supercell. It does not affect/reduce computational cost. Use EPS_SYMMETRY to adjust the detection threshold.
+Mentions:
+⭐
+Geometry and cell optimization
+KEEP_SYMMETRY
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+KEEP_SYMMETRY
+TRUE
+Description:
+Keep the requested initial cell symmetry as specified in the FORCE_EVAL/SUBSYS/CELL section during cell optimization. This is implemented by removing symmetry-breaking components and taking averages of components if necessary in the cell gradient before the cell is updated. To enforce the space group (which requires spglib package), see KEEP_SPACE_GROUP.
+Mentions:
+⭐
+K-Points
+, ⭐
+Geometry and cell optimization
+KEEP_VOLUME
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+KEEP_VOLUME
+TRUE
+Description:
+Keep the volume of the cell constant during cell optimization. This is implemented by comparing the cell volumes and scaling the new cell vectors just before updating the cell information, and can be used together with KEEP_ANGLES or KEEP_SYMMETRY.
+Mentions:
+⭐
+Geometry and cell optimization
+MAX_DR
+🔗
+Type:
+real
+Default:
+3.00000000E-003 [bohr]
+Usage:
+MAX_DR
+{real}
+Description:
+Convergence criterion for the maximum geometry change between the current and the last optimizer iteration.
+MAX_FORCE
+🔗
+Type:
+real
+Default:
+4.50000000E-004 [bohr^-1*hartree]
+Usage:
+MAX_FORCE
+{real}
+Description:
+Convergence criterion for the maximum force component of the current configuration.
+MAX_ITER
+🔗
+Type:
+integer
+Default:
+200
+Usage:
+MAX_ITER
+{integer}
+Description:
+Specifies the maximum number of geometry optimization steps. One step might imply several force evaluations for the CG and LBFGS optimizers.
+OPTIMIZER
+🔗
+Type:
+enum
+Default:
+BFGS
+Aliases:
+MINIMIZER
+Usage:
+OPTIMIZER
+{BFGS|LBFGS|CG}
+Description:
+Specify which method to use to perform a geometry optimization.
+Valid values:
+BFGS
+Most efficient minimizer, but only for ‘small’ systems, as it relies on diagonalization of a full Hessian matrix
+LBFGS
+Limited-memory variant of BFGS suitable for large systems. Not as well fine-tuned but can be more robust.
+CG
+conjugate gradients, robust minimizer (depending on the line search) also OK for large systems
+References:
+Byrd1995
+Mentions:
+⭐
+Troubleshooting
+PRESSURE_TOLERANCE
+🔗
+Type:
+real
+Default:
+1.00000000E+002 [bar]
+Usage:
+PRESSURE_TOLERANCE
+{REAL}
+Description:
+Specifies the Pressure tolerance (compared to the external pressure) to achieve during the cell optimization.
+Mentions:
+⭐
+Geometry and cell optimization
+RMS_DR
+🔗
+Type:
+real
+Default:
+1.50000000E-003 [bohr]
+Usage:
+RMS_DR
+{real}
+Description:
+Convergence criterion for the root mean square (RMS) geometry change between the current and the last optimizer iteration.
+RMS_FORCE
+🔗
+Type:
+real
+Default:
+3.00000000E-004 [bohr^-1*hartree]
+Usage:
+RMS_FORCE
+{real}
+Description:
+Convergence criterion for the root mean square (RMS) force of the current configuration.
+SHOW_SPACE_GROUP
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+SHOW_SPACE_GROUP
+.TRUE.
+Description:
+Detect and show space group of the system after optimization. It works for supercell. It does not affect/reduce computational cost. Use EPS_SYMMETRY to adjust the detection threshold.
+SPGR_PRINT_ATOMS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Print equivalent atoms list for each space group symmetry operation.
+STEP_START_VAL
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+step_start_val
+<integer>
+Description:
+The starting step value for the CELL_OPT module.
+SYMM_EXCLUDE_RANGE
+🔗
+Type:
+integer[2]
+Repeatable:
+yes
+Usage:
+SYMM_EXCLUDE_RANGE
+{Int}
+{Int}
+Description:
+Range of atoms to exclude from space group symmetry. These atoms are excluded from both identification and enforcement. This keyword can be repeated.
+SYMM_REDUCTION
+🔗
+Type:
+real[3]
+Default:
+0.00000000E+000 0.00000000E+000 0.00000000E+000
+Usage:
+SYMM_REDUCTION
+0.0
+0.0
+0.0
+Description:
+Direction of the external static electric field. Some symmetry operations are not compatible with the direction of an electric field. These operations are used when enforcing the space group.

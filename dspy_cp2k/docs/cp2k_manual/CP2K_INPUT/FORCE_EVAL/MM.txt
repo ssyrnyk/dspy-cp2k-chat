@@ -1,0 +1,11 @@
+# MM — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM.html
+
+MM
+This section contains all information to run a MM calculation.
+Subsections
+FORCEFIELD
+NEIGHBOR_LISTS
+PERIODIC_EFIELD
+POISSON
+PRINT

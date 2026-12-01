@@ -1,0 +1,25 @@
+# Input Reference — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT.html
+
+Input Reference
+Based on CP2K version 2026.2 (Development Version) (
+git:ae2d267
+).
+For past stable releases, see
+CP2K Manual by Version
+.
+Top-level sections
+ATOM
+DEBUG
+EXT_RESTART
+FARMING
+FORCE_EVAL
+GLOBAL
+MOTION
+MULTIPLE_FORCE_EVALS
+NEGF
+OPTIMIZE_BASIS
+OPTIMIZE_INPUT
+SWARM
+TEST
+VIBRATIONAL_ANALYSIS

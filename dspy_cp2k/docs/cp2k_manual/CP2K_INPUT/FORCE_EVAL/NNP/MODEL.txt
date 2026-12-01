@@ -1,0 +1,18 @@
+# MODEL — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP/MODEL.html
+
+MODEL
+Section can be repeated.
+Section for a single NNP model. If this section is repeated, a committee model (C-NNP) is used where the NNP members share the same symmetry functions.
+Keywords
+WEIGHTS
+Keyword descriptions
+WEIGHTS
+🔗
+Type:
+string
+Default:
+weights
+Value must be double-quoted if followed by inline comments.
+Description:
+File containing the weights for the artificial neural networks of the NNP. The specified name is extended by .XXX.data

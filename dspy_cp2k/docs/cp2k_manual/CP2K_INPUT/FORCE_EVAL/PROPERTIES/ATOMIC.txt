@@ -1,0 +1,23 @@
+# ATOMIC — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/ATOMIC.html
+
+ATOMIC
+References:
+Kikuchi2009
+Controls the calculation of atomic properties. Printing is controlled by FORCE_EVAL / PRINT / PROGRAM_RUN_INFO
+Keywords
+ENERGY
+Keyword descriptions
+ENERGY
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+ENERGY
+{logical}
+Description:
+Calculate atomic energies

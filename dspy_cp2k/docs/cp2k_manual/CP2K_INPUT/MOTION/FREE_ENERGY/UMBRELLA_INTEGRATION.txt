@@ -1,0 +1,8 @@
+# UMBRELLA_INTEGRATION — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/UMBRELLA_INTEGRATION.html
+
+UMBRELLA_INTEGRATION
+Controls the calculation of free energy derivatives with the umbrella integration method.
+Subsections
+CONVERGENCE_CONTROL
+UVAR

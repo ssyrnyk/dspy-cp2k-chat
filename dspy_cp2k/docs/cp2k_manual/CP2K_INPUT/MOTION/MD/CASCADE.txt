@@ -1,0 +1,35 @@
+# CASCADE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/CASCADE.html
+
+CASCADE
+Defines the parameters for the setup of a cascade simulation.
+Subsections
+ATOM_LIST
+Keywords
+SECTION_PARAMETERS
+ENERGY
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+&CASCADE
+on
+Description:
+Controls the activation of the CASCADE section.
+ENERGY
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [keV]
+Usage:
+ENERGY
+20.0
+Description:
+Total energy transferred to the system during the cascade event.

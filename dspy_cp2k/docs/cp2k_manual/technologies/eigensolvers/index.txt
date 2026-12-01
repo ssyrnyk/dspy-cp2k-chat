@@ -1,0 +1,9 @@
+# Eigensolvers — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/technologies/eigensolvers/index.html
+
+Eigensolvers
+cuSOLVERMp
+DLA-Future
+ELPA
+CP2K integrates multiple libraries for the solution of eigenvalue problems. ScaLAPACK is a mandatory
+dependency when using MPI, but GPU-accelerated libraries are optionally available.

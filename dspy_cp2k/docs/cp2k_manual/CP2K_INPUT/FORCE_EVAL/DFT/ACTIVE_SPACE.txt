@@ -1,0 +1,203 @@
+# ACTIVE_SPACE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/ACTIVE_SPACE.html
+
+ACTIVE_SPACE
+Define parameters and method to calculate an electronic active space
+Subsections
+ERI
+ERI_GPW
+FCIDUMP
+LOCALIZE
+MIXING
+MOLDEN
+PRINT_ORBITAL_CUBES
+SOCKET
+XC
+Keywords
+SECTION_PARAMETERS
+ACTIVE_ELECTRONS
+ACTIVE_ORBITALS
+ACTIVE_ORBITAL_INDICES
+ALPHA
+AS_SOLVER
+EPS_FCI
+EPS_ITER
+MAX_ITER
+ORBITAL_SELECTION
+QCSCHEMA
+SCF_EMBEDDING
+SUBSPACE_ATOM
+SUBSPACE_SHELL
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+&ACTIVE_SPACE
+ON
+Description:
+Controls the activation of the ACTIVE_SPACE section
+ACTIVE_ELECTRONS
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+ACTIVE_ELECTRONS
+4
+Description:
+The number of active electrons in the CAS space
+ACTIVE_ORBITALS
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+ACTIVE_ORBITALS
+2
+Description:
+The number of active orbitals defining the CAS space.
+ACTIVE_ORBITAL_INDICES
+🔗
+Type:
+integer[ ]
+Default:
+-1
+Usage:
+ACTIVE_ORBITAL_INDICES
+2
+3
+{...}
+Description:
+The indices of the active orbitals. Requires ORBITAL_SELECTION MANUAL! Need to be as many indices as active orbitals times the number of spin channels (2 if ROKS or UKS/LSD else 1). The indices refer to the canonical SCF orbitals ordered by energy: if the SCF orbitals are not canonical (e.g. OT), they are first rotated into canonical orbitals, so the indices do not refer to the original OT orbitals. With OT%ON_THE_FLY_LOC the indices refer to the localized orbitals.
+ALPHA
+🔗
+Type:
+real
+Default:
+8.00000000E-001
+Usage:
+ALPHA
+0.25
+Description:
+Fraction of new density to be mixed with previous one in SCF embedding. Kept for backwards compatibility; prefer ACTIVE_SPACE%MIXING%ALPHA.
+AS_SOLVER
+🔗
+Type:
+enum
+Default:
+NONE
+Usage:
+AS_SOLVER
+FCI
+Description:
+The active space solver for the embedding approach
+Valid values:
+NONE
+NO solver, used to produce FCIDUMP/QCSchema files
+QISKIT
+QISKIT active space solver
+FCI
+LibFCI full-CI active space solver
+EPS_FCI
+🔗
+Type:
+real
+Default:
+1.00000000E-020
+Usage:
+EPS_FCI
+1.0E-20
+Description:
+Squared residual norm (energy variance) threshold, in hartree squared, for AS_SOLVER FCI. This controls the inner FCI solver, not the embedding iterations. Loose values can give inaccurate one-particle density matrices.
+EPS_ITER
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Usage:
+EPS_ITER
+1.0E-6
+Description:
+Energy convergence threshold of the DFT embedding scheme.
+MAX_ITER
+🔗
+Type:
+integer
+Default:
+50
+Usage:
+MAX_ITER
+50
+Description:
+Max number of iterations for the DFT embedding scheme.
+ORBITAL_SELECTION
+🔗
+Type:
+enum
+Default:
+CANONICAL
+Usage:
+ORBITAL_SELECTION
+CANONICAL
+Description:
+Method used to select active space orbitals. CANONICAL and MANUAL use the canonical SCF orbitals unchanged; non-canonical SCF orbitals (e.g. from OT) are first rotated once into canonical orbitals, separately within the occupied and the unoccupied orbitals. Not done for ROKS and for OT%ON_THE_FLY_LOC, where CANONICAL is not possible.
+Valid values:
+CANONICAL
+Select orbitals using energy ordering of canonical orbitals
+WANNIER_PROJECTION
+Select orbitals from projected Wannier functions
+MAO
+Select orbitals from modified atomic orbitals
+MANUAL
+Select canonical orbitals by their indices given in ACTIVE_ORBITAL_INDICES
+QCSCHEMA
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+QCSCHEMA
+<FILENAME>
+Description:
+Name of the QCSchema file, may include a path
+SCF_EMBEDDING
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+F
+Description:
+Whether to turn on the self-consistent embedding scheme
+SUBSPACE_ATOM
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+SUBSPACE_ATOM
+x
+Description:
+Number of atom that defines the subspace to be projected on.
+SUBSPACE_SHELL
+🔗
+Type:
+string
+Default:
+X
+Usage:
+SUBSPACE_SHELL
+3d4s
+Description:
+Shell definition for subsapce.

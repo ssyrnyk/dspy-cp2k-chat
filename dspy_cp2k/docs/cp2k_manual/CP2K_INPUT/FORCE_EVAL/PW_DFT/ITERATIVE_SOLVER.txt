@@ -1,0 +1,192 @@
+# ITERATIVE_SOLVER — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/ITERATIVE_SOLVER.html
+
+ITERATIVE_SOLVER
+iterative_solver section
+Keywords
+CONVERGE_BY_ENERGY
+EARLY_RESTART
+EMPTY_STATES_TOLERANCE
+ENERGY_TOLERANCE
+EXTRA_ORTHO
+INIT_EVAL_OLD
+INIT_SUBSPACE
+LOCKING
+MIN_NUM_RES
+MIN_OCCUPANCY
+MIN_TOLERANCE
+NUM_SINGULAR
+NUM_STEPS
+RELATIVE_TOLERANCE
+RESIDUAL_TOLERANCE
+SUBSPACE_SIZE
+TOLERANCE_RATIO
+TOLERANCE_SCALE
+TYPE
+Keyword descriptions
+CONVERGE_BY_ENERGY
+🔗
+Type:
+integer
+Default:
+1
+Description:
+Defines the flavour of the iterative solver.
+EARLY_RESTART
+🔗
+Type:
+real
+Default:
+5.00000000E-001
+Description:
+Restart early when the ratio unconverged vs lockable vectors drops below this threshold.
+EMPTY_STATES_TOLERANCE
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Additional tolerance for empty states.
+ENERGY_TOLERANCE
+🔗
+Type:
+real
+Default:
+1.00000000E-002
+Description:
+Tolerance for the eigen-energy difference \f
+\( |\epsilon_i^{old} - \epsilon_i^{new} | \f\)
+EXTRA_ORTHO
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Orthogonalize the new subspace basis functions one more time in order to improve the numerical stability.
+INIT_EVAL_OLD
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+Initialize eigen-values with previous (old) values.
+INIT_SUBSPACE
+🔗
+Type:
+enum
+Default:
+LCAO
+Description:
+Tell how to initialize the subspace.
+Valid values:
+LCAO
+RANDOM
+LOCKING
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+Lock eigenvectors of the smallest eigenvalues when they have converged at restart.
+MIN_NUM_RES
+🔗
+Type:
+integer
+Default:
+0
+Description:
+Minimum number of residuals to continue iterative diagonalization process.
+MIN_OCCUPANCY
+🔗
+Type:
+real
+Default:
+1.00000000E-014
+Description:
+Minimum occupancy below which the band is treated as being ‘empty’
+MIN_TOLERANCE
+🔗
+Type:
+real
+Default:
+1.00000000E-013
+Description:
+Minimum tolerance of the iterative solver.
+NUM_SINGULAR
+🔗
+Type:
+integer
+Default:
+-1
+Description:
+Number of singular components for the LAPW Davidson solver.
+NUM_STEPS
+🔗
+Type:
+integer
+Default:
+20
+Description:
+Number of steps (iterations) of the solver.
+RELATIVE_TOLERANCE
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Relative tolerance for the residual L2 norm. (0 means this criterion is effectively not used.
+RESIDUAL_TOLERANCE
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Description:
+Tolerance for the residual L2 norm.
+SUBSPACE_SIZE
+🔗
+Type:
+integer
+Default:
+2
+Description:
+Size of the variational subspace is this number times the number of bands.
+TOLERANCE_RATIO
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Description:
+Fine control of the empty states tolerance.
+TOLERANCE_SCALE
+🔗
+Type:
+real[2]
+Default:
+1.00000000E-001 5.00000000E-001
+Description:
+Scaling parameters of the iterative  solver tolerance.
+TYPE
+🔗
+Type:
+enum
+Default:
+AUTO
+Description:
+Type of the iterative solver.
+Valid values:
+AUTO
+EXACT
+DAVIDSON

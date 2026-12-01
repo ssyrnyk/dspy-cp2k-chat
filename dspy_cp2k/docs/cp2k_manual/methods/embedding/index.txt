@@ -1,0 +1,6 @@
+# Embedding — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/embedding/index.html
+
+Embedding
+Kim-Gordon
+Quantum Embedding Theories

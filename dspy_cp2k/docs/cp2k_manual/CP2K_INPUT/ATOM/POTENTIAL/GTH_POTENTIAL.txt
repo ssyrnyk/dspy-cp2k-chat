@@ -1,0 +1,17 @@
+# GTH_POTENTIAL — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/POTENTIAL/GTH_POTENTIAL.html
+
+GTH_POTENTIAL
+Section used to specify Potentials.
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+string
+Repeatable:
+yes
+Value must be double-quoted if followed by inline comments.
+Description:
+CP2K Pseudo Potential Standard Format (GTH, ALL or KG)

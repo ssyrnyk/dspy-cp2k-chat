@@ -1,0 +1,25 @@
+# FORCEFIELD — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/FORCEFIELD.html
+
+FORCEFIELD
+Section can be repeated.
+Specify information on the QM/MM forcefield
+Subsections
+NONBONDED
+NONBONDED14
+Keywords
+MULTIPLE_POTENTIAL
+Keyword descriptions
+MULTIPLE_POTENTIAL
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+MULTIPLE_POTENTIAL
+T
+Description:
+Enables the possibility to define NONBONDED and NONBONDED14 as a sum of different kinds of potential. Useful for piecewise defined potentials.

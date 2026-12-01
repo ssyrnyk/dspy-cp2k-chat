@@ -1,0 +1,144 @@
+# LINRES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/LINRES.html
+
+LINRES
+References:
+Putrino2000
+,
+Hanasaki2025
+The linear response is used to calculate one of the following properties: nmr, epr, raman, …
+Subsections
+CURRENT
+DCDR
+EPR
+LOCALIZE
+NMR
+POLAR
+PRINT
+SPINSPIN
+VCD
+Keywords
+ENERGY_GAP
+EPS
+EPS_FILTER
+EVERY_N_STEP
+MAX_ITER
+PRECONDITIONER
+RESTART
+RESTART_EVERY
+WFN_RESTART_FILE_NAME
+Keyword descriptions
+ENERGY_GAP
+🔗
+Type:
+real
+Default:
+2.00000000E-001
+Usage:
+ENERGY_GAP
+0.1
+Description:
+Energy gap estimate [a.u.] for preconditioning
+EPS
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Usage:
+EPS
+1.e-6
+Description:
+target accuracy for the convergence of the conjugate gradient.
+EPS_FILTER
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+EPS_FILTER
+1.e-8
+Description:
+Filter threshold for response density matrix.
+EVERY_N_STEP
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+EVERY_N_STEP
+50
+Description:
+Perform a linear response calculation every N-th step for MD run
+MAX_ITER
+🔗
+Type:
+integer
+Default:
+50
+Usage:
+MAX_ITER
+200
+Description:
+Maximum number of conjugate gradient iteration to be performed for one optimization.
+PRECONDITIONER
+🔗
+Type:
+enum
+Default:
+NONE
+Usage:
+PRECONDITIONER
+FULL_ALL
+Description:
+Type of preconditioner to be used with all minimization schemes. They differ in effectiveness, cost of construction, cost of application. Properly preconditioned minimization can be orders of magnitude faster than doing nothing.
+Valid values:
+FULL_ALL
+Most effective state selective preconditioner based on diagonalization, requires the ENERGY_GAP parameter to be an underestimate of the HOMO-LUMO gap. This preconditioner is recommended for almost all systems, except very large systems where make_preconditioner would dominate the total computational cost.
+FULL_SINGLE_INVERSE
+Based on H-eS cholesky inversion, similar to FULL_SINGLE in preconditioning efficiency but cheaper to construct, might be somewhat less robust. Recommended for large systems.
+FULL_SINGLE
+Based on H-eS diagonalisation, not as good as FULL_ALL, but somewhat cheaper to apply.
+FULL_KINETIC
+Cholesky inversion of S and T, fast construction, robust, and relatively good, use for very large systems.
+FULL_S_INVERSE
+Cholesky inversion of S, not as good as FULL_KINETIC, yet equally expensive.
+NONE
+skip preconditioning
+RESTART
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+RESTART
+Description:
+Restart the response calculation if the restart file exists
+RESTART_EVERY
+🔗
+Type:
+integer
+Default:
+50
+Usage:
+RESTART_EVERY
+200
+Description:
+Restart the conjugate gradient after the specified number of iterations.
+WFN_RESTART_FILE_NAME
+🔗
+Type:
+string
+Aliases:
+RESTART_FILE_NAME
+Value must be double-quoted if followed by inline comments.
+Usage:
+WFN_RESTART_FILE_NAME
+<FILENAME>
+Description:
+Root of the file names where to read the response functions from which to restart the calculation of the linear response

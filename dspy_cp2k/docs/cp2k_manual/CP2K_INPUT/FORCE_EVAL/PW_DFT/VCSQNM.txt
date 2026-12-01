@@ -1,0 +1,79 @@
+# VCSQNM — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/VCSQNM.html
+
+VCSQNM
+vcsqnm section
+Keywords
+ALPHA0
+EPS_SUBSP
+FORCES_TOL
+INITIAL_STEP_SIZE
+LATTICE_WEIGHT
+NHIST_MAX
+NUM_STEPS
+STRESS_TOL
+Keyword descriptions
+ALPHA0
+🔗
+Type:
+real
+Default:
+1.00000000E-002
+Description:
+Lower limit on the step size
+EPS_SUBSP
+🔗
+Type:
+real
+Default:
+1.00000000E-003
+Description:
+Lower limit on linear dependencies of basis vectors in history list
+FORCES_TOL
+🔗
+Type:
+real
+Default:
+1.00000000E-004
+Description:
+Total error tolerance on the atomic forces
+INITIAL_STEP_SIZE
+🔗
+Type:
+real
+Default:
+-1.00000000E-001
+Description:
+Initial step size
+LATTICE_WEIGHT
+🔗
+Type:
+real
+Default:
+2.00000000E+000
+Description:
+Weight / size of the supercell that is used to transform lattice derivatives. Use a value between 1 and 2.
+NHIST_MAX
+🔗
+Type:
+integer
+Default:
+10
+Description:
+Maximal number of steps that will be stored in the history list
+NUM_STEPS
+🔗
+Type:
+integer
+Default:
+300
+Description:
+Number of lattice relaxation steps
+STRESS_TOL
+🔗
+Type:
+real
+Default:
+1.00000000E-005
+Description:
+Total error tolerance on the lattice stress

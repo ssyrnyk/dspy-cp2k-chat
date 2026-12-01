@@ -1,0 +1,34 @@
+# VELOCITY_SOFTENING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/VELOCITY_SOFTENING.html
+
+VELOCITY_SOFTENING
+A method to initialize the velocities along low-curvature directions in order to favors MD trajectories to cross rapidly over small energy barriers into neighboring basins. In each iteration the forces are calculated at a point y, which is slightly displaced from the current positions x in the direction of the original velocities v. The velocities are then updated with the force component F_t, which is perpendicular to N. N = v / |v|;  y = x + delta * N;  F_t = F(y) - ⟨ F(y) | N ⟩ * N; v’ = v + alpha * F_t
+Keywords
+ALPHA
+DELTA
+STEPS
+Keyword descriptions
+ALPHA
+🔗
+Type:
+real
+Default:
+1.50000000E-001
+Description:
+Mixing factor used for updating velocities.
+DELTA
+🔗
+Type:
+real
+Default:
+1.00000000E-001
+Description:
+Displacement used to obtain y.
+STEPS
+🔗
+Type:
+integer
+Default:
+0
+Description:
+Number of softening iterations performed. Typical values are around 40 steps.

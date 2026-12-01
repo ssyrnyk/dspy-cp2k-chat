@@ -1,0 +1,117 @@
+# NNP — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP.html
+
+NNP
+References:
+Behler2007
+,
+Behler2011
+,
+Schran2020
+,
+Schran2020b
+This section contains all information to run a Neural Network Potential (NNP) calculation.
+Mentions:
+⭐
+Neural Network Potentials
+Subsections
+BIAS
+MODEL
+PRINT
+Keywords
+GPU_PRECISION
+NNP_INPUT_FILE_NAME
+RAD_SPLINE_N
+SCALE_FILE_NAME
+USE_GPU
+VALIDATE
+VERLET_SKIN
+Keyword descriptions
+GPU_PRECISION
+🔗
+Type:
+enum
+Default:
+DOUBLE
+Usage:
+GPU_PRECISION
+DOUBLE
+Description:
+Floating-point precision of the GPU code path. Only meaningful when the GPU path is active.
+Valid values:
+DOUBLE
+All-FP64 path; reproduces the CPU trajectory within the regression-test tolerances.
+MIXED
+FP32 angular symmetry-function math with FP64 radial functions, network evaluation and every accumulator that sums over neighbours. Faster on GPUs whose single-precision throughput exceeds their double-precision throughput, at the cost of a perturbation of energies and forces that is model dependent (a relative 4.5e-11 on the step-zero energy of the shipped regression-test model, whose tests bound it at 1e-6; measure it for your own).
+NNP_INPUT_FILE_NAME
+🔗
+Type:
+string
+Default:
+input.nn
+Value must be double-quoted if followed by inline comments.
+Description:
+File containing the input information for the setup of the NNP (n2p2/RuNNer format).
+RAD_SPLINE_N
+🔗
+Type:
+integer
+Default:
+8192
+Usage:
+RAD_SPLINE_N
+8192
+Description:
+Number of knots per radial group in the cubic-Hermite spline tables that tabulate the radial symmetry-function product y(r) = exp(-eta*(r-rs)^2) * fcut(r). The value error scales as O(1/n^4) and the force (derivative) error as O(1/n^3); the default keeps both inside the NNP regression tolerance for a radial cutoff of ~12 bohr (value ~1e-14, force ~1e-10). Larger cutoffs or stricter tolerances may need a larger n, with the force term the binding constraint. Memory cost scales linearly in n per group.
+SCALE_FILE_NAME
+🔗
+Type:
+string
+Default:
+scaling.data
+Value must be double-quoted if followed by inline comments.
+Description:
+File containing the scaling information for the symmetry functions of the NNP.
+USE_GPU
+🔗
+Type:
+enum
+Default:
+AUTO
+Usage:
+USE_GPU
+AUTO
+Description:
+Choose between the CPU and GPU code paths for the NNP energy and force evaluation. The GPU path requires a build with CUDA or HIP support; it reproduces the CPU results within the regression-test tolerances. Analytic stress (e.g. NPT) is accumulated on the device by the force-scatter kernels; only energy-only evaluations always use the CPU path.
+Valid values:
+AUTO
+Probe for a GPU at initialization and use it when the build supports one, every rank sees a device, the model fits the compiled-in device-table capacities, and the system is large enough for the transfer and launch overhead to pay off (currently a thousand atoms per rank); otherwise fall back to the CPU.
+ON
+Force the GPU code path; abort if the build has no GPU support or no device is available.
+OFF
+Force the CPU code path.
+VALIDATE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+VALIDATE
+Description:
+When enabled and the GPU code path is active, the CPU reference implementation is run in shadow mode on every force evaluation and its energies, forces and stress are compared with those from the GPU path. If the two results differ by too much then the calculation is aborted. Under USE_GPU AUTO the system-size heuristic is skipped, so the GPU path engages whenever the build and the machine support it. Has no effect when the evaluation runs on the CPU, so the same input can be used on every architecture.
+VERLET_SKIN
+🔗
+Type:
+real
+Default:
+-1.00000000E+000 [bohr]
+Usage:
+VERLET_SKIN
+[bohr]
+0.5
+Description:
+Verlet skin distance for the NNP descriptor neighbour cell-list. The neighbour-list cutoff is (symmetry-function cutoff + skin); the cell-list chain is rebuilt only when an atom drifts more than skin/2 from its rebuild-time position, analogous to the LAMMPS ‘neighbor
+bin’ command. Larger skin reduces the rebuild rate but enlarges the per-atom neighbour list. A negative value (default) selects the automatic heuristic MIN(0.5 bohr, 0.1*cutoff). Useful upper bound is half the smallest perpendicular cell width.

@@ -1,0 +1,13 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT.html
+
+PRINT
+Section controlling the print information during a vibrational analysis.
+Subsections
+BANNER
+CARTESIAN_EIGS
+HESSIAN
+MOLDEN_VIB
+NAMD_PRINT
+PROGRAM_RUN_INFO
+ROTATIONAL_INFO

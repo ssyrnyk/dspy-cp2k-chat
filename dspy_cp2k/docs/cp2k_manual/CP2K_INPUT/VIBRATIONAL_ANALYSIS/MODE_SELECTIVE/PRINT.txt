@@ -1,0 +1,8 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE/PRINT.html
+
+PRINT
+Section can be repeated.
+Controls the printing mode selective vibrational analysis
+Subsections
+MS_RESTART

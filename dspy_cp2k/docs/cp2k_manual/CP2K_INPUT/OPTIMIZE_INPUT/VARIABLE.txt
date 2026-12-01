@@ -1,0 +1,43 @@
+# VARIABLE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/VARIABLE.html
+
+VARIABLE
+Section can be repeated.
+Defines initial values for variables and their labels
+Keywords
+FIXED
+LABEL
+VALUE
+Keyword descriptions
+FIXED
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+FIXED
+Description:
+Is this variable fixed or should it be optimized.
+LABEL
+🔗
+Type:
+string
+Usage:
+LABEL
+PRM01
+Description:
+The label used in the input file, i.e. ${LABEL} will be replaced by the VALUE specified.
+VALUE
+🔗
+Type:
+real
+Default:
+[internal_cp2k]
+Usage:
+VALUE
+0.0
+Description:
+Initial value of the variable

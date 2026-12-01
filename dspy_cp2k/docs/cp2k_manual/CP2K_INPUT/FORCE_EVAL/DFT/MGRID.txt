@@ -1,0 +1,170 @@
+# MGRID — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/MGRID.html
+
+MGRID
+Controls the multigrid used by GPW/GAPW to represent densities, potentials, and Gaussian products on real-space grids.
+Mentions:
+⭐
+Run a First Calculation
+, ⭐
+How to Converge the CUTOFF and REL_CUTOFF
+, ⭐
+Molecular Dynamics
+Subsections
+INTERPOLATOR
+RS_GRID
+Keywords
+COMMENSURATE
+CUTOFF
+MULTIGRID_CUTOFF
+MULTIGRID_SET
+NGRIDS
+PROGRESSION_FACTOR
+REALSPACE
+REL_CUTOFF
+SKIP_LOAD_BALANCE_DISTRIBUTED
+Keyword descriptions
+COMMENSURATE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+commensurate
+Description:
+If the grids should be commensurate. If true overrides the progression factor and the cutoffs of the sub grids
+CUTOFF
+🔗
+Type:
+real
+Default:
+2.80000000E+002 [Ry]
+Usage:
+cutoff
+300
+Description:
+Plane-wave cutoff of the finest real-space grid level. Increasing this value improves the grid representation, but it is not a substitute for converging the Gaussian basis set. Default value for SE or DFTB calculation is 1.0 [Ry].
+Mentions:
+⭐
+Run a First Calculation
+, ⭐
+Basis Sets
+, ⭐
+How to make a SCF run converge
+, ⭐
+How to Converge the CUTOFF and REL_CUTOFF
+, ⭐
+Electrostatics and Poisson Solvers
+, ⭐
+Gaussian Augmented Plane Waves
+, ⭐
+Geometry and cell optimization
+, ⭐
+X-Ray Absorption from TDDFT
+, ⭐
+Molecular Dynamics
+MULTIGRID_CUTOFF
+🔗
+Type:
+real[ ]
+Default:
+[Ry]
+Aliases:
+CUTOFF_LIST
+Usage:
+MULTIGRID_CUTOFF
+200.0
+100.0
+Description:
+List of cutoff values to set up multigrids manually
+MULTIGRID_SET
+🔗
+Type:
+logical
+Default:
+F
+Usage:
+MULTIGRID_SET
+Description:
+Activate a manual setting of the multigrids
+NGRIDS
+🔗
+Type:
+integer
+Default:
+4
+Usage:
+ngrids
+1
+Description:
+Number of multigrid levels. Smooth Gaussian products can be mapped to coarser levels, while sharper products require finer levels.
+Mentions:
+⭐
+How to Converge the CUTOFF and REL_CUTOFF
+PROGRESSION_FACTOR
+🔗
+Type:
+real
+Default:
+3.00000000E+000
+Usage:
+progression_factor
+<integer>
+Description:
+Factor used to derive the cutoff of coarser multigrid levels when they are not given explicitly.
+Mentions:
+⭐
+How to Converge the CUTOFF and REL_CUTOFF
+REALSPACE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+realspace
+Description:
+If both rho and rho_gspace are needed
+REL_CUTOFF
+🔗
+Type:
+real
+Default:
+4.00000000E+001 [Ry]
+Aliases:
+RELATIVE_CUTOFF
+Usage:
+RELATIVE_CUTOFF
+real
+Description:
+Controls to which multigrid level a Gaussian product is mapped. It is the reference cutoff for a Gaussian with exponent alpha=1. Larger values keep more Gaussian products on finer grids and can be important for accurate energies, forces, stress tensors, and variable-cell simulations.
+Mentions:
+⭐
+Run a First Calculation
+, ⭐
+How to make a SCF run converge
+, ⭐
+How to Converge the CUTOFF and REL_CUTOFF
+, ⭐
+Electrostatics and Poisson Solvers
+, ⭐
+Geometry and cell optimization
+, ⭐
+Molecular Dynamics
+SKIP_LOAD_BALANCE_DISTRIBUTED
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+SKIP_LOAD_BALANCE_DISTRIBUTED
+Description:
+Skips load balancing on distributed multigrids.  Memory usage is O(p) so may be used for all but the very largest runs.

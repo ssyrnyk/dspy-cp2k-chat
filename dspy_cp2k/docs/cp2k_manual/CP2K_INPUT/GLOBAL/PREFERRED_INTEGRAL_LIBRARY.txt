@@ -1,0 +1,41 @@
+# PREFERRED_INTEGRAL_LIBRARY — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/PREFERRED_INTEGRAL_LIBRARY.html
+
+PREFERRED_INTEGRAL_LIBRARY
+Selects the implementation of individual Gaussian integral operations.
+Keywords
+COULOMB_2C
+COULOMB_3C
+Keyword descriptions
+COULOMB_2C
+🔗
+Type:
+enum
+Default:
+LIBINT
+Usage:
+COULOMB_2C
+LIBINT
+Description:
+Preferred library for two-center Coulomb integrals (Coulomb_2c). Libint is used by default when available; otherwise the native implementation is used.
+Valid values:
+NATIVE
+Use CP2K’s native implementation.
+LIBINT
+Use the Libint implementation.
+COULOMB_3C
+🔗
+Type:
+enum
+Default:
+LIBINT
+Usage:
+COULOMB_3C
+LIBINT
+Description:
+Preferred library for three-center Coulomb integrals (Coulomb_3c). Libint is used by default when available; otherwise the native implementation is used.
+Valid values:
+NATIVE
+Use CP2K’s native implementation.
+LIBINT
+Use the Libint implementation.

@@ -1,0 +1,140 @@
+# PROGRAM_RUN_INFO — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT/PROGRAM_RUN_INFO.html
+
+PROGRAM_RUN_INFO
+Controls the printing of basic information during the NEGF.
+Subsections
+EACH
+Keywords
+SECTION_PARAMETERS
+ADD_LAST
+COMMON_ITERATION_LEVELS
+FILENAME
+LOG_PRINT_KEY
+PRINT_LEVEL
+__CONTROL_VAL
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+enum
+Default:
+LOW
+Lone keyword:
+LOW
+Usage:
+_SECTION_PARAMETERS_
+Description:
+Level starting at which this property is printed
+Valid values:
+ON
+OFF
+SILENT
+LOW
+MEDIUM
+HIGH
+DEBUG
+ADD_LAST
+🔗
+Type:
+enum
+Default:
+NO
+Usage:
+ADD_LAST
+(NO|NUMERIC|SYMBOLIC)
+Description:
+If the last iteration should be added, and if it should be marked symbolically (with lowercase letter l) or with the iteration number. Not every iteration level is able to identify the last iteration early enough to be able to output. When this keyword is activated all iteration levels are checked for the last iteration step.
+Valid values:
+NO
+Do not mark last iteration specifically
+NUMERIC
+Mark last iteration with its iteration number
+SYMBOLIC
+Mark last iteration with lowercase letter l
+COMMON_ITERATION_LEVELS
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+COMMON_ITERATION_LEVELS
+<INTEGER>
+Description:
+How many iteration levels should be written in the same file (no extra information about the actual iteration level is written to the file). Set to 0 to use the current iteration level, 1 to use the next level, …, in the stack of iteration levels (printed by setting the GLOBAL/ITER_LEVEL_VERBOSITY to STACK).
+FILENAME
+🔗
+Type:
+string
+Default:
+__STD_OUT__
+Value must be double-quoted if followed by inline comments.
+Usage:
+FILENAME
+./filename
+Description:
+Controls part of the filename for output.
+Use
+__STD_OUT__
+(exactly as written here) for the screen or standard logger (stdout).
+Use
+filename
+to obtain
+projectname-filename
+with
+projectname
+defined by &GLOBAL/PROJECT_NAME.
+Use
+./filename
+to get a filename with a middle name (if present), iteration numbers and extension always added to the filename.
+Use
+=filename
+to get
+filename
+always exactly as typed, but please note that this can lead to clashes of filenames.
+LOG_PRINT_KEY
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+LOG_PRINT_KEY
+<LOGICAL>
+Description:
+This keywords enables the logger for the print_key (a message is printed on screen everytime data, controlled by this print_key, are written)
+PRINT_LEVEL
+🔗
+Type:
+enum
+Default:
+LOW
+Aliases:
+IOLEVEL
+Usage:
+PRINT_LEVEL
+HIGH
+Description:
+Determines the verbose level for this section additionally to GLOBAL%PRINT_LEVEL and SECTION_PARAMETERS, which switch on printing.
+Valid values:
+SILENT
+No output
+LOW
+Little output
+MEDIUM
+Quite some output
+HIGH
+Lots of output
+DEBUG
+Everything is written out, useful for debugging purposes only
+__CONTROL_VAL
+🔗
+Type:
+integer
+Default:
+8
+Description:
+hidden parameter that controls storage, printing,… of the print_key

@@ -1,0 +1,69 @@
+# MOVE_TYPE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/TMC/MOVE_TYPE.html
+
+MOVE_TYPE
+Section can be repeated.
+This section specifies the TMC move type, and its properties. Selectable types are: ATOM_TRANS atom translation, MOL_TRANS molecule translation, MOL_ROT molecule rotation, PROT_REORDER proton reordering, PT_SWAP Parallel Tempering swap, VOL_MOVE volume change, ATOM_SWAP swaps two atoms of different type.
+Keywords
+SECTION_PARAMETERS
+ATOMS
+INIT_ACC_PROB
+PROB
+SIZE
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+string
+Default:
+DEFAULT
+Usage:
+ATOM_TRANS
+Description:
+The name of the move type described in this section.
+ATOMS
+🔗
+Type:
+string[ ]
+Repeatable:
+yes
+Usage:
+ATOMS
+{KIND1}
+{KIND2}
+...
+Description:
+Defines the atomic kinds involved in the move. Up to now only used for the atom swap.
+INIT_ACC_PROB
+🔗
+Type:
+real
+Default:
+2.30000000E-001
+Usage:
+INIT_ACC_PROB
+{real}
+Description:
+Defines the initial probability of accepting the move.
+PROB
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+PROB
+{real}
+Description:
+Defines the probability of the move (considering the ration between the selected moves)
+SIZE
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Usage:
+SIZE
+{real}
+Description:
+Defines the size of the move: ATOM_TRANS [A], MOL_TRANS [A], MOL_ROT [degree], PROT_REORDER [], VOL_MOVE [A], ATOM_SWAP

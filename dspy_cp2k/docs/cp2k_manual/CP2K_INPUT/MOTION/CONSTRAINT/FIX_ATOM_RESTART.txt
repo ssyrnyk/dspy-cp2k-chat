@@ -1,0 +1,19 @@
+# FIX_ATOM_RESTART — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/FIX_ATOM_RESTART.html
+
+FIX_ATOM_RESTART
+Specify restart position only for FIXED_ATOMS restraints.
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+real[ ]
+Repeatable:
+yes
+Usage:
+{Real}
+...
+Description:
+The restarting position of fixed atoms for restraints. The order is an internal order. So if you decide to modify these values by hand first think what you’re doing!

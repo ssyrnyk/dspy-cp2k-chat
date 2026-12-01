@@ -1,0 +1,34 @@
+# REPLICA — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/REPLICA.html
+
+REPLICA
+Section can be repeated.
+Specify coordinates and velocities (possibly) of the replica
+Subsections
+COORD
+VELOCITY
+Keywords
+COLLECTIVE
+COORD_FILE_NAME
+Keyword descriptions
+COLLECTIVE
+🔗
+Type:
+real[ ]
+Usage:
+COLLECTIVE
+{real}
+..
+{real}
+Description:
+Specifies the value of the collective variables used in the projected BAND method. The order of the values is the order of the COLLECTIVE section in the constraints/restraints section
+COORD_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+COORD_FILE_NAME
+<CHAR>
+Description:
+Name of the xyz file with coordinates (alternative to &COORD section)

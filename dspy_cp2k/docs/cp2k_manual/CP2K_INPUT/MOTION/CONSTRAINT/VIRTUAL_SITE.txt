@@ -1,0 +1,104 @@
+# VIRTUAL_SITE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/VIRTUAL_SITE.html
+
+VIRTUAL_SITE
+Section can be repeated.
+This section is used to set a virtual interaction-site constraint.
+Subsections
+RESTRAINT
+Keywords
+ATOMS
+EXCLUDE_MM
+EXCLUDE_QM
+INTERMOLECULAR
+MOLECULE
+MOLNAME
+PARAMETERS
+Keyword descriptions
+ATOMS
+🔗
+Type:
+integer[4]
+Usage:
+ATOMS
+1
+2
+3
+4
+Description:
+Atoms’ index on which apply the constraint (v i j k), first is virtual site
+EXCLUDE_MM
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+EXCLUDE_MM
+<LOGICAL>
+Description:
+Does not apply the constraint to the MM region within a QM/MM calculation
+EXCLUDE_QM
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+EXCLUDE_QM
+<LOGICAL>
+Description:
+Does not apply the constraint to the QM region within a QM/MM calculation
+INTERMOLECULAR
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+INTERMOLECULAR
+<LOGICAL>
+Description:
+Specify if the constraint/restraint is intermolecular.
+MOLECULE
+🔗
+Type:
+integer
+Aliases:
+MOL
+Usage:
+MOL
+{integer}
+Description:
+Specifies the molecule number on which constraint will be applied. MOLECULE and MOLNAME keyword exclude themself mutually.
+MOLNAME
+🔗
+Type:
+string
+Aliases:
+SEGNAME
+Usage:
+MOLNAME
+{character}
+Description:
+Specifies the name of the molecule on which the constraint will be applied.
+PARAMETERS
+🔗
+Type:
+real[2]
+Default:
+[internal_cp2k]
+Usage:
+PARAMETERS
+{real}
+{real}
+Description:
+The constrained parameters’ values to construct virtual site. r_v=a
+r_ij+b
+r_kj

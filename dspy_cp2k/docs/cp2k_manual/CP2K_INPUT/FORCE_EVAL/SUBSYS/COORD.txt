@@ -1,0 +1,67 @@
+# COORD — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/COORD.html
+
+COORD
+The coordinates for simple systems (like small QM cells) are specified here by default using explicit XYZ coordinates. Simple products and fractions combined with functions of a single number can be used like 2/3, 0.3*COS(60) or -SQRT(3)/2. More complex systems should be given via an external coordinate file in the SUBSYS%TOPOLOGY section.
+Mentions:
+⭐
+Run a First Calculation
+, ⭐
+Geometry and cell optimization
+Keywords
+DEFAULT_KEYWORD
+SCALED
+UNIT
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+string
+Repeatable:
+yes
+Value must be double-quoted if followed by inline comments.
+Usage:
+{{String}
+{Real}
+{Real}
+{Real}
+{String}}
+Description:
+The atomic coordinates in the format:
+ATOMIC_KIND
+X
+Y
+Z
+MOLNAME
+The
+MOLNAME
+is optional. If not provided the molecule name is internally created. All other fields after
+MOLNAME
+are simply ignored.
+SCALED
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+SCALED
+F
+Description:
+Specify if the coordinates in input are scaled. When true, the coordinates are given in multiples of the lattice vectors.
+UNIT
+🔗
+Type:
+string
+Default:
+angstrom
+Usage:
+UNIT
+angstrom
+Description:
+Specify the unit of measurement for the coordinates in inputAll available CP2K units can be used.
+Mentions:
+⭐
+Run a First Calculation

@@ -1,0 +1,360 @@
+# METADYN — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/METADYN.html
+
+METADYN
+References:
+VandenEijnden2006
+This section sets parameters to set up a calculation of metadynamics.
+Mentions:
+⭐
+Metadynamics
+Subsections
+EXT_LAGRANGE_FS
+EXT_LAGRANGE_SS
+EXT_LAGRANGE_SS0
+EXT_LAGRANGE_VVP
+METAVAR
+MULTIPLE_WALKERS
+PRINT
+SPAWNED_HILLS_HEIGHT
+SPAWNED_HILLS_INVDT
+SPAWNED_HILLS_POS
+SPAWNED_HILLS_SCALE
+Keywords
+COLVAR_AVG_TEMPERATURE_RESTART
+DELTA_T
+DO_HILLS
+HILL_TAIL_CUTOFF
+LAGRANGE
+LANGEVIN
+MIN_DISP
+MIN_NT_HILLS
+NHILLS_START_VAL
+NT_HILLS
+OLD_HILL_NUMBER
+OLD_HILL_STEP
+PLUMED_INPUT_FILE
+P_EXPONENT
+Q_EXPONENT
+SLOW_GROWTH
+STEP_START_VAL
+TAMCSTEPS
+TEMPERATURE
+TEMP_TOL
+TIMESTEP
+USE_PLUMED
+WELL_TEMPERED
+WTGAMMA
+WW
+Keyword descriptions
+COLVAR_AVG_TEMPERATURE_RESTART
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+COLVAR_AVG_TEMPERATURE_RESTART
+0.0
+Description:
+COLVAR average temperature. Only for restarting purposes.
+DELTA_T
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [K]
+Usage:
+DELTA_T
+<REAL>
+Description:
+If Well-tempered metaD is used, the temperature parameter must be specified.
+DO_HILLS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+DO_HILLS
+Description:
+This keyword enables the spawning of the hills. Default .FALSE.
+HILL_TAIL_CUTOFF
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Usage:
+HILL_TAIL_CUTOFF
+<REAL>
+Description:
+By setting this variable larger than 0 the tail of the Gaussian hill is damped to zero faster. Let
+\(X_0\)
+be the location of the Gaussian and
+\(\mathrm{SCALE}\)
+be the width of the Gaussian (for more than one METAVAR,
+\(X_0\)
+and
+\(\mathrm{SCALE}\)
+are METAVAR-dependent), and denote
+\(S=\mathrm{HILL\_TAIL\_CUTOFF} \cdot \mathrm{SCALE}\)
+. The Gaussian function is multiplied by a cutoff function that becomes active at
+\(|x-X_0| \gt S\)
+, namely
+\(\dfrac{1-(|x-X_0|/S)^{P}}{1-(|x-X_0|/S)^{Q}}\)
+LAGRANGE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+LAGRANGE
+Description:
+Specifies whether an extended-lagrangian should be used. Default .FALSE.
+LANGEVIN
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+LANGEVIN
+{logical}
+Description:
+If a Lagrangian scheme is used the eq. motion of the COLVARS are integrated with a LANGEVIN scheme.
+References:
+VandenEijnden2006
+MIN_DISP
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Usage:
+MIN_DISP
+<REAL>
+Description:
+Minimum displacement between hills before placing a new hill.
+MIN_NT_HILLS
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+MIN_NT_HILLS
+{integer}
+Description:
+Specify the minimum MD step interval between spawning two hills. If specified, it must be >= than NT_HILLS. In case MIN_DISP is used, if MIN_DISP is satisfied before MIN_NT_HILLS MD steps have been performed, the MD will continue without any spawning until MIN_NT_HILLS is reached. The default value has the net effect of skipping this check.
+NHILLS_START_VAL
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+nhills_start_val
+<integer>
+Description:
+The starting value of previously spawned hills
+NT_HILLS
+🔗
+Type:
+integer
+Default:
+30
+Usage:
+NT_HILLS
+{integer}
+Description:
+Specify the maximum MD step interval between spawning two hills. When negative, no new hills are spawned and only the hills read from SPAWNED_HILLS_* are in effect. The latter is useful when one wants to add a custom constant bias potential.
+Mentions:
+⭐
+QM/MM with Built-in Force Field
+OLD_HILL_NUMBER
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+OLD_HILL_NUMBER
+<INT>
+Description:
+Index of the last hill spawned for this walker.Needed to calculate MIN_DISP
+OLD_HILL_STEP
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+OLD_HILL_STEP
+<INT>
+Description:
+Timestep of the last hill spawned for this walker.Needed to calculate MIN_DISP
+PLUMED_INPUT_FILE
+🔗
+Type:
+string
+Default:
+./plumed.dat
+Usage:
+PLUMED_INPUT_FILE
+./FILENAME
+Description:
+Specify the file name of the external plumed input file
+P_EXPONENT
+🔗
+Type:
+integer
+Default:
+8
+Usage:
+P_EXPONENT
+<INT>
+Description:
+Exponent
+\(P\)
+at the numerator of the cutoff function to damp the tail of the Gaussian.
+Q_EXPONENT
+🔗
+Type:
+integer
+Default:
+20
+Usage:
+Q_EXPONENT
+<INT>
+Description:
+Exponent
+\(Q\)
+at the denominator of the cutoff function to damp the tail of the Gaussian.
+SLOW_GROWTH
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+SLOW_GROWTH
+{logical}
+Description:
+Let the last hill grow slowly over NT_HILLS.
+STEP_START_VAL
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+step_start_val
+<integer>
+Description:
+The starting step value for metadynamics
+TAMCSTEPS
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+TAMCSteps
+<integer>
+Description:
+Number of sampling points for z
+TEMPERATURE
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [K]
+Usage:
+TEMPERATURE
+<REAL>
+Description:
+If a Lagrangian scheme is used the temperature for the collective variables is specified.
+TEMP_TOL
+🔗
+Type:
+real
+Default:
+0.00000000E+000 [K]
+Usage:
+TEMP_TOL
+<REAL>
+Description:
+If a Lagrangian scheme is used the temperature tolerance for the collective variables is specified.
+TIMESTEP
+🔗
+Type:
+real
+Default:
+5.00000000E-001 [fs]
+Usage:
+timestep
+<real>
+Description:
+The length of an integration step for colvars (TAMC only)
+USE_PLUMED
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+USE_PLUMED
+.FALSE./.TRUE.
+Description:
+Specify whether to use plumed as an external metadynamics driver.
+WELL_TEMPERED
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+WELL_TEMPERED
+Description:
+This keyword enables Well-tempered metadynamics. Default .FALSE.
+References:
+Barducci2008
+WTGAMMA
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+WTGAMMA
+<REAL>
+Description:
+If Well-tempered metaD is used, the gamma parameter must be specified if not DELTA_T.
+WW
+🔗
+Type:
+real
+Default:
+1.00000000E-001 [hartree]
+Usage:
+WW
+<REAL>
+Description:
+Specifies the height of the gaussian to spawn. Default 0.1 .
+Mentions:
+⭐
+QM/MM with Built-in Force Field

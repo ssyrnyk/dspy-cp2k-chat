@@ -1,0 +1,78 @@
+# EIGENSOLVER — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/EIGENSOLVER.html
+
+EIGENSOLVER
+Section can be repeated.
+Benchmark and test the eigensolver routines.
+Keywords
+DIAG_METHOD
+EIGENVALUES
+INIT_METHOD
+N
+N_LOOP
+Keyword descriptions
+DIAG_METHOD
+🔗
+Type:
+enum
+Default:
+SYEVD
+Usage:
+DIAG_METHOD
+syevd
+Description:
+Diagonalization strategy
+Valid values:
+SYEVD
+(sca)lapacks syevd
+SYEVX
+(sca)lapacks syevx
+EIGENVALUES
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+EIGENVALUES
+13
+Description:
+number of eigenvalues to be computed (all=<0)
+INIT_METHOD
+🔗
+Type:
+enum
+Default:
+RANDOM
+Usage:
+INIT_METHOD
+RANDOM
+Description:
+Initialization approach
+Valid values:
+RANDOM
+use a random initial matrix
+READ
+read a matrix from file MATRIX
+N
+🔗
+Type:
+integer
+Default:
+256
+Usage:
+N
+1024
+Description:
+Dimension of the square matrix
+N_LOOP
+🔗
+Type:
+integer
+Default:
+10
+Usage:
+N_LOOP
+10
+Description:
+Number of operations being timed (useful for small matrices).

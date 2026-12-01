@@ -1,0 +1,12 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EIP/PRINT.html
+
+PRINT
+Section of possible print options in EIP code.
+Subsections
+COORD_AVG
+COORD_VAR
+COUNT
+ENERGIES
+ENERGIES_VAR
+FORCES

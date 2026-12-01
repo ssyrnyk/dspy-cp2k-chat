@@ -1,0 +1,31 @@
+# EXTERNAL_VXC — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/METHOD/EXTERNAL_VXC.html
+
+EXTERNAL_VXC
+Section used to specify exernal VXC Potentials.
+Keywords
+FILE_VXC
+GRID_TOL
+Keyword descriptions
+FILE_VXC
+🔗
+Type:
+string[ ]
+Default:
+VXC.dat
+Usage:
+FILE_VXC
+<FILENAME>
+Description:
+Specifies the filename containing the external vxc
+GRID_TOL
+🔗
+Type:
+real
+Default:
+1.00000000E-012
+Usage:
+GRID_TOL
+<REAL>
+Description:
+Tolerance in the equivalence of read-grid in ZMP method

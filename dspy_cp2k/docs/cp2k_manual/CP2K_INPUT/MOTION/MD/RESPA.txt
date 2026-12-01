@@ -1,0 +1,23 @@
+# RESPA — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/RESPA.html
+
+RESPA
+References:
+Tuckerman1992
+,
+Guidon2008
+Multiple timestep integration based on RESPA (implemented for NVE only). RESPA exploits multiple force_eval. In this case the order of the force_eval maps the order of the respa shells from the slowest to the fastest force evaluation. If force_evals share the same subsys, it’s enough then to specify the subsys in the force_eval corresponding at the first index in the multiple_force_eval list. Can be used to speedup classical and ab initio MD simulations.
+Keywords
+FREQUENCY
+Keyword descriptions
+FREQUENCY
+🔗
+Type:
+integer
+Default:
+5
+Usage:
+FREQUENCY
+<INTEGER>
+Description:
+The number of reference MD steps between two RESPA corrections.

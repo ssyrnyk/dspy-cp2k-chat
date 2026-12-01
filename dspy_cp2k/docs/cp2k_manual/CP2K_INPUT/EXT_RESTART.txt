@@ -1,0 +1,374 @@
+# EXT_RESTART — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/EXT_RESTART.html
+
+EXT_RESTART
+Section for external restart, specifies an external input file where to take positions, etc. By default they are all set to TRUE
+Mentions:
+⭐
+QM/MM with Built-in Force Field
+, ⭐
+Restarting CP2K Calculations
+Keywords
+BINARY_RESTART_FILE_NAME
+CUSTOM_PATH
+RESTART_AVERAGES
+RESTART_BAND
+RESTART_BAROSTAT
+RESTART_BAROSTAT_THERMOSTAT
+RESTART_BSSE
+RESTART_CELL
+RESTART_CONSTRAINT
+RESTART_CORE_POS
+RESTART_CORE_VELOCITY
+RESTART_COUNTERS
+RESTART_DEFAULT
+RESTART_DIMER
+RESTART_FILE_NAME
+RESTART_HELIUM_AVERAGES
+RESTART_HELIUM_DENSITIES
+RESTART_HELIUM_FORCE
+RESTART_HELIUM_PERMUTATION
+RESTART_HELIUM_POS
+RESTART_HELIUM_RNG
+RESTART_METADYNAMICS
+RESTART_OPTIMIZE_INPUT_VARIABLES
+RESTART_PINT_GLE
+RESTART_PINT_NOSE
+RESTART_PINT_POS
+RESTART_PINT_VEL
+RESTART_POS
+RESTART_QMMM
+RESTART_RANDOMG
+RESTART_RTP
+RESTART_SHELL_POS
+RESTART_SHELL_THERMOSTAT
+RESTART_SHELL_VELOCITY
+RESTART_TEMPERATURE_ANNEALING
+RESTART_THERMOSTAT
+RESTART_VEL
+RESTART_WALKERS
+Keyword descriptions
+BINARY_RESTART_FILE_NAME
+🔗
+Type:
+string
+Aliases:
+BINARY_RESTART_FILE
+Value must be double-quoted if followed by inline comments.
+Description:
+Specifies the name of an additional restart file from which selected input sections are read in binary format (see SPLIT_RESTART_FILE).
+Mentions:
+⭐
+Restarting CP2K Calculations
+CUSTOM_PATH
+🔗
+Type:
+string
+Repeatable:
+yes
+Description:
+Restarts the given path from the EXTERNAL file. Allows a major flexibility for restarts.
+Mentions:
+⭐
+Restarting CP2K Calculations
+RESTART_AVERAGES
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts information for AVERAGES.
+RESTART_BAND
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts positions and velocities of the Band.
+RESTART_BAROSTAT
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the barostat from the external file
+RESTART_BAROSTAT_THERMOSTAT
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the barostat thermostat from the external file
+RESTART_BSSE
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts information for BSSE calculations.
+RESTART_CELL
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the cell (and cell_ref) from the EXTERNAL file
+RESTART_CONSTRAINT
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts constraint section. It’s necessary when doing restraint calculation to have a perfect energy conservation. For constraints only its use is optional.
+RESTART_CORE_POS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Takes the positions of the cores from the external file (only if shell-model)
+RESTART_CORE_VELOCITY
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Takes the velocities of the shells from the external file (only if shell-model)
+RESTART_COUNTERS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the counters in MD schemes and optimization STEP
+RESTART_DEFAULT
+🔗
+Type:
+logical
+Default:
+T
+Description:
+This keyword controls the default value for all possible restartable keywords, unless explicitly defined. For example setting this keyword to .FALSE. does not restart any quantity. If, at the same time, one keyword is set to .TRUE. only that quantity will be restarted.
+Mentions:
+⭐
+Restarting CP2K Calculations
+RESTART_DIMER
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts information for DIMER geometry optimizations.
+RESTART_FILE_NAME
+🔗
+Type:
+string
+Aliases:
+EXTERNAL_FILE
+Value must be double-quoted if followed by inline comments.
+Description:
+Specifies the name of restart file (or any other input file) to be read. Only fields relevant to a restart will be used (unless switched off with the keywords in this section)
+Mentions:
+⭐
+Restarting CP2K Calculations
+RESTART_HELIUM_AVERAGES
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Restarts average properties from PINT%HELIUM%AVERAGES.
+RESTART_HELIUM_DENSITIES
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Restarts helium density distributions from PINT%HELIUM%RHO.
+RESTART_HELIUM_FORCE
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart helium forces exerted on the solute from PINT%HELIUM%FORCE.
+RESTART_HELIUM_PERMUTATION
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart helium permutation state from PINT%HELIUM%PERM.
+RESTART_HELIUM_POS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart helium positions from PINT%HELIUM%COORD.
+RESTART_HELIUM_RNG
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts helium random number generators from PINT%HELIUM%RNG_STATE.
+RESTART_METADYNAMICS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts hills from a previous metadynamics run from the EXTERNAL file
+RESTART_OPTIMIZE_INPUT_VARIABLES
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart with the optimize input variables
+RESTART_PINT_GLE
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart GLE thermostat for beads from PINT%GLE.
+RESTART_PINT_NOSE
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart Nose thermostat for beads from PINT%NOSE.
+RESTART_PINT_POS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart bead positions from PINT%BEADS%COORD.
+RESTART_PINT_VEL
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restart bead velocities from PINT%BEADS%VELOCITY.
+RESTART_POS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Takes the positions from the external file
+RESTART_QMMM
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the following specific QMMM info: translation vectors.
+RESTART_RANDOMG
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the random number generator from the external file
+RESTART_RTP
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts information for REAL TIME PROPAGATION and EHRENFEST DYNAMICS.
+RESTART_SHELL_POS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Takes the positions of the shells from the external file (only if shell-model)
+RESTART_SHELL_THERMOSTAT
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the shell thermostat from the external file
+RESTART_SHELL_VELOCITY
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Takes the velocities of the shells from the external file (only if shell-model)
+RESTART_TEMPERATURE_ANNEALING
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Restarts external temperature when using TEMPERATURE_ANNEALING.
+RESTART_THERMOSTAT
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts the nose thermostats of the particles from the EXTERNAL file
+RESTART_VEL
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Takes the velocities from the external file
+RESTART_WALKERS
+🔗
+Type:
+logical
+Lone keyword:
+T
+Description:
+Restarts walkers informations from a previous metadynamics run from the EXTERNAL file

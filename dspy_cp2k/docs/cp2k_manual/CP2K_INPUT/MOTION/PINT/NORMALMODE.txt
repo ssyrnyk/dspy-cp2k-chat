@@ -1,0 +1,45 @@
+# NORMALMODE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/NORMALMODE.html
+
+NORMALMODE
+Controls the normal mode transformation
+Keywords
+GAMMA
+MODEFACTOR
+Q_BEAD
+Q_CENTROID
+Keyword descriptions
+GAMMA
+🔗
+Type:
+real
+Default:
+8.00000000E+000
+Description:
+mass scale factor for non-centroid degrees of freedom,                                        naming convention according to Witt, 2008,
+https://doi.org/10.1063/1.3125009
+.
+MODEFACTOR
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Description:
+mass scale factor for non-centroid degrees of freedom
+Q_BEAD
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Description:
+Value of the thermostat mass of non-centroid degrees of freedom
+Q_CENTROID
+🔗
+Type:
+real
+Default:
+-1.00000000E+000
+Description:
+Value of the thermostat mass of centroid degree of freedom

@@ -1,0 +1,27 @@
+# RESTRAINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/RESTRAINT.html
+
+RESTRAINT
+Restraint between two force_eval: E = E1 + k*(E1-E2-t)**2
+Keywords
+RESTRAINT_STRENGTH
+RESTRAINT_TARGET
+Keyword descriptions
+RESTRAINT_STRENGTH
+🔗
+Type:
+real
+Usage:
+RESTRAINT_STRENGTH
+<REAL>
+Description:
+Strength of the restraint (k) in k*(E1-E2-t)**2
+RESTRAINT_TARGET
+🔗
+Type:
+real
+Usage:
+RESTRAINT_TARGET
+<REAL>
+Description:
+Target value of the restraint (t)

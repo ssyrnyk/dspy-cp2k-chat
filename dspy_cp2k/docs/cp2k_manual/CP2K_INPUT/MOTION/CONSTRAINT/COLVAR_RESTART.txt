@@ -1,0 +1,18 @@
+# COLVAR_RESTART — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/COLVAR_RESTART.html
+
+COLVAR_RESTART
+Specify restart position only for COLVAR restraints.
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+real
+Repeatable:
+yes
+Usage:
+{Real}
+Description:
+The restarting values for COLVAR restraints. The order is an internal order. So if you decide to modify these values by hand first think what you’re doing!

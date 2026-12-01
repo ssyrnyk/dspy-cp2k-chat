@@ -1,0 +1,10 @@
+# X-Ray Spectroscopy — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/properties/x-ray/index.html
+
+X-Ray Spectroscopy
+X-Ray Absorption from ΔSCF
+X-Ray Absorption from TDDFT
+X-Ray Absorption from RTP and
+\(\delta\)
+-Kick perturbation
+X-Ray Ab-Initio Correction Scheme

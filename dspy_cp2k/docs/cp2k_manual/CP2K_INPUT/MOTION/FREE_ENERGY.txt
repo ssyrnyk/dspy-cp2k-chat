@@ -1,0 +1,31 @@
+# FREE_ENERGY — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY.html
+
+FREE_ENERGY
+Controls the calculation of free energy and free energy derivatives with different possible methods
+Subsections
+ALCHEMICAL_CHANGE
+FREE_ENERGY_INFO
+METADYN
+UMBRELLA_INTEGRATION
+Keywords
+METHOD
+Keyword descriptions
+METHOD
+🔗
+Type:
+enum
+Default:
+METADYN
+Usage:
+METHOD
+(METADYN|UI|AC)
+Description:
+Defines the method to use to compute free energy.
+Valid values:
+METADYN
+Metadynamics
+UI
+Umbrella Integration
+AC
+Alchemical Change

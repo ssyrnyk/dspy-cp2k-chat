@@ -1,0 +1,46 @@
+# NEIGHBOR_LISTS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM/NEIGHBOR_LISTS.html
+
+NEIGHBOR_LISTS
+This section specifies the input parameters for the construction of neighbor lists.
+Keywords
+GEO_CHECK
+NEIGHBOR_LISTS_FROM_SCRATCH
+VERLET_SKIN
+Keyword descriptions
+GEO_CHECK
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Usage:
+GEO_CHECK
+Description:
+This keyword enables the check that two atoms are never below the minimum value used to construct the splines during the construction of the neighbouring list. Disabling this keyword avoids CP2K to abort in case two atoms are below the minimum value of the radius used to generate the splines.
+NEIGHBOR_LISTS_FROM_SCRATCH
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+neighbor_lists_from_scratch
+logical
+Description:
+This keyword enables the building of the neighbouring list from scratch.
+VERLET_SKIN
+🔗
+Type:
+real
+Default:
+1.00000000E+000 [angstrom]
+Usage:
+VERLET_SKIN
+{real}
+Description:
+Defines the Verlet Skin for the generation of the neighbor lists

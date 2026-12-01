@@ -1,0 +1,34 @@
+# SCRF — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/SCRF.html
+
+SCRF
+Adds an implicit solvation model to the DFT calculation. Know also as Self Consistent Reaction Field.
+Subsections
+PROGRAM_RUN_INFO
+SPHERE
+Keywords
+EPS_OUT
+LMAX
+Keyword descriptions
+EPS_OUT
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+EPS_OUT
+<REAL>
+Description:
+Value of the dielectric constant outside the sphere
+LMAX
+🔗
+Type:
+integer
+Default:
+3
+Usage:
+LMAX
+<INTEGER>
+Description:
+Maximum value of L used in the multipole expansion

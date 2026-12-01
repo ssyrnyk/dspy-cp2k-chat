@@ -1,0 +1,7 @@
+# Polarizable Force Field — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/qm_mm/polarizable_force_field.html
+
+Polarizable Force Field
+Unfortunately no one has gotten around to writing this page yet :-(
+In the meantime, the following links might be helpful:
+Devynck2012

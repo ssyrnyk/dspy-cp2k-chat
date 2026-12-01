@@ -1,0 +1,19 @@
+# FRAGMENT_ENERGIES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE/FRAGMENT_ENERGIES.html
+
+FRAGMENT_ENERGIES
+Section can be repeated.
+This section contains the energies of the fragments already computed. It is useful as a summary and specifically for restarting BSSE runs.
+Keywords
+DEFAULT_KEYWORD
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+real
+Repeatable:
+yes
+Usage:
+{REAL}
+Description:
+The energy computed for each fragment

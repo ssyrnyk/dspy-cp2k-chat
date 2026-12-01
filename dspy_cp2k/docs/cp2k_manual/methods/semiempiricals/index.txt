@@ -1,0 +1,6 @@
+# Semi-Empiricals — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/semiempiricals/index.html
+
+Semi-Empiricals
+Extended Tight Binding
+Density Functional Tight Binding

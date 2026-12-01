@@ -1,0 +1,40 @@
+# CONSTRAIN_EXPONENTS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND/CONSTRAIN_EXPONENTS.html
+
+CONSTRAIN_EXPONENTS
+Section can be repeated.
+specicifies constraints for the exponents to be fitted. Only a single constraint can be applied to an exponent
+Keywords
+BOUNDARIES
+MAX_VAR_FRACTION
+USE_EXP
+Keyword descriptions
+BOUNDARIES
+🔗
+Type:
+real[2]
+Usage:
+BOUNDARIES
+LOWER
+UPPER
+Description:
+Defines the boundaries to which the optimization is restricted. First value is the lower bound, second value is the upper bound.
+MAX_VAR_FRACTION
+🔗
+Type:
+real
+Usage:
+MAX_VAR_FRACTION
+REAL
+Description:
+Defines the maximum fractionr by which the exponent is allowed to vary. e.g. 0.5 allows the exp to vary by 0.5*exp in both directions.
+USE_EXP
+🔗
+Type:
+integer[2]
+Usage:
+USE_EXP
+SET
+IEXP
+Description:
+Defines the exponent to be constraint. The two integers indicate the set number and i’th exponent. The value -1 can be used to mark all sets/exponents in a set.

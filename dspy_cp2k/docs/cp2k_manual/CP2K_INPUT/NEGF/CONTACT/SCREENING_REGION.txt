@@ -1,0 +1,35 @@
+# SCREENING_REGION — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/CONTACT/SCREENING_REGION.html
+
+SCREENING_REGION
+Atoms belonging to the given contact adjacent to the scattering region.
+Keywords
+LIST
+MOLNAME
+Keyword descriptions
+LIST
+🔗
+Type:
+integer[ ]
+Repeatable:
+yes
+Usage:
+LIST
+{integer}
+{integer}
+..
+{integer}
+Description:
+Specifies a list of atoms.
+MOLNAME
+🔗
+Type:
+string[ ]
+Repeatable:
+yes
+Usage:
+MOLNAME
+WAT
+MEOH
+Description:
+Specifies a list of named molecular fragments.

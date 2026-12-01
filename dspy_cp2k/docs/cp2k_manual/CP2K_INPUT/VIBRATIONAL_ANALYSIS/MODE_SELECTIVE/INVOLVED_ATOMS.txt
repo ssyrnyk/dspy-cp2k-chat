@@ -1,0 +1,31 @@
+# INVOLVED_ATOMS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE/INVOLVED_ATOMS.html
+
+INVOLVED_ATOMS
+All parameters needed for the tracking of modes dominated by the motion of selected atoms. Warning, if many atoms are involved, only low frequency modes are detected, since they are more delocalized and match the tracked eigenvector.
+Keywords
+INVOLVED_ATOMS
+RANGE
+Keyword descriptions
+INVOLVED_ATOMS
+🔗
+Type:
+integer[ ]
+Usage:
+INVOLVED_ATOMS
+{integer}
+{integer}
+..
+{integer}
+Description:
+Specifies the list of atoms on which the tracked eigenvector should have the highest value similar to looking for the vibration of a set of atoms
+RANGE
+🔗
+Type:
+real[ ]
+Usage:
+RANGE
+{REAL}
+{REAL}
+Description:
+Specifies the range of wavenumbers in which the modes related to the ATOMS have to be tracked. If not specified frequencies >400cm-1 will be used to avoid tracking of translational or rotational modes

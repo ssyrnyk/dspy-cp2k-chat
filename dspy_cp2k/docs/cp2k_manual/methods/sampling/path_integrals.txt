@@ -1,0 +1,5 @@
+# Path Integrals — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/sampling/path_integrals.html
+
+Path Integrals
+Unfortunately, nobody has gotten around to writing this page yet :-(

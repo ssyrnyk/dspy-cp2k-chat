@@ -1,0 +1,25 @@
+# STRING_METHOD — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/STRING_METHOD.html
+
+STRING_METHOD
+Controls parameters for String Method type calculation only.
+Keywords
+SMOOTHING
+SPLINE_ORDER
+Keyword descriptions
+SMOOTHING
+🔗
+Type:
+real
+Default:
+2.00000000E-001
+Description:
+Smoothing parameter for the reparametrization of the frames.
+SPLINE_ORDER
+🔗
+Type:
+integer
+Default:
+1
+Description:
+Specify the oder of the spline used in the String Method.

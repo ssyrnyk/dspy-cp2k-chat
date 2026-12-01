@@ -1,0 +1,164 @@
+# FORCE_MATCHING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING.html
+
+FORCE_MATCHING
+Section can be repeated.
+Specify the force matching input.
+Subsections
+COMPARE_ENERGIES
+COMPARE_FORCES
+Keywords
+ENERGY_WEIGHT
+FRAME_COUNT
+FRAME_START
+FRAME_STOP
+FRAME_STRIDE
+GROUP_SIZE
+OPTIMIZE_FILE_NAME
+REF_CELL_FILE_NAME
+REF_FORCE_FILE_NAME
+REF_TRAJ_FILE_NAME
+SHIFT_AVERAGE
+SHIFT_MM
+SHIFT_QM
+Keyword descriptions
+ENERGY_WEIGHT
+🔗
+Type:
+real
+Default:
+1.00000000E-001
+Usage:
+ENERGY_WEIGHT
+0.1
+Description:
+Relative weight of the energy RMSD vs the force RMSD
+FRAME_COUNT
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+FRAME_COUNT
+100
+Description:
+Use at most FRAME_COUNT frames from the reference trajectory, adjusting the stride to have them as fas apart as possible (all=-1).
+FRAME_START
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+FRAME_START
+1
+Description:
+starting frame to be used from the reference trajectory
+FRAME_STOP
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+FRAME_STOP
+-1
+Description:
+final frame to be used from the reference trajectory (all=-1)
+FRAME_STRIDE
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+FRAME_STRIDE
+1
+Description:
+stride when using the reference trajectory
+GROUP_SIZE
+🔗
+Type:
+integer
+Default:
+6
+Usage:
+group_size
+2
+Description:
+Gives the preferred size of a working group, groups will always be equal or larger than this size. Usually this should take the number of cores per socket into account for good performance.
+OPTIMIZE_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+OPTIMIZE_FILE_NAME
+my_input.inp
+Description:
+the filename of the input file which contains the parameters to be optimized
+REF_CELL_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+REF_CELL_FILE_NAME
+project.cell
+Description:
+the filename of the reference cell
+REF_FORCE_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+REF_FORCE_FILE_NAME
+frc.xyz
+Description:
+the filename of the reference forces, should also contain the energy
+REF_TRAJ_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+REF_TRAJ_FILE_NAME
+pos.xyz
+Description:
+the filename of the reference coordinates.
+SHIFT_AVERAGE
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+SHIFT_AVERAGE
+Description:
+Shift averages of the energies before computing energy RMSD.
+SHIFT_MM
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+SHIFT_MM
+0.0
+Description:
+Shift of the fit energies applied before computing energy RMSD.
+SHIFT_QM
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+SHIFT_QM
+-17.0
+Description:
+Shift of the reference energies applied before computing energy RMSD.

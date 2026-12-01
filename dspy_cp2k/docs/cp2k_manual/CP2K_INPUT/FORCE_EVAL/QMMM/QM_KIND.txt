@@ -1,0 +1,33 @@
+# QM_KIND — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/QM_KIND.html
+
+QM_KIND
+Section can be repeated.
+Information about the QM kind in the QM/MM scheme
+Mentions:
+⭐
+QM/MM with Built-in Force Field
+Keywords
+SECTION_PARAMETERS
+MM_INDEX
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+string
+Usage:
+O
+Description:
+The QM kind
+MM_INDEX
+🔗
+Type:
+integer[ ]
+Repeatable:
+yes
+Usage:
+MM_INDEX
+1
+2
+Description:
+The indexes of the MM atoms that have this kind. This keyword can be repeated several times (useful if you have to specify many indexes).

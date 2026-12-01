@@ -1,0 +1,8 @@
+# Infrared Spectroscopy — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/properties/infrared.html
+
+Infrared Spectroscopy
+Unfortunately no one has gotten around to writing this page yet :-(
+In the meantime, the following links might be helpful:
+https://brehm-research.de/spectroscopy
+https://www.cp2k.org/exercises:2018_ethz_mmm:infrared_2018

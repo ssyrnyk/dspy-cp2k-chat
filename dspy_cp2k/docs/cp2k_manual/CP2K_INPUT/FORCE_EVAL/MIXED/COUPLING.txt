@@ -1,0 +1,19 @@
+# COUPLING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/COUPLING.html
+
+COUPLING
+Coupling between two force_eval: E=(E1+E2 - sqrt((E1-E2)
+2+4*H12
+2))/2
+Keywords
+COUPLING_PARAMETER
+Keyword descriptions
+COUPLING_PARAMETER
+🔗
+Type:
+real
+Usage:
+COUPLING_PARAMETER
+<REAL>
+Description:
+Coupling parameter H12 used in the coupling

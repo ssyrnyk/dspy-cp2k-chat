@@ -1,0 +1,19 @@
+# Electronic-structure Analysis — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/electronic_structure/index.html
+
+Electronic-structure Analysis
+This section collects documentation for analyzing the electronic structure obtained from CP2K
+calculations. These analyses are typically based on Kohn-Sham eigenvalues, occupations,
+wavefunctions, orbital projections, or related post-SCF quantities, and are used to interpret band
+edges, frontier orbitals, metallicity, defect states, orbital character, and related
+electronic-structure features.
+Molecular orbitals output
+Band Structure
+Band structure from
+GW
+Density of States
+Fractional occupation density
+Population and atomic charges
+RESP Charges
+Wannier90 interface
+Native topology across sliding geometries

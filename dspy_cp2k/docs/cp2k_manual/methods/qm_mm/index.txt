@@ -1,0 +1,12 @@
+# QM/MM — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/qm_mm/index.html
+
+QM/MM
+QM/MM with Built-in Force Field
+QM/MM with GROMACS
+Polarizable Force Field
+Implicit Solvation
+Image Charges
+See also the
+full playlist from BioExcel
+.

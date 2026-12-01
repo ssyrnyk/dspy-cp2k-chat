@@ -1,0 +1,5 @@
+# Implicit Solvation — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/qm_mm/implicit_solvation.html
+
+Implicit Solvation
+Unfortunately, nobody has gotten around to writing this page yet :-(

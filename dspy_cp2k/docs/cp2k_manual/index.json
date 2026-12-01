@@ -1,0 +1,4286 @@
+[
+  {
+    "title": "Run a First Calculation \u2014 CP2K  documentation",
+    "path": "getting-started/first-calculation.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/first-calculation.html",
+    "section": "getting-started",
+    "chars": 10853,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Troubleshooting \u2014 CP2K  documentation",
+    "path": "getting-started/troubleshooting.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/troubleshooting.html",
+    "section": "getting-started",
+    "chars": 12228,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Basis Sets \u2014 CP2K  documentation",
+    "path": "methods/dft/basis_sets.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/basis_sets.html",
+    "section": "methods",
+    "chars": 3944,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "How to make a SCF run converge \u2014 CP2K  documentation",
+    "path": "methods/dft/convergence.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/convergence.html",
+    "section": "methods",
+    "chars": 10368,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "How to Converge the CUTOFF and REL_CUTOFF \u2014 CP2K  documentation",
+    "path": "methods/dft/cutoff.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/cutoff.html",
+    "section": "methods",
+    "chars": 20927,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Gaussian Augmented Plane Waves \u2014 CP2K  documentation",
+    "path": "methods/dft/gapw.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/gapw.html",
+    "section": "methods",
+    "chars": 2548,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Gaussian Plane Wave \u2014 CP2K  documentation",
+    "path": "methods/dft/gpw.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/gpw.html",
+    "section": "methods",
+    "chars": 1199,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "K-Points \u2014 CP2K  documentation",
+    "path": "methods/dft/k-points.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/k-points.html",
+    "section": "methods",
+    "chars": 14301,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Pseudopotentials \u2014 CP2K  documentation",
+    "path": "methods/dft/pseudopotentials.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/pseudopotentials.html",
+    "section": "methods",
+    "chars": 5904,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Geometry and cell optimization \u2014 CP2K  documentation",
+    "path": "methods/optimization/geometry_and_cell_opt.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/optimization/geometry_and_cell_opt.html",
+    "section": "methods",
+    "chars": 27090,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Nudged Elastic Band \u2014 CP2K  documentation",
+    "path": "methods/optimization/nudged_elastic_band.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/optimization/nudged_elastic_band.html",
+    "section": "methods",
+    "chars": 373,
+    "priority": true,
+    "kind": "guide"
+  },
+  {
+    "title": "Acronyms \u2014 CP2K  documentation",
+    "path": "acronyms.txt",
+    "url": "https://manual.cp2k.org/trunk/acronyms.html",
+    "section": "acronyms.html",
+    "chars": 5309,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Build from Source \u2014 CP2K  documentation",
+    "path": "getting-started/build-from-source.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/build-from-source.html",
+    "section": "getting-started",
+    "chars": 21209,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Build with Spack \u2014 CP2K  documentation",
+    "path": "getting-started/build-with-spack.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/build-with-spack.html",
+    "section": "getting-started",
+    "chars": 5012,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Install from Distribution \u2014 CP2K  documentation",
+    "path": "getting-started/distributions.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/distributions.html",
+    "section": "getting-started",
+    "chars": 2188,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Foreword and FAQ \u2014 CP2K  documentation",
+    "path": "getting-started/foreword-and-faq.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/foreword-and-faq.html",
+    "section": "getting-started",
+    "chars": 11903,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Installation \u2014 CP2K  documentation",
+    "path": "getting-started/installation.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/installation.html",
+    "section": "getting-started",
+    "chars": 4394,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Install on macOS \u2014 CP2K  documentation",
+    "path": "getting-started/macos.txt",
+    "url": "https://manual.cp2k.org/trunk/getting-started/macos.html",
+    "section": "getting-started",
+    "chars": 9322,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Constrained Nuclear-Electronic Orbital DFT \u2014 CP2K  documentation",
+    "path": "methods/dft/cneo.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/cneo.html",
+    "section": "methods",
+    "chars": 7024,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Constrained DFT \u2014 CP2K  documentation",
+    "path": "methods/dft/constrained.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/constrained.html",
+    "section": "methods",
+    "chars": 43335,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Electrostatics and Poisson Solvers \u2014 CP2K  documentation",
+    "path": "methods/dft/electrostatics/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/electrostatics/index.html",
+    "section": "methods",
+    "chars": 6706,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "GauXC \u2014 CP2K  documentation",
+    "path": "methods/dft/gauxc.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/gauxc.html",
+    "section": "methods",
+    "chars": 18712,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "HFX with ADMM \u2014 CP2K  documentation",
+    "path": "methods/dft/hartree-fock/admm.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/hartree-fock/admm.html",
+    "section": "methods",
+    "chars": 3200,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Hartree-Fock Exchange \u2014 CP2K  documentation",
+    "path": "methods/dft/hartree-fock/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/hartree-fock/index.html",
+    "section": "methods",
+    "chars": 90,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "HFX-RI for \u0393-Point (non-periodic) \u2014 CP2K  documentation",
+    "path": "methods/dft/hartree-fock/ri_gamma.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/hartree-fock/ri_gamma.html",
+    "section": "methods",
+    "chars": 9702,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "HFX-RI with k-Points \u2014 CP2K  documentation",
+    "path": "methods/dft/hartree-fock/ri_kpoints.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/hartree-fock/ri_kpoints.html",
+    "section": "methods",
+    "chars": 11253,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Density Functional Theory \u2014 CP2K  documentation",
+    "path": "methods/dft/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/index.html",
+    "section": "methods",
+    "chars": 1203,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Linear Scaling DFT \u2014 CP2K  documentation",
+    "path": "methods/dft/linear_scaling.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/linear_scaling.html",
+    "section": "methods",
+    "chars": 210,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Local Resolution of Identity \u2014 CP2K  documentation",
+    "path": "methods/dft/local_ri.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/local_ri.html",
+    "section": "methods",
+    "chars": 3796,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Orbital Transformation \u2014 CP2K  documentation",
+    "path": "methods/dft/orbital_transformation.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/dft/orbital_transformation.html",
+    "section": "methods",
+    "chars": 6391,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Band structure from GW \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/band/gw.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/band/gw.html",
+    "section": "methods",
+    "chars": 17340,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Band Structure \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/band/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/band/index.html",
+    "section": "methods",
+    "chars": 302,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Density of States \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/dos.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/dos.html",
+    "section": "methods",
+    "chars": 12786,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Fractional occupation density \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/fod.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/fod.html",
+    "section": "methods",
+    "chars": 2540,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Electronic-structure Analysis \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/index.html",
+    "section": "methods",
+    "chars": 643,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Molecular orbitals output \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/molecular_orbitals.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/molecular_orbitals.html",
+    "section": "methods",
+    "chars": 15980,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Native topology across sliding geometries \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/phason-topology.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/phason-topology.html",
+    "section": "methods",
+    "chars": 7954,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Population and atomic charges \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/population/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/population/index.html",
+    "section": "methods",
+    "chars": 307,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "RESP Charges \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/population/resp.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/population/resp.html",
+    "section": "methods",
+    "chars": 12650,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Wannier90 interface \u2014 CP2K  documentation",
+    "path": "methods/electronic_structure/wannier90.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/electronic_structure/wannier90.html",
+    "section": "methods",
+    "chars": 20366,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Embedding \u2014 CP2K  documentation",
+    "path": "methods/embedding/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/embedding/index.html",
+    "section": "methods",
+    "chars": 47,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Kim-Gordon \u2014 CP2K  documentation",
+    "path": "methods/embedding/kim-gordon.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/embedding/kim-gordon.html",
+    "section": "methods",
+    "chars": 5059,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Quantum Embedding Theories \u2014 CP2K  documentation",
+    "path": "methods/embedding/qm_qm.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/embedding/qm_qm.html",
+    "section": "methods",
+    "chars": 241,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Atomic Cluster Expansion (ACE) \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/ace.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/ace.html",
+    "section": "methods",
+    "chars": 1238,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "DeePMD-kit \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/deepmd.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/deepmd.html",
+    "section": "methods",
+    "chars": 1654,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Machine Learning \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/index.html",
+    "section": "methods",
+    "chars": 115,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "MACE \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/mace.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/mace.html",
+    "section": "methods",
+    "chars": 2118,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "NequIP and Allegro \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/nequip.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/nequip.html",
+    "section": "methods",
+    "chars": 2792,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Neural Network Potentials \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/nnp.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/nnp.html",
+    "section": "methods",
+    "chars": 11109,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "PAO-ML \u2014 CP2K  documentation",
+    "path": "methods/machine_learning/pao-ml.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/machine_learning/pao-ml.html",
+    "section": "methods",
+    "chars": 8403,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Optimization \u2014 CP2K  documentation",
+    "path": "methods/optimization/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/optimization/index.html",
+    "section": "methods",
+    "chars": 63,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "CC4S interface \u2014 CP2K  documentation",
+    "path": "methods/post_hartree_fock/cc4s.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/post_hartree_fock/cc4s.html",
+    "section": "methods",
+    "chars": 6275,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Post Hartree-Fock \u2014 CP2K  documentation",
+    "path": "methods/post_hartree_fock/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/post_hartree_fock/index.html",
+    "section": "methods",
+    "chars": 1191,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Low-scaling post Hartree-Fock \u2014 CP2K  documentation",
+    "path": "methods/post_hartree_fock/low-scaling.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/post_hartree_fock/low-scaling.html",
+    "section": "methods",
+    "chars": 11529,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "M\u00f8ller\u2013Plesset Perturbation Theory \u2014 CP2K  documentation",
+    "path": "methods/post_hartree_fock/mp2.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/post_hartree_fock/mp2.html",
+    "section": "methods",
+    "chars": 6735,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Preliminaries \u2014 CP2K  documentation",
+    "path": "methods/post_hartree_fock/preliminaries.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/post_hartree_fock/preliminaries.html",
+    "section": "methods",
+    "chars": 6986,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Random-Phase Approximation and Laplace-Transformed Scaled-Opposite-Spin-MP2 \u2014 CP2K  documentation",
+    "path": "methods/post_hartree_fock/rpa.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/post_hartree_fock/rpa.html",
+    "section": "methods",
+    "chars": 5321,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Properties \u2014 CP2K  documentation",
+    "path": "methods/properties/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/index.html",
+    "section": "methods",
+    "chars": 512,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Infrared Spectroscopy \u2014 CP2K  documentation",
+    "path": "methods/properties/infrared.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/infrared.html",
+    "section": "methods",
+    "chars": 242,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Native inversion representations and symmetry indicators \u2014 CP2K  documentation",
+    "path": "methods/properties/inversion_topology.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/inversion_topology.html",
+    "section": "methods",
+    "chars": 9191,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Nuclear Magnetic Resonance \u2014 CP2K  documentation",
+    "path": "methods/properties/nmr.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/nmr.html",
+    "section": "methods",
+    "chars": 95,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "GW + Bethe-Salpeter equation \u2014 CP2K  documentation",
+    "path": "methods/properties/optical/bethe-salpeter.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/optical/bethe-salpeter.html",
+    "section": "methods",
+    "chars": 31351,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Optical Spectroscopy \u2014 CP2K  documentation",
+    "path": "methods/properties/optical/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/optical/index.html",
+    "section": "methods",
+    "chars": 3854,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Real-Time Bethe-Salpeter Propagation \u2014 CP2K  documentation",
+    "path": "methods/properties/optical/rtbse.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/optical/rtbse.html",
+    "section": "methods",
+    "chars": 13395,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Time-Dependent DFT \u2014 CP2K  documentation",
+    "path": "methods/properties/optical/tddft.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/optical/tddft.html",
+    "section": "methods",
+    "chars": 23865,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Simulating Vibronic Effects in Optical Spectra \u2014 CP2K  documentation",
+    "path": "methods/properties/optical/vibronicspec.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/optical/vibronicspec.html",
+    "section": "methods",
+    "chars": 16165,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Quadratic pseudospectrum \u2014 CP2K  documentation",
+    "path": "methods/properties/quadratic_pseudospectrum.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/quadratic_pseudospectrum.html",
+    "section": "methods",
+    "chars": 2579,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Raman Spectroscopy \u2014 CP2K  documentation",
+    "path": "methods/properties/raman.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/raman.html",
+    "section": "methods",
+    "chars": 87,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Spectral localizers \u2014 CP2K  documentation",
+    "path": "methods/properties/spectral_localizer.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/spectral_localizer.html",
+    "section": "methods",
+    "chars": 3403,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "STM images \u2014 CP2K  documentation",
+    "path": "methods/properties/stm_images.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/stm_images.html",
+    "section": "methods",
+    "chars": 5524,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "X-Ray Ab-Initio Correction Scheme \u2014 CP2K  documentation",
+    "path": "methods/properties/x-ray/correction_scheme.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/x-ray/correction_scheme.html",
+    "section": "methods",
+    "chars": 11622,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "X-Ray Absorption from RTP and \\(\\delta\\)-Kick perturbation \u2014 CP2K  documentation",
+    "path": "methods/properties/x-ray/delta-kick.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/x-ray/delta-kick.html",
+    "section": "methods",
+    "chars": 10845,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "X-Ray Absorption from \u0394SCF \u2014 CP2K  documentation",
+    "path": "methods/properties/x-ray/delta-scf.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/x-ray/delta-scf.html",
+    "section": "methods",
+    "chars": 14205,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "X-Ray Spectroscopy \u2014 CP2K  documentation",
+    "path": "methods/properties/x-ray/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/x-ray/index.html",
+    "section": "methods",
+    "chars": 167,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "X-Ray Absorption from TDDFT \u2014 CP2K  documentation",
+    "path": "methods/properties/x-ray/tddft.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/x-ray/tddft.html",
+    "section": "methods",
+    "chars": 22966,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "QM/MM with Built-in Force Field \u2014 CP2K  documentation",
+    "path": "methods/qm_mm/builtin.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/qm_mm/builtin.html",
+    "section": "methods",
+    "chars": 17576,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "QM/MM with GROMACS \u2014 CP2K  documentation",
+    "path": "methods/qm_mm/gromacs.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/qm_mm/gromacs.html",
+    "section": "methods",
+    "chars": 1566,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Image Charges \u2014 CP2K  documentation",
+    "path": "methods/qm_mm/image_charges.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/qm_mm/image_charges.html",
+    "section": "methods",
+    "chars": 4670,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Implicit Solvation \u2014 CP2K  documentation",
+    "path": "methods/qm_mm/implicit_solvation.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/qm_mm/implicit_solvation.html",
+    "section": "methods",
+    "chars": 87,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "QM/MM \u2014 CP2K  documentation",
+    "path": "methods/qm_mm/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/qm_mm/index.html",
+    "section": "methods",
+    "chars": 156,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Polarizable Force Field \u2014 CP2K  documentation",
+    "path": "methods/qm_mm/polarizable_force_field.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/qm_mm/polarizable_force_field.html",
+    "section": "methods",
+    "chars": 158,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Restarting CP2K Calculations \u2014 CP2K  documentation",
+    "path": "methods/restarting.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/restarting.html",
+    "section": "methods",
+    "chars": 22197,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Constrained molecular dynamics \u2014 CP2K  documentation",
+    "path": "methods/sampling/constrained_dynamics.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/constrained_dynamics.html",
+    "section": "methods",
+    "chars": 8462,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Real-Time Propagation and Ehrenfest MD \u2014 CP2K  documentation",
+    "path": "methods/sampling/ehrenfest.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/ehrenfest.html",
+    "section": "methods",
+    "chars": 20264,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "i-PI \u2014 CP2K  documentation",
+    "path": "methods/sampling/i-pi.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/i-pi.html",
+    "section": "methods",
+    "chars": 3513,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Sampling \u2014 CP2K  documentation",
+    "path": "methods/sampling/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/index.html",
+    "section": "methods",
+    "chars": 190,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Langevin Dynamics \u2014 CP2K  documentation",
+    "path": "methods/sampling/langevin_dynamics.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/langevin_dynamics.html",
+    "section": "methods",
+    "chars": 6134,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Metadynamics \u2014 CP2K  documentation",
+    "path": "methods/sampling/metadynamics.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/metadynamics.html",
+    "section": "methods",
+    "chars": 9551,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Molecular Dynamics \u2014 CP2K  documentation",
+    "path": "methods/sampling/molecular_dynamics.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/molecular_dynamics.html",
+    "section": "methods",
+    "chars": 20057,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Monte Carlo \u2014 CP2K  documentation",
+    "path": "methods/sampling/monte_carlo.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/monte_carlo.html",
+    "section": "methods",
+    "chars": 8715,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Surface Hopping with NEWTON-X \u2014 CP2K  documentation",
+    "path": "methods/sampling/newton-x.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/newton-x.html",
+    "section": "methods",
+    "chars": 13106,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Path Integrals \u2014 CP2K  documentation",
+    "path": "methods/sampling/path_integrals.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/sampling/path_integrals.html",
+    "section": "methods",
+    "chars": 83,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Density Functional Tight Binding \u2014 CP2K  documentation",
+    "path": "methods/semiempiricals/dftb.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/semiempiricals/dftb.html",
+    "section": "methods",
+    "chars": 101,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Semi-Empiricals \u2014 CP2K  documentation",
+    "path": "methods/semiempiricals/index.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/semiempiricals/index.html",
+    "section": "methods",
+    "chars": 71,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Extended Tight Binding \u2014 CP2K  documentation",
+    "path": "methods/semiempiricals/xtb.txt",
+    "url": "https://manual.cp2k.org/trunk/methods/semiempiricals/xtb.html",
+    "section": "methods",
+    "chars": 17269,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "CUDA \u2014 CP2K  documentation",
+    "path": "technologies/accelerators/cuda.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/accelerators/cuda.html",
+    "section": "technologies",
+    "chars": 1481,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "HIP / ROCm \u2014 CP2K  documentation",
+    "path": "technologies/accelerators/hip.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/accelerators/hip.html",
+    "section": "technologies",
+    "chars": 1397,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Accelerators \u2014 CP2K  documentation",
+    "path": "technologies/accelerators/index.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/accelerators/index.html",
+    "section": "technologies",
+    "chars": 35,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "OpenCL \u2014 CP2K  documentation",
+    "path": "technologies/accelerators/opencl.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/accelerators/opencl.html",
+    "section": "technologies",
+    "chars": 3723,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "cuSOLVERMp \u2014 CP2K  documentation",
+    "path": "technologies/eigensolvers/cusolvermp.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/eigensolvers/cusolvermp.html",
+    "section": "technologies",
+    "chars": 1289,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "DLA-Future \u2014 CP2K  documentation",
+    "path": "technologies/eigensolvers/dlaf.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/eigensolvers/dlaf.html",
+    "section": "technologies",
+    "chars": 2309,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "ELPA \u2014 CP2K  documentation",
+    "path": "technologies/eigensolvers/elpa.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/eigensolvers/elpa.html",
+    "section": "technologies",
+    "chars": 370,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Eigensolvers \u2014 CP2K  documentation",
+    "path": "technologies/eigensolvers/index.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/eigensolvers/index.html",
+    "section": "technologies",
+    "chars": 223,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Libraries \u2014 CP2K  documentation",
+    "path": "technologies/libraries.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/libraries.html",
+    "section": "technologies",
+    "chars": 22803,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Python interface \u2014 CP2K  documentation",
+    "path": "technologies/python.txt",
+    "url": "https://manual.cp2k.org/trunk/technologies/python.html",
+    "section": "technologies",
+    "chars": 37302,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Units \u2014 CP2K  documentation",
+    "path": "units.txt",
+    "url": "https://manual.cp2k.org/trunk/units.html",
+    "section": "units.html",
+    "chars": 2558,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "CP2K Manual by Version \u2014 CP2K  documentation",
+    "path": "versions.txt",
+    "url": "https://manual.cp2k.org/trunk/versions.html",
+    "section": "versions.html",
+    "chars": 143,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "Input Reference \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT.html",
+    "section": "CP2K_INPUT.html",
+    "chars": 301,
+    "priority": false,
+    "kind": "guide"
+  },
+  {
+    "title": "ATOM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM.html",
+    "section": "CP2K_INPUT",
+    "chars": 2540,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "AE_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/AE_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/AE_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3178,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/AE_BASIS/BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/AE_BASIS/BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 267,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "METHOD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/METHOD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/METHOD.html",
+    "section": "CP2K_INPUT",
+    "chars": 1285,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXTERNAL_VXC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/METHOD/EXTERNAL_VXC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/METHOD/EXTERNAL_VXC.html",
+    "section": "CP2K_INPUT",
+    "chars": 382,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "XC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/METHOD/XC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/METHOD/XC.html",
+    "section": "CP2K_INPUT",
+    "chars": 2131,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ZMP \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/METHOD/ZMP.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/METHOD/ZMP.html",
+    "section": "CP2K_INPUT",
+    "chars": 643,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "OPTIMIZATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/OPTIMIZATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/OPTIMIZATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 720,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POTENTIAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/POTENTIAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/POTENTIAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 1471,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ECP \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/POTENTIAL/ECP.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/POTENTIAL/ECP.html",
+    "section": "CP2K_INPUT",
+    "chars": 237,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GTH_POTENTIAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/POTENTIAL/GTH_POTENTIAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/POTENTIAL/GTH_POTENTIAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 270,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POWELL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/POWELL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/POWELL.html",
+    "section": "CP2K_INPUT",
+    "chars": 3869,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PP_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PP_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PP_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3181,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PP_BASIS/BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PP_BASIS/BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 267,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 282,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ADMM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/ADMM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/ADMM.html",
+    "section": "CP2K_INPUT",
+    "chars": 2725,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ANALYZE_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/ANALYZE_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/ANALYZE_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3075,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BASIS_SET \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/BASIS_SET.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/BASIS_SET.html",
+    "section": "CP2K_INPUT",
+    "chars": 2710,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIT_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/FIT_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/FIT_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2712,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIT_DENSITY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/FIT_DENSITY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/FIT_DENSITY.html",
+    "section": "CP2K_INPUT",
+    "chars": 2881,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIT_KGPOT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/FIT_KGPOT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/FIT_KGPOT.html",
+    "section": "CP2K_INPUT",
+    "chars": 3013,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIT_PSEUDO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/FIT_PSEUDO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/FIT_PSEUDO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2714,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GEOMETRICAL_RESPONSE_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/GEOMETRICAL_RESPONSE_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/GEOMETRICAL_RESPONSE_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 4847,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "METHOD_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/METHOD_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/METHOD_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2718,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ORBITALS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/ORBITALS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/ORBITALS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2870,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POTENTIAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/POTENTIAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/POTENTIAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 2710,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_BANNER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/PROGRAM_BANNER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/PROGRAM_BANNER.html",
+    "section": "CP2K_INPUT",
+    "chars": 2733,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESPONSE_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/RESPONSE_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/RESPONSE_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3024,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCF_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/SCF_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/SCF_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2712,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SEPARABLE_GAUSSIAN_PSEUDO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/SEPARABLE_GAUSSIAN_PSEUDO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/SEPARABLE_GAUSSIAN_PSEUDO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2779,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "UPF_FILE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/PRINT/UPF_FILE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/PRINT/UPF_FILE.html",
+    "section": "CP2K_INPUT",
+    "chars": 2709,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "REFERENCE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/REFERENCE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/REFERENCE.html",
+    "section": "CP2K_INPUT",
+    "chars": 393,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POTENTIAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/ATOM/REFERENCE/POTENTIAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/REFERENCE/POTENTIAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 1471,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DEBUG \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/DEBUG.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/DEBUG.html",
+    "section": "CP2K_INPUT",
+    "chars": 2028,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/DEBUG/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/DEBUG/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2732,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/DEBUG/PROGRAM_RUN_INFO/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/DEBUG/PROGRAM_RUN_INFO/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXT_RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/EXT_RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/EXT_RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 6477,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FARMING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FARMING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING.html",
+    "section": "CP2K_INPUT",
+    "chars": 2334,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "JOB \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FARMING/JOB.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING/JOB.html",
+    "section": "CP2K_INPUT",
+    "chars": 1846,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FARMING/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2730,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FARMING/PROGRAM_RUN_INFO/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING/PROGRAM_RUN_INFO/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FARMING/RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING/RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 2718,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FARMING/RESTART/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING/RESTART/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCE_EVAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 1752,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BSSE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/BSSE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE.html",
+    "section": "CP2K_INPUT",
+    "chars": 290,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONFIGURATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/BSSE/CONFIGURATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE/CONFIGURATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 1133,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FRAGMENT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/BSSE/FRAGMENT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE/FRAGMENT.html",
+    "section": "CP2K_INPUT",
+    "chars": 245,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FRAGMENT_ENERGIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/BSSE/FRAGMENT_ENERGIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE/FRAGMENT_ENERGIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 337,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/BSSE/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/BSSE/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 90,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DFT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT.html",
+    "section": "CP2K_INPUT",
+    "chars": 8645,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ACTIVE_SPACE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/ACTIVE_SPACE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/ACTIVE_SPACE.html",
+    "section": "CP2K_INPUT",
+    "chars": 3691,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ALMO_SCF \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/ALMO_SCF.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/ALMO_SCF.html",
+    "section": "CP2K_INPUT",
+    "chars": 4914,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "AUXILIARY_DENSITY_MATRIX_METHOD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/AUXILIARY_DENSITY_MATRIX_METHOD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/AUXILIARY_DENSITY_MATRIX_METHOD.html",
+    "section": "CP2K_INPUT",
+    "chars": 3969,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DENSITY_FITTING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/DENSITY_FITTING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/DENSITY_FITTING.html",
+    "section": "CP2K_INPUT",
+    "chars": 1139,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EFIELD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/EFIELD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/EFIELD.html",
+    "section": "CP2K_INPUT",
+    "chars": 2608,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ENERGY_CORRECTION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/ENERGY_CORRECTION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/ENERGY_CORRECTION.html",
+    "section": "CP2K_INPUT",
+    "chars": 8857,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXCITED_STATES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/EXCITED_STATES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/EXCITED_STATES.html",
+    "section": "CP2K_INPUT",
+    "chars": 1413,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXTERNAL_DENSITY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/EXTERNAL_DENSITY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/EXTERNAL_DENSITY.html",
+    "section": "CP2K_INPUT",
+    "chars": 1592,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXTERNAL_POTENTIAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/EXTERNAL_POTENTIAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/EXTERNAL_POTENTIAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 3772,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXTERNAL_VXC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/EXTERNAL_VXC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/EXTERNAL_VXC.html",
+    "section": "CP2K_INPUT",
+    "chars": 602,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FDE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/FDE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/FDE.html",
+    "section": "CP2K_INPUT",
+    "chars": 3163,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HAIRY_PROBES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/HAIRY_PROBES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/HAIRY_PROBES.html",
+    "section": "CP2K_INPUT",
+    "chars": 920,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HARRIS_METHOD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/HARRIS_METHOD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/HARRIS_METHOD.html",
+    "section": "CP2K_INPUT",
+    "chars": 3545,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "KG_METHOD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/KG_METHOD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/KG_METHOD.html",
+    "section": "CP2K_INPUT",
+    "chars": 1100,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "KPOINTS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/KPOINTS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/KPOINTS.html",
+    "section": "CP2K_INPUT",
+    "chars": 6595,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "KPOINT_SET \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/KPOINT_SET.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/KPOINT_SET.html",
+    "section": "CP2K_INPUT",
+    "chars": 696,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LOCALIZE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/LOCALIZE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/LOCALIZE.html",
+    "section": "CP2K_INPUT",
+    "chars": 6457,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LOW_SPIN_ROKS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/LOW_SPIN_ROKS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/LOW_SPIN_ROKS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1110,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LS_SCF \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/LS_SCF.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/LS_SCF.html",
+    "section": "CP2K_INPUT",
+    "chars": 6854,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MGRID \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/MGRID.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/MGRID.html",
+    "section": "CP2K_INPUT",
+    "chars": 3004,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PERIODIC_EFIELD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/PERIODIC_EFIELD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/PERIODIC_EFIELD.html",
+    "section": "CP2K_INPUT",
+    "chars": 2255,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PLANAR_AVERAGED_V_HARTREE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/PLANAR_AVERAGED_V_HARTREE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/PLANAR_AVERAGED_V_HARTREE.html",
+    "section": "CP2K_INPUT",
+    "chars": 642,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PLANAR_COUNTER_CHARGE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/PLANAR_COUNTER_CHARGE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/PLANAR_COUNTER_CHARGE.html",
+    "section": "CP2K_INPUT",
+    "chars": 825,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POISSON \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/POISSON.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/POISSON.html",
+    "section": "CP2K_INPUT",
+    "chars": 1805,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 860,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "QS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/QS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/QS.html",
+    "section": "CP2K_INPUT",
+    "chars": 13899,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "REAL_TIME_PROPAGATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/REAL_TIME_PROPAGATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/REAL_TIME_PROPAGATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 9173,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RELATIVISTIC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/RELATIVISTIC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/RELATIVISTIC.html",
+    "section": "CP2K_INPUT",
+    "chars": 1270,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCCS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/SCCS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/SCCS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3902,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCF \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/SCF.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/SCF.html",
+    "section": "CP2K_INPUT",
+    "chars": 6314,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCRF \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/SCRF.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/SCRF.html",
+    "section": "CP2K_INPUT",
+    "chars": 436,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SIC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/SIC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/SIC.html",
+    "section": "CP2K_INPUT",
+    "chars": 1383,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SMEAGOL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/SMEAGOL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/SMEAGOL.html",
+    "section": "CP2K_INPUT",
+    "chars": 20415,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TRANSPORT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/TRANSPORT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/TRANSPORT.html",
+    "section": "CP2K_INPUT",
+    "chars": 6005,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "XAS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/XAS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/XAS.html",
+    "section": "CP2K_INPUT",
+    "chars": 4643,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "XAS_TDP \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/XAS_TDP.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/XAS_TDP.html",
+    "section": "CP2K_INPUT",
+    "chars": 5602,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "XC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/DFT/XC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/XC.html",
+    "section": "CP2K_INPUT",
+    "chars": 2202,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EIP \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/EIP.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EIP.html",
+    "section": "CP2K_INPUT",
+    "chars": 855,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/EIP/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EIP/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 119,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EMBED \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/EMBED.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EMBED.html",
+    "section": "CP2K_INPUT",
+    "chars": 803,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MAPPING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/EMBED/MAPPING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EMBED/MAPPING.html",
+    "section": "CP2K_INPUT",
+    "chars": 402,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/EMBED/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EMBED/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 82,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EXTERNAL_POTENTIAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/EXTERNAL_POTENTIAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/EXTERNAL_POTENTIAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 2648,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MIXED \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED.html",
+    "section": "CP2K_INPUT",
+    "chars": 1702,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COUPLING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/COUPLING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/COUPLING.html",
+    "section": "CP2K_INPUT",
+    "chars": 250,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GENERIC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/GENERIC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/GENERIC.html",
+    "section": "CP2K_INPUT",
+    "chars": 2713,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LINEAR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/LINEAR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/LINEAR.html",
+    "section": "CP2K_INPUT",
+    "chars": 222,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MAPPING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/MAPPING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/MAPPING.html",
+    "section": "CP2K_INPUT",
+    "chars": 402,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MIXED_CDFT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/MIXED_CDFT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/MIXED_CDFT.html",
+    "section": "CP2K_INPUT",
+    "chars": 7668,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 89,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTRAINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MIXED/RESTRAINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/RESTRAINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 367,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM.html",
+    "section": "CP2K_INPUT",
+    "chars": 133,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCEFIELD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MM/FORCEFIELD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM/FORCEFIELD.html",
+    "section": "CP2K_INPUT",
+    "chars": 3088,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NEIGHBOR_LISTS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MM/NEIGHBOR_LISTS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM/NEIGHBOR_LISTS.html",
+    "section": "CP2K_INPUT",
+    "chars": 920,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PERIODIC_EFIELD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MM/PERIODIC_EFIELD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM/PERIODIC_EFIELD.html",
+    "section": "CP2K_INPUT",
+    "chars": 2255,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POISSON \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MM/POISSON.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM/POISSON.html",
+    "section": "CP2K_INPUT",
+    "chars": 1619,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/MM/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MM/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 184,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NNP \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/NNP.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP.html",
+    "section": "CP2K_INPUT",
+    "chars": 4141,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BIAS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/NNP/BIAS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP/BIAS.html",
+    "section": "CP2K_INPUT",
+    "chars": 735,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MODEL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/NNP/MODEL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP/MODEL.html",
+    "section": "CP2K_INPUT",
+    "chars": 452,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/NNP/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 117,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 210,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DISTRIBUTION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/DISTRIBUTION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/DISTRIBUTION.html",
+    "section": "CP2K_INPUT",
+    "chars": 2738,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DISTRIBUTION1D \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/DISTRIBUTION1D.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/DISTRIBUTION1D.html",
+    "section": "CP2K_INPUT",
+    "chars": 2720,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DISTRIBUTION2D \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/DISTRIBUTION2D.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/DISTRIBUTION2D.html",
+    "section": "CP2K_INPUT",
+    "chars": 2737,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/FORCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/FORCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3171,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GRID_INFORMATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/GRID_INFORMATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/GRID_INFORMATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 2757,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GRRM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/GRRM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/GRRM.html",
+    "section": "CP2K_INPUT",
+    "chars": 2711,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 3003,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCINE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/SCINE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/SCINE.html",
+    "section": "CP2K_INPUT",
+    "chars": 2694,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "STRESS_TENSOR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/STRESS_TENSOR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/STRESS_TENSOR.html",
+    "section": "CP2K_INPUT",
+    "chars": 3138,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TOTAL_NUMBERS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PRINT/TOTAL_NUMBERS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PRINT/TOTAL_NUMBERS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2734,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROPERTIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 314,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ATOMIC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/ATOMIC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/ATOMIC.html",
+    "section": "CP2K_INPUT",
+    "chars": 291,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BANDSTRUCTURE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/BANDSTRUCTURE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/BANDSTRUCTURE.html",
+    "section": "CP2K_INPUT",
+    "chars": 540,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BSE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/BSE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/BSE.html",
+    "section": "CP2K_INPUT",
+    "chars": 6338,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ET_COUPLING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/ET_COUPLING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/ET_COUPLING.html",
+    "section": "CP2K_INPUT",
+    "chars": 420,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIT_CHARGE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/FIT_CHARGE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/FIT_CHARGE.html",
+    "section": "CP2K_INPUT",
+    "chars": 3024,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "KUBO_TRANSPORT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/KUBO_TRANSPORT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/KUBO_TRANSPORT.html",
+    "section": "CP2K_INPUT",
+    "chars": 4731,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LINRES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/LINRES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/LINRES.html",
+    "section": "CP2K_INPUT",
+    "chars": 2803,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NONLINEAR_OPTICS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/NONLINEAR_OPTICS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/NONLINEAR_OPTICS.html",
+    "section": "CP2K_INPUT",
+    "chars": 8353,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "QUADRATIC_PSEUDOSPECTRUM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/QUADRATIC_PSEUDOSPECTRUM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/QUADRATIC_PSEUDOSPECTRUM.html",
+    "section": "CP2K_INPUT",
+    "chars": 4255,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESP \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/RESP.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/RESP.html",
+    "section": "CP2K_INPUT",
+    "chars": 2432,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RIXS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/RIXS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/RIXS.html",
+    "section": "CP2K_INPUT",
+    "chars": 863,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SPECTRAL_LOCALIZER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/SPECTRAL_LOCALIZER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/SPECTRAL_LOCALIZER.html",
+    "section": "CP2K_INPUT",
+    "chars": 6710,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TDDFPT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/TDDFPT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/TDDFPT.html",
+    "section": "CP2K_INPUT",
+    "chars": 6161,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TIP_SCAN \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PROPERTIES/TIP_SCAN.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/TIP_SCAN.html",
+    "section": "CP2K_INPUT",
+    "chars": 1141,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PW_DFT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT.html",
+    "section": "CP2K_INPUT",
+    "chars": 839,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONTROL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/CONTROL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/CONTROL.html",
+    "section": "CP2K_INPUT",
+    "chars": 3311,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DFTD3 \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/DFTD3.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/DFTD3.html",
+    "section": "CP2K_INPUT",
+    "chars": 2307,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DFTD4 \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/DFTD4.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/DFTD4.html",
+    "section": "CP2K_INPUT",
+    "chars": 1696,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ITERATIVE_SOLVER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/ITERATIVE_SOLVER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/ITERATIVE_SOLVER.html",
+    "section": "CP2K_INPUT",
+    "chars": 2771,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MIXER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/MIXER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/MIXER.html",
+    "section": "CP2K_INPUT",
+    "chars": 907,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PARAMETERS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/PARAMETERS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/PARAMETERS.html",
+    "section": "CP2K_INPUT",
+    "chars": 5391,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 71,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SETTINGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/SETTINGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/SETTINGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2582,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VCSQNM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/PW_DFT/VCSQNM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PW_DFT/VCSQNM.html",
+    "section": "CP2K_INPUT",
+    "chars": 1033,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "QMMM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM.html",
+    "section": "CP2K_INPUT",
+    "chars": 4615,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CELL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/CELL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/CELL.html",
+    "section": "CP2K_INPUT",
+    "chars": 6594,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCEFIELD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/FORCEFIELD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/FORCEFIELD.html",
+    "section": "CP2K_INPUT",
+    "chars": 408,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCE_MIXING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/FORCE_MIXING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/FORCE_MIXING.html",
+    "section": "CP2K_INPUT",
+    "chars": 4126,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "IMAGE_CHARGE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/IMAGE_CHARGE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/IMAGE_CHARGE.html",
+    "section": "CP2K_INPUT",
+    "chars": 2206,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "INTERPOLATOR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/INTERPOLATOR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/INTERPOLATOR.html",
+    "section": "CP2K_INPUT",
+    "chars": 1432,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LINK \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/LINK.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/LINK.html",
+    "section": "CP2K_INPUT",
+    "chars": 2753,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MM_KIND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/MM_KIND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/MM_KIND.html",
+    "section": "CP2K_INPUT",
+    "chars": 558,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PERIODIC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/PERIODIC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/PERIODIC.html",
+    "section": "CP2K_INPUT",
+    "chars": 804,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 281,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "QM_KIND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/QM_KIND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/QM_KIND.html",
+    "section": "CP2K_INPUT",
+    "chars": 467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "WALLS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/QMMM/WALLS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/WALLS.html",
+    "section": "CP2K_INPUT",
+    "chars": 781,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESCALE_FORCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/RESCALE_FORCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/RESCALE_FORCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 422,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SUBSYS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS.html",
+    "section": "CP2K_INPUT",
+    "chars": 624,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CELL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/CELL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/CELL.html",
+    "section": "CP2K_INPUT",
+    "chars": 6858,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COLVAR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/COLVAR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/COLVAR.html",
+    "section": "CP2K_INPUT",
+    "chars": 524,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COORD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/COORD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/COORD.html",
+    "section": "CP2K_INPUT",
+    "chars": 1248,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CORE_COORD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/CORE_COORD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/CORE_COORD.html",
+    "section": "CP2K_INPUT",
+    "chars": 883,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CORE_VELOCITY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/CORE_VELOCITY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/CORE_VELOCITY.html",
+    "section": "CP2K_INPUT",
+    "chars": 342,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "KIND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/KIND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/KIND.html",
+    "section": "CP2K_INPUT",
+    "chars": 8621,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MULTIPOLES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/MULTIPOLES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/MULTIPOLES.html",
+    "section": "CP2K_INPUT",
+    "chars": 95,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 164,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RNG_INIT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/RNG_INIT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/RNG_INIT.html",
+    "section": "CP2K_INPUT",
+    "chars": 309,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL_COORD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/SHELL_COORD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/SHELL_COORD.html",
+    "section": "CP2K_INPUT",
+    "chars": 887,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL_VELOCITY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/SHELL_VELOCITY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/SHELL_VELOCITY.html",
+    "section": "CP2K_INPUT",
+    "chars": 346,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TOPOLOGY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/TOPOLOGY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/TOPOLOGY.html",
+    "section": "CP2K_INPUT",
+    "chars": 6294,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VELOCITY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/FORCE_EVAL/SUBSYS/VELOCITY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/VELOCITY.html",
+    "section": "CP2K_INPUT",
+    "chars": 592,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GLOBAL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL.html",
+    "section": "CP2K_INPUT",
+    "chars": 16957,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DBCSR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/DBCSR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/DBCSR.html",
+    "section": "CP2K_INPUT",
+    "chars": 2971,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ACC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/DBCSR/ACC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/DBCSR/ACC.html",
+    "section": "CP2K_INPUT",
+    "chars": 1493,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TENSOR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/DBCSR/TENSOR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/DBCSR/TENSOR.html",
+    "section": "CP2K_INPUT",
+    "chars": 564,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/FM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/FM.html",
+    "section": "CP2K_INPUT",
+    "chars": 1234,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FM_DIAG_SETTINGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/FM_DIAG_SETTINGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/FM_DIAG_SETTINGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1971,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GRID \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/GRID.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/GRID.html",
+    "section": "CP2K_INPUT",
+    "chars": 1026,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PREFERRED_INTEGRAL_LIBRARY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/PREFERRED_INTEGRAL_LIBRARY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/PREFERRED_INTEGRAL_LIBRARY.html",
+    "section": "CP2K_INPUT",
+    "chars": 797,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 3716,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/PRINT/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/PRINT/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2758,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/PROGRAM_RUN_INFO/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/PROGRAM_RUN_INFO/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "REFERENCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/REFERENCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/REFERENCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 2788,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/REFERENCES/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/REFERENCES/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TIMINGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/TIMINGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/TIMINGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3829,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/GLOBAL/TIMINGS/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/GLOBAL/TIMINGS/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MOTION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION.html",
+    "section": "CP2K_INPUT",
+    "chars": 199,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BAND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND.html",
+    "section": "CP2K_INPUT",
+    "chars": 2903,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BANNER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/BANNER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/BANNER.html",
+    "section": "CP2K_INPUT",
+    "chars": 2707,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CI_NEB \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/CI_NEB.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/CI_NEB.html",
+    "section": "CP2K_INPUT",
+    "chars": 236,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONVERGENCE_CONTROL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/CONVERGENCE_CONTROL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/CONVERGENCE_CONTROL.html",
+    "section": "CP2K_INPUT",
+    "chars": 672,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONVERGENCE_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/CONVERGENCE_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/CONVERGENCE_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2749,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ENERGY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/ENERGY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/ENERGY.html",
+    "section": "CP2K_INPUT",
+    "chars": 2698,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FINAL_BAND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/FINAL_BAND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/FINAL_BAND.html",
+    "section": "CP2K_INPUT",
+    "chars": 3070,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "OPTIMIZE_BAND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/OPTIMIZE_BAND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/OPTIMIZE_BAND.html",
+    "section": "CP2K_INPUT",
+    "chars": 977,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 3643,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "REPLICA \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/REPLICA.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/REPLICA.html",
+    "section": "CP2K_INPUT",
+    "chars": 640,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "REPLICA_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/REPLICA_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/REPLICA_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2741,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "STRING_METHOD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/BAND/STRING_METHOD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/BAND/STRING_METHOD.html",
+    "section": "CP2K_INPUT",
+    "chars": 360,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CELL_OPT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CELL_OPT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CELL_OPT.html",
+    "section": "CP2K_INPUT",
+    "chars": 7423,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BFGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CELL_OPT/BFGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CELL_OPT/BFGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1598,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CG \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CELL_OPT/CG.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CELL_OPT/CG.html",
+    "section": "CP2K_INPUT",
+    "chars": 841,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LBFGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CELL_OPT/LBFGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CELL_OPT/LBFGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2093,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CELL_OPT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CELL_OPT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 132,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONSTRAINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1143,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COLLECTIVE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/COLLECTIVE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/COLLECTIVE.html",
+    "section": "CP2K_INPUT",
+    "chars": 2283,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COLVAR_RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/COLVAR_RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/COLVAR_RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 341,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONSTRAINT_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/CONSTRAINT_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/CONSTRAINT_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2733,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIXED_ATOMS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/FIXED_ATOMS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/FIXED_ATOMS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2463,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIX_ATOM_RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/FIX_ATOM_RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/FIX_ATOM_RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 365,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "G3X3 \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/G3X3.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/G3X3.html",
+    "section": "CP2K_INPUT",
+    "chars": 1311,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "G4X6 \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/G4X6.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/G4X6.html",
+    "section": "CP2K_INPUT",
+    "chars": 1329,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HBONDS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/HBONDS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/HBONDS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1312,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LAGRANGE_MULTIPLIERS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/LAGRANGE_MULTIPLIERS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/LAGRANGE_MULTIPLIERS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2982,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VIRTUAL_SITE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/CONSTRAINT/VIRTUAL_SITE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/CONSTRAINT/VIRTUAL_SITE.html",
+    "section": "CP2K_INPUT",
+    "chars": 1386,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DRIVER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/DRIVER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/DRIVER.html",
+    "section": "CP2K_INPUT",
+    "chars": 878,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FLEXIBLE_PARTITIONING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FLEXIBLE_PARTITIONING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FLEXIBLE_PARTITIONING.html",
+    "section": "CP2K_INPUT",
+    "chars": 1551,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONTROL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FLEXIBLE_PARTITIONING/CONTROL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FLEXIBLE_PARTITIONING/CONTROL.html",
+    "section": "CP2K_INPUT",
+    "chars": 2711,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "WEIGHTS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FLEXIBLE_PARTITIONING/WEIGHTS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FLEXIBLE_PARTITIONING/WEIGHTS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2750,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FREE_ENERGY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FREE_ENERGY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY.html",
+    "section": "CP2K_INPUT",
+    "chars": 434,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ALCHEMICAL_CHANGE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FREE_ENERGY/ALCHEMICAL_CHANGE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/ALCHEMICAL_CHANGE.html",
+    "section": "CP2K_INPUT",
+    "chars": 1258,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FREE_ENERGY_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FREE_ENERGY/FREE_ENERGY_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/FREE_ENERGY_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2771,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "METADYN \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FREE_ENERGY/METADYN.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/METADYN.html",
+    "section": "CP2K_INPUT",
+    "chars": 5595,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "UMBRELLA_INTEGRATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/FREE_ENERGY/UMBRELLA_INTEGRATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/FREE_ENERGY/UMBRELLA_INTEGRATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 147,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GEO_OPT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/GEO_OPT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT.html",
+    "section": "CP2K_INPUT",
+    "chars": 4404,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BFGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/GEO_OPT/BFGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/BFGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1684,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CG \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/GEO_OPT/CG.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/CG.html",
+    "section": "CP2K_INPUT",
+    "chars": 841,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LBFGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/GEO_OPT/LBFGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/LBFGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2265,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/GEO_OPT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 127,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TRANSITION_STATE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/GEO_OPT/TRANSITION_STATE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/TRANSITION_STATE.html",
+    "section": "CP2K_INPUT",
+    "chars": 408,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC.html",
+    "section": "CP2K_INPUT",
+    "chars": 4633,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "AVBMC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MC/AVBMC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC/AVBMC.html",
+    "section": "CP2K_INPUT",
+    "chars": 862,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MAX_DISPLACEMENTS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MC/MAX_DISPLACEMENTS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC/MAX_DISPLACEMENTS.html",
+    "section": "CP2K_INPUT",
+    "chars": 116,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MOVE_PROBABILITIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MC/MOVE_PROBABILITIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC/MOVE_PROBABILITIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 1083,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MOVE_UPDATES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MC/MOVE_UPDATES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC/MOVE_UPDATES.html",
+    "section": "CP2K_INPUT",
+    "chars": 565,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MD \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD.html",
+    "section": "CP2K_INPUT",
+    "chars": 7112,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ADIABATIC_DYNAMICS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/ADIABATIC_DYNAMICS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/ADIABATIC_DYNAMICS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1068,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "AVERAGES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/AVERAGES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/AVERAGES.html",
+    "section": "CP2K_INPUT",
+    "chars": 690,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BAROSTAT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/BAROSTAT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/BAROSTAT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1063,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CASCADE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/CASCADE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/CASCADE.html",
+    "section": "CP2K_INPUT",
+    "chars": 437,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ELECTRONS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/ELECTRONS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/ELECTRONS.html",
+    "section": "CP2K_INPUT",
+    "chars": 8198,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "INITIAL_VIBRATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/INITIAL_VIBRATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/INITIAL_VIBRATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 1925,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LANGEVIN \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/LANGEVIN.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/LANGEVIN.html",
+    "section": "CP2K_INPUT",
+    "chars": 1070,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MSST \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/MSST.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/MSST.html",
+    "section": "CP2K_INPUT",
+    "chars": 898,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 560,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "REFTRAJ \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/REFTRAJ.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/REFTRAJ.html",
+    "section": "CP2K_INPUT",
+    "chars": 5316,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESPA \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/RESPA.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/RESPA.html",
+    "section": "CP2K_INPUT",
+    "chars": 684,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/SHELL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/SHELL.html",
+    "section": "CP2K_INPUT",
+    "chars": 1272,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "THERMAL_REGION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/THERMAL_REGION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/THERMAL_REGION.html",
+    "section": "CP2K_INPUT",
+    "chars": 1134,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "THERMOSTAT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/THERMOSTAT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/THERMOSTAT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1093,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VELOCITY_SOFTENING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/MD/VELOCITY_SOFTENING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MD/VELOCITY_SOFTENING.html",
+    "section": "CP2K_INPUT",
+    "chars": 891,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 2295,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BEADS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/BEADS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/BEADS.html",
+    "section": "CP2K_INPUT",
+    "chars": 75,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GLE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/GLE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/GLE.html",
+    "section": "CP2K_INPUT",
+    "chars": 899,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HELIUM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/HELIUM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/HELIUM.html",
+    "section": "CP2K_INPUT",
+    "chars": 3644,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "INIT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/INIT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/INIT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1832,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NORMALMODE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/NORMALMODE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/NORMALMODE.html",
+    "section": "CP2K_INPUT",
+    "chars": 706,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NOSE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/NOSE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/NOSE.html",
+    "section": "CP2K_INPUT",
+    "chars": 199,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PIGLET \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/PIGLET.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/PIGLET.html",
+    "section": "CP2K_INPUT",
+    "chars": 925,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PILE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/PILE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/PILE.html",
+    "section": "CP2K_INPUT",
+    "chars": 796,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 269,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "QTB \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/QTB.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/QTB.html",
+    "section": "CP2K_INPUT",
+    "chars": 1098,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "STAGING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PINT/STAGING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/STAGING.html",
+    "section": "CP2K_INPUT",
+    "chars": 296,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 667,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CELL \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/CELL.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/CELL.html",
+    "section": "CP2K_INPUT",
+    "chars": 2872,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CORE_FORCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/CORE_FORCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/CORE_FORCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3685,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CORE_TRAJECTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/CORE_TRAJECTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/CORE_TRAJECTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 4612,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CORE_VELOCITIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/CORE_VELOCITIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/CORE_VELOCITIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3698,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FINAL_STRUCTURE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/FINAL_STRUCTURE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/FINAL_STRUCTURE.html",
+    "section": "CP2K_INPUT",
+    "chars": 3925,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/FORCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/FORCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3637,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCE_MIXING_LABELS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/FORCE_MIXING_LABELS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/FORCE_MIXING_LABELS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3525,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MIXED_ENERGIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/MIXED_ENERGIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/MIXED_ENERGIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 2785,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "POLAR_MATRIX \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/POLAR_MATRIX.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/POLAR_MATRIX.html",
+    "section": "CP2K_INPUT",
+    "chars": 2717,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 4301,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART_HISTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/RESTART_HISTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/RESTART_HISTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 2867,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL_FORCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/SHELL_FORCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/SHELL_FORCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3688,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL_TRAJECTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/SHELL_TRAJECTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/SHELL_TRAJECTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 4615,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL_VELOCITIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/SHELL_VELOCITIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/SHELL_VELOCITIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3701,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "STRESS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/STRESS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/STRESS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2730,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "STRUCTURE_DATA \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/STRUCTURE_DATA.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/STRUCTURE_DATA.html",
+    "section": "CP2K_INPUT",
+    "chars": 4146,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TRAJECTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/TRAJECTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/TRAJECTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 4625,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TRANSLATION_VECTOR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/TRANSLATION_VECTOR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/TRANSLATION_VECTOR.html",
+    "section": "CP2K_INPUT",
+    "chars": 2828,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VELOCITIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/PRINT/VELOCITIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT/VELOCITIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 4079,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHELL_OPT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/SHELL_OPT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/SHELL_OPT.html",
+    "section": "CP2K_INPUT",
+    "chars": 3930,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BFGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/SHELL_OPT/BFGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/SHELL_OPT/BFGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1598,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CG \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/SHELL_OPT/CG.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/SHELL_OPT/CG.html",
+    "section": "CP2K_INPUT",
+    "chars": 841,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "LBFGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/SHELL_OPT/LBFGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/SHELL_OPT/LBFGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2093,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/SHELL_OPT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/SHELL_OPT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 135,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TMC \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/TMC.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/TMC.html",
+    "section": "CP2K_INPUT",
+    "chars": 6221,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MOVE_TYPE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/TMC/MOVE_TYPE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/TMC/MOVE_TYPE.html",
+    "section": "CP2K_INPUT",
+    "chars": 1233,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NMC_MOVES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/TMC/NMC_MOVES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/TMC/NMC_MOVES.html",
+    "section": "CP2K_INPUT",
+    "chars": 1059,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TMC_ANALYSIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/TMC/TMC_ANALYSIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/TMC/TMC_ANALYSIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1738,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TMC_ANALYSIS_FILES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MOTION/TMC/TMC_ANALYSIS_FILES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/TMC/TMC_ANALYSIS_FILES.html",
+    "section": "CP2K_INPUT",
+    "chars": 3235,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MULTIPLE_FORCE_EVALS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/MULTIPLE_FORCE_EVALS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/MULTIPLE_FORCE_EVALS.html",
+    "section": "CP2K_INPUT",
+    "chars": 758,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NEGF \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF.html",
+    "section": "CP2K_INPUT",
+    "chars": 2973,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONTACT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/CONTACT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/CONTACT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1575,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BULK_REGION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/CONTACT/BULK_REGION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/CONTACT/BULK_REGION.html",
+    "section": "CP2K_INPUT",
+    "chars": 392,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/CONTACT/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/CONTACT/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 61,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/CONTACT/RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/CONTACT/RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 1317,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCREENING_REGION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/CONTACT/SCREENING_REGION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/CONTACT/SCREENING_REGION.html",
+    "section": "CP2K_INPUT",
+    "chars": 382,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MIXING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/MIXING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/MIXING.html",
+    "section": "CP2K_INPUT",
+    "chars": 6553,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 465,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DOS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/PRINT/DOS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT/DOS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3065,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/PRINT/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2779,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/PRINT/RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT/RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 3285,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TRANSMISSION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/PRINT/TRANSMISSION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT/TRANSMISSION.html",
+    "section": "CP2K_INPUT",
+    "chars": 3047,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCATTERING_REGION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/SCATTERING_REGION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/SCATTERING_REGION.html",
+    "section": "CP2K_INPUT",
+    "chars": 385,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/SCATTERING_REGION/RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/SCATTERING_REGION/RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 1296,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SCF \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/NEGF/SCF.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/SCF.html",
+    "section": "CP2K_INPUT",
+    "chars": 407,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "OPTIMIZE_BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2868,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FIT_KIND \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND.html",
+    "section": "CP2K_INPUT",
+    "chars": 2709,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CONSTRAIN_EXPONENTS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND/CONSTRAIN_EXPONENTS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND/CONSTRAIN_EXPONENTS.html",
+    "section": "CP2K_INPUT",
+    "chars": 852,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DERIVED_BASIS_SETS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND/DERIVED_BASIS_SETS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FIT_KIND/DERIVED_BASIS_SETS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1277,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FRONTIER_ORBITALS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/FRONTIER_ORBITALS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FRONTIER_ORBITALS.html",
+    "section": "CP2K_INPUT",
+    "chars": 8636,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FRONTIER_ORBITAL_SCREENING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/FRONTIER_ORBITAL_SCREENING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/FRONTIER_ORBITAL_SCREENING.html",
+    "section": "CP2K_INPUT",
+    "chars": 1436,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "OPTIMIZATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/OPTIMIZATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/OPTIMIZATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 513,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TRAINING_FILES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_BASIS/TRAINING_FILES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_BASIS/TRAINING_FILES.html",
+    "section": "CP2K_INPUT",
+    "chars": 644,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "OPTIMIZE_INPUT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1124,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "FORCE_MATCHING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING.html",
+    "section": "CP2K_INPUT",
+    "chars": 2570,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COMPARE_ENERGIES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING/COMPARE_ENERGIES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING/COMPARE_ENERGIES.html",
+    "section": "CP2K_INPUT",
+    "chars": 2732,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COMPARE_FORCES \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING/COMPARE_FORCES.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/FORCE_MATCHING/COMPARE_FORCES.html",
+    "section": "CP2K_INPUT",
+    "chars": 2726,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HISTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/HISTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/HISTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 2717,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/HISTORY/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/HISTORY/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RESTART \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/RESTART.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/RESTART.html",
+    "section": "CP2K_INPUT",
+    "chars": 3271,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/RESTART/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/RESTART/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VARIABLE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/OPTIMIZE_INPUT/VARIABLE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/OPTIMIZE_INPUT/VARIABLE.html",
+    "section": "CP2K_INPUT",
+    "chars": 506,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SWARM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM.html",
+    "section": "CP2K_INPUT",
+    "chars": 1008,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GLOBAL_OPT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/GLOBAL_OPT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT.html",
+    "section": "CP2K_INPUT",
+    "chars": 1146,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HISTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/GLOBAL_OPT/HISTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT/HISTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 496,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MINIMA_CRAWLING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/GLOBAL_OPT/MINIMA_CRAWLING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT/MINIMA_CRAWLING.html",
+    "section": "CP2K_INPUT",
+    "chars": 1162,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MINIMA_HOPPING \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/GLOBAL_OPT/MINIMA_HOPPING.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT/MINIMA_HOPPING.html",
+    "section": "CP2K_INPUT",
+    "chars": 1288,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRESS_TRAJECTORY \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/GLOBAL_OPT/PROGRESS_TRAJECTORY.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT/PROGRESS_TRAJECTORY.html",
+    "section": "CP2K_INPUT",
+    "chars": 2984,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 158,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "COMMUNICATION_LOG \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/PRINT/COMMUNICATION_LOG.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/PRINT/COMMUNICATION_LOG.html",
+    "section": "CP2K_INPUT",
+    "chars": 2905,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MASTER_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/PRINT/MASTER_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/PRINT/MASTER_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2768,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "WORKER_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/SWARM/PRINT/WORKER_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/PRINT/WORKER_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2767,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "TEST \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST.html",
+    "section": "CP2K_INPUT",
+    "chars": 2538,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CP_DBCSR \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/CP_DBCSR.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/CP_DBCSR.html",
+    "section": "CP2K_INPUT",
+    "chars": 2683,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CP_FM_GEMM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/CP_FM_GEMM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/CP_FM_GEMM.html",
+    "section": "CP2K_INPUT",
+    "chars": 1481,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "DBM \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/DBM.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/DBM.html",
+    "section": "CP2K_INPUT",
+    "chars": 1950,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EIGENSOLVER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/EIGENSOLVER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/EIGENSOLVER.html",
+    "section": "CP2K_INPUT",
+    "chars": 849,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ERI_MME_TEST \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/ERI_MME_TEST.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/ERI_MME_TEST.html",
+    "section": "CP2K_INPUT",
+    "chars": 1997,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ERI_MME \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/ERI_MME_TEST/ERI_MME.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/ERI_MME_TEST/ERI_MME.html",
+    "section": "CP2K_INPUT",
+    "chars": 1681,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "GRID_INFORMATION \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/GRID_INFORMATION.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/GRID_INFORMATION.html",
+    "section": "CP2K_INPUT",
+    "chars": 2777,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/GRID_INFORMATION/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/GRID_INFORMATION/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2725,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "EACH \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/PROGRAM_RUN_INFO/EACH.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/PROGRAM_RUN_INFO/EACH.html",
+    "section": "CP2K_INPUT",
+    "chars": 3467,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PW_TRANSFER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/PW_TRANSFER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/PW_TRANSFER.html",
+    "section": "CP2K_INPUT",
+    "chars": 1432,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RS_PW_TRANSFER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/RS_PW_TRANSFER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/RS_PW_TRANSFER.html",
+    "section": "CP2K_INPUT",
+    "chars": 630,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "RS_GRID \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/RS_PW_TRANSFER/RS_GRID.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/RS_PW_TRANSFER/RS_GRID.html",
+    "section": "CP2K_INPUT",
+    "chars": 1836,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "SHG_INTEGRALS_TEST \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/SHG_INTEGRALS_TEST.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/SHG_INTEGRALS_TEST.html",
+    "section": "CP2K_INPUT",
+    "chars": 2334,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BASIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/TEST/SHG_INTEGRALS_TEST/BASIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/TEST/SHG_INTEGRALS_TEST/BASIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 1514,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "VIBRATIONAL_ANALYSIS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS.html",
+    "section": "CP2K_INPUT",
+    "chars": 2318,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MODE_SELECTIVE \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE.html",
+    "section": "CP2K_INPUT",
+    "chars": 2502,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "INVOLVED_ATOMS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE/INVOLVED_ATOMS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE/INVOLVED_ATOMS.html",
+    "section": "CP2K_INPUT",
+    "chars": 810,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/MODE_SELECTIVE/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 111,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 175,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "BANNER \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/BANNER.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/BANNER.html",
+    "section": "CP2K_INPUT",
+    "chars": 2723,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "CARTESIAN_EIGS \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/CARTESIAN_EIGS.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/CARTESIAN_EIGS.html",
+    "section": "CP2K_INPUT",
+    "chars": 3509,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "HESSIAN \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/HESSIAN.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/HESSIAN.html",
+    "section": "CP2K_INPUT",
+    "chars": 2753,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "MOLDEN_VIB \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/MOLDEN_VIB.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/MOLDEN_VIB.html",
+    "section": "CP2K_INPUT",
+    "chars": 2986,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "NAMD_PRINT \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/NAMD_PRINT.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/NAMD_PRINT.html",
+    "section": "CP2K_INPUT",
+    "chars": 3345,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "PROGRAM_RUN_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/PROGRAM_RUN_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/PROGRAM_RUN_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2746,
+    "priority": false,
+    "kind": "input_reference"
+  },
+  {
+    "title": "ROTATIONAL_INFO \u2014 CP2K  documentation",
+    "path": "CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/ROTATIONAL_INFO.txt",
+    "url": "https://manual.cp2k.org/trunk/CP2K_INPUT/VIBRATIONAL_ANALYSIS/PRINT/ROTATIONAL_INFO.html",
+    "section": "CP2K_INPUT",
+    "chars": 2894,
+    "priority": false,
+    "kind": "input_reference"
+  }
+]

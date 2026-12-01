@@ -1,0 +1,29 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/NEGF/PRINT.html
+
+PRINT
+Printing of information during the NEGF.
+Subsections
+DOS
+PROGRAM_RUN_INFO
+RESTART
+TRANSMISSION
+Keywords
+ENERGY_UNIT
+Keyword descriptions
+ENERGY_UNIT
+🔗
+Type:
+enum
+Default:
+EV
+Usage:
+ENERGY_UNIT
+HARTREE
+Description:
+Energy unit used for the printed Transmission/DOS energy axis. Density of states (DOS) values are converted consistently to the selected energy unit.
+Valid values:
+HARTREE
+Print energies in Hartree (a.u.).
+EV
+Print energies in electronvolt (eV).

@@ -1,0 +1,5 @@
+# Raman Spectroscopy — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/properties/raman.html
+
+Raman Spectroscopy
+Unfortunately, nobody has gotten around to writing this page yet :-(

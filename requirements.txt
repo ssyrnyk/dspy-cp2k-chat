@@ -11,3 +11,14 @@ pytest==8.3.5
 regex==2024.11.6
 rich==14.0.0
 ruamel.base==1.0.0
+
+# --- dspy_cp2k agent toolkit ---
+# Core (required for the calculator + tool layers).
+ase>=3.22
+numpy>=1.24
+# Optional: LLM agent harness (dspy.ReAct). Not needed for the tool layer.
+# dspy-ai>=2.4
+# Optional: Materials Project structure source.
+# mp-api>=0.40
+# Optional: xtb backend requires the `xtb` binary on $PATH (not a pip package).
+

@@ -1,0 +1,50 @@
+# BIAS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/NNP/BIAS.html
+
+BIAS
+References:
+Schran2020b
+Section to bias the committee disagreement (sigma) by E = 0.5 * K_B * (sigma - SIGMA_0)**2, if sigma > SIGMA_0.
+Subsections
+PRINT
+Keywords
+ALIGN_NNP_ENERGIES
+K_B
+SIGMA_0
+Keyword descriptions
+ALIGN_NNP_ENERGIES
+🔗
+Type:
+real[ ]
+Usage:
+ALIGN_NNP_ENERGIES
+<REAL>
+<REAL>
+...
+<REAL>
+Description:
+Remove PES shifts within the committee by subtracting energy for each committee member. Provide one number per C-NNP member.
+K_B
+🔗
+Type:
+real
+Default:
+1.00000000E-001 [hartree^-1]
+Usage:
+K_B
+[hartree^-1]
+0.1
+Description:
+Harmonic spring constant of the bias potential [1/hartree].
+SIGMA_0
+🔗
+Type:
+real
+Default:
+1.00000000E-001 [hartree]
+Usage:
+SIGMA_0
+[hartree]
+0.1
+Description:
+Shift of the harmonic bias potential.

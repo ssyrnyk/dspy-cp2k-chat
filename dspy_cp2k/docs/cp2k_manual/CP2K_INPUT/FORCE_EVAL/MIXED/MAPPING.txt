@@ -1,0 +1,9 @@
+# MAPPING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/MIXED/MAPPING.html
+
+MAPPING
+Section can be repeated.
+Defines the mapping of atoms for the different force_eval with the mixed force_eval. The default is to have a mapping 1-1 between atom index (i.e. all force_eval share the same geometrical structure). The mapping is based on defining fragments and the mapping the fragments between the several force_eval and the mixed force_eval
+Subsections
+FORCE_EVAL
+FORCE_EVAL_MIXED

@@ -1,0 +1,42 @@
+# REFERENCE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/REFERENCE.html
+
+REFERENCE
+Section to specify a reference method for PP optimization.
+Subsections
+POTENTIAL
+Keywords
+CORE
+METHOD
+Keyword descriptions
+CORE
+🔗
+Type:
+string[ ]
+Usage:
+CORE
+1s2
+...
+or
+CORE
+[Ne]
+or
+CORE
+none
+for
+0
+electron
+cores
+Description:
+Specifies the core electrons for a pseudopotential
+METHOD
+🔗
+Type:
+string[ ]
+Default:
+AE
+Usage:
+METHOD
+PP
+Description:
+METHOD to be used as reference: [AE|PP]

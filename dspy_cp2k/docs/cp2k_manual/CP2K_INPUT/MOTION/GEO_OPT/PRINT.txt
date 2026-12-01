@@ -1,0 +1,8 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/GEO_OPT/PRINT.html
+
+PRINT
+Section can be repeated.
+Controls the printing properties during a geometry optimization run
+Subsections
+PROGRAM_RUN_INFO

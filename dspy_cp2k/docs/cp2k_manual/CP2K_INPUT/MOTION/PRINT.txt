@@ -1,0 +1,49 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PRINT.html
+
+PRINT
+Section can be repeated.
+Controls the printing properties during an MD/Optimization run
+Mentions:
+⭐
+Geometry and cell optimization
+, ⭐
+Molecular Dynamics
+Subsections
+CELL
+CORE_FORCES
+CORE_TRAJECTORY
+CORE_VELOCITIES
+FINAL_STRUCTURE
+FORCES
+FORCE_MIXING_LABELS
+MIXED_ENERGIES
+POLAR_MATRIX
+RESTART
+RESTART_HISTORY
+SHELL_FORCES
+SHELL_TRAJECTORY
+SHELL_VELOCITIES
+STRESS
+STRUCTURE_DATA
+TRAJECTORY
+TRANSLATION_VECTOR
+VELOCITIES
+Keywords
+MEMORY_INFO
+Keyword descriptions
+MEMORY_INFO
+🔗
+Type:
+logical
+Default:
+T
+Aliases:
+MEMORY
+Lone keyword:
+T
+Usage:
+MEMORY_INFO
+LOGICAL
+Description:
+Whether overall memory usage should be sampled and printed at each MD/Optimization step.

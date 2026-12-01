@@ -1,0 +1,67 @@
+# JOB — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FARMING/JOB.html
+
+JOB
+Section can be repeated.
+description of the jobs to be executed
+Keywords
+DEPENDENCIES
+DIRECTORY
+INPUT_FILE_NAME
+JOB_ID
+OUTPUT_FILE_NAME
+Keyword descriptions
+DEPENDENCIES
+🔗
+Type:
+integer[ ]
+Usage:
+DEPENDENCIES
+13
+1
+7
+Description:
+specifies a list of JOB_IDs on which the current job depends. The current job will not be executed before all the dependencies have finished. The keyword requires a CAPTAIN_MINION farming run. Beyond the default case, some special cases might arise: 1) circular dependencies will lead to a deadlock. 2) This keyword is not compatible with CYCLE. 3) MAX_JOBS_PER_GROUP is ignored (though only a total of MAX_JOBS_PER_GROUP*NGROUPS jobs will be executed) 4) dependencies on jobs that will not be executed (due to RESTART or MAX_JOBS_PER_GROUP) are ignored. Additionally, note that, on some file systems, output (restart) files might not be immediately available on all compute nodes, potentially resulting in unexpected failures.
+DIRECTORY
+🔗
+Type:
+string
+Default:
+.
+Value must be double-quoted if followed by inline comments.
+Usage:
+DIRECTORY
+/my/path
+Description:
+the directory in which the job should be executed
+INPUT_FILE_NAME
+🔗
+Type:
+string
+Default:
+input.inp
+Value must be double-quoted if followed by inline comments.
+Usage:
+INPUT_FILE_NAME
+my_input.inp
+Description:
+the filename of the input file
+JOB_ID
+🔗
+Type:
+integer
+Usage:
+JOB_ID
+13
+Description:
+An ID used to indentify a job in DEPENDENCIES. JOB_IDs do not need to be unique, dependencies will be on all jobs with a given ID. If no JOB_ID is given, the index of the &JOB section in the input file will be used.
+OUTPUT_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+OUTPUT_FILE_NAME
+my_input.inp
+Description:
+the filename of the output file, if not specified will use the project name in the &GLOBAL section.

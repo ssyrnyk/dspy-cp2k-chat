@@ -1,0 +1,118 @@
+# PERIODIC_EFIELD — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/PERIODIC_EFIELD.html
+
+PERIODIC_EFIELD
+Section can be repeated.
+References:
+Souza2002
+,
+Umari2002
+parameters for finite periodic electric field computed using the Berry phase approach. IMPORTANT: Can only be used in combination with OT. Can not be used in combination with RTP or EMD, e.g. RESTART_RTP has to be .FALSE. when restarting the job.
+Keywords
+DISPLACEMENT_FIELD
+D_FILTER
+END_FRAME
+INTENSITIES_FILE_NAME
+INTENSITY
+INTENSITY_LIST
+POLARISATION
+START_FRAME
+Keyword descriptions
+DISPLACEMENT_FIELD
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+DISPLACEMENT_FIELD
+T
+Description:
+Use the displacement field formulation.
+References:
+Stengel2009
+D_FILTER
+🔗
+Type:
+real[3]
+Default:
+1.00000000E+000 1.00000000E+000 1.00000000E+000
+Usage:
+D_FILTER
+1.0
+0.0
+0.0
+Description:
+Filter for displacement field (x,y,z-direction)
+END_FRAME
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+END_FRAME
+-1
+Description:
+Last frame the field is applied. If an end frame is specified, the number of active frames must be a multiple of the number of the given intensity values. (-1: no end) Attention: ignored for eeq
+INTENSITIES_FILE_NAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+INTENSITIES_FILE_NAME
+filename
+Description:
+File containting a list of intensities, one per line, in a.u. They are applied sequentially, one per frame. If the number of frames exceeds the number of values, the list is cyclically repeated. Attention: not implemented for eeq.
+INTENSITY
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+INTENSITY
+0.001
+Description:
+Intensity of the electric field in a.u, not allowed together with INTENSITY_LIST
+INTENSITY_LIST
+🔗
+Type:
+real[ ]
+Default:
+0.00000000E+000
+Usage:
+INTENSITY_LIST
+{real}
+{real}
+..
+{real}
+Description:
+Intensities of the electric field in a.u. They are applied sequentially, one per frame. If the number of frames exceeds the number of values, the list is cyclically repeated. Attention: not implemented for eeq.
+POLARISATION
+🔗
+Type:
+real[3]
+Default:
+0.00000000E+000 0.00000000E+000 1.00000000E+000
+Usage:
+POLARISATION
+0.0
+0.0
+1.0
+Description:
+Polarisation vector of electric field
+START_FRAME
+🔗
+Type:
+integer
+Default:
+0
+Usage:
+START_FRAME
+0
+Description:
+First frame the field is applied. (0: first frame) Attention: ignored for eeq

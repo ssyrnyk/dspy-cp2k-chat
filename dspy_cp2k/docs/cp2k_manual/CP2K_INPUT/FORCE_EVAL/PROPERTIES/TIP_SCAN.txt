@@ -1,0 +1,87 @@
+# TIP_SCAN — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/TIP_SCAN.html
+
+TIP_SCAN
+Parameters needed to set up a Tip Scan. Needs external definition of tip induced field.
+Keywords
+SECTION_PARAMETERS
+REFERENCE_POINT
+SCAN_DIRECTION
+SCAN_POINTS
+SCAN_STEP
+TIP_FILENAME
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Controls the activation of the Tip Scan procedure
+REFERENCE_POINT
+🔗
+Type:
+real[3]
+Default:
+0.00000000E+000 0.00000000E+000 0.00000000E+000 [angstrom]
+Usage:
+REFERENCE_POINT
+0.0
+0.0
+1.0
+Description:
+The reference point to define the absolute position of the scan.
+SCAN_DIRECTION
+🔗
+Type:
+enum
+Default:
+XY
+Usage:
+SCAN_DIRECTION
+XY
+Description:
+Defines scan direction and scan type(line, plane).
+Valid values:
+X
+Y
+Z
+XY
+XZ
+YZ
+XYZ
+SCAN_POINTS
+🔗
+Type:
+integer[ ]
+Usage:
+SCAN_POINTS
+20
+20
+Description:
+Number of points calculated for each scan direction.
+SCAN_STEP
+🔗
+Type:
+real[ ]
+Default:
+[angstrom]
+Usage:
+SCAN_STEP
+0.01
+0.01
+Description:
+Step size for each scan direction.
+TIP_FILENAME
+🔗
+Type:
+string
+Value must be double-quoted if followed by inline comments.
+Usage:
+TIP_FILENAME
+<filename>
+Description:
+Filename of tip potential defined in cube file format.

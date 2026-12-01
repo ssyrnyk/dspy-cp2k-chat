@@ -1,0 +1,403 @@
+# TRANSPORT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/TRANSPORT.html
+
+TRANSPORT
+References:
+Bruck2014
+Specifies the parameters for transport, sets parameters for the OMEN code, see also
+https://nano-tcad.ee.ethz.ch
+.
+Subsections
+BEYN
+CONTACT
+PEXSI
+PRINT
+Keywords
+COLZERO_THRESHOLD
+CONTACT_FILLING
+CSR_SCREENING
+CUTOUT
+DENSITY_MIXING
+ENERGY_INTERVAL
+EPS_DECAY
+EPS_EIGVAL_DEGEN
+EPS_FERMI
+EPS_LIMIT
+EPS_LIMIT_CC
+EPS_MU
+EPS_SINGULARITY_CURVATURES
+GPUS_PER_POINT
+INJECTION_METHOD
+LINEAR_SOLVER
+MATRIX_INVERSION_METHOD
+MIN_INTERVAL
+NUM_INTERVAL
+NUM_POLE
+N_KPOINTS
+N_POINTS_INV
+OBC_EQUILIBRIUM
+QT_FORMALISM
+REAL_AXIS_INTEGRATION_METHOD
+TASKS_PER_ENERGY_POINT
+TASKS_PER_POLE
+TEMPERATURE
+TRANSPORT_METHOD
+Keyword descriptions
+COLZERO_THRESHOLD
+🔗
+Type:
+real
+Default:
+1.00000000E-012
+Usage:
+COLZERO_THRESHOLD
+<real>
+Description:
+The smallest number that is not zero in the full diagonalization part.
+CONTACT_FILLING
+🔗
+Type:
+enum
+Default:
+BAND_STRUCTURE
+Description:
+Determination of the contact Fermi levels. Note that this keyword only works when the TRANSPORT_METHOD is specified as TRANSPORT.
+Valid values:
+BAND_STRUCTURE
+Determine the Fermi levels from the band structure.
+DOS
+Determine the Fermi levels from the density of states.
+CSR_SCREENING
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Description:
+Whether distance screening should be applied to improve sparsity of CSR matrices.
+CUTOUT
+🔗
+Type:
+integer[2]
+Default:
+0 0
+Usage:
+CUTOUT
+<integer>
+<integer>
+Description:
+The number of atoms at the beginning and the end of the structure where the density should not be changed.
+DENSITY_MIXING
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+DENSITY_MIXING
+<real>
+Description:
+Mixing parameter for a density mixing in OMEN.
+ENERGY_INTERVAL
+🔗
+Type:
+real
+Default:
+1.00000000E-003
+Usage:
+ENERGY_INTERVAL
+<real>
+Description:
+Distance between energy points in eV.
+EPS_DECAY
+🔗
+Type:
+real
+Default:
+1.00000000E-004
+Usage:
+EPS_DECAY
+<real>
+Description:
+The smallest imaginary part that a decaying eigenvalue may have not to be considered as propagating.
+EPS_EIGVAL_DEGEN
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Usage:
+EPS_EIGVAL_DEGEN
+<real>
+Description:
+Filter for degenerate bands in the injection vector.
+EPS_FERMI
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+EPS_FERMI
+<real>
+Description:
+Cutoff for the tail of the Fermi function.
+EPS_LIMIT
+🔗
+Type:
+real
+Default:
+1.00000000E-004
+Usage:
+EPS_LIMIT
+<real>
+Description:
+The smallest eigenvalue that is kept.
+EPS_LIMIT_CC
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Usage:
+EPS_LIMIT_CC
+<real>
+Description:
+The smallest eigenvalue that is kept on the complex contour.
+EPS_MU
+🔗
+Type:
+real
+Default:
+1.00000000E-006
+Usage:
+EPS_MU
+<real>
+Description:
+Accuracy to which the Fermi level should be determined.
+EPS_SINGULARITY_CURVATURES
+🔗
+Type:
+real
+Default:
+1.00000000E-012
+Usage:
+EPS_SINGULARITY_CURVATURES
+<real>
+Description:
+Filter for degenerate bands in the bandstructure.
+GPUS_PER_POINT
+🔗
+Type:
+integer
+Default:
+2
+Usage:
+GPUS_PER_POINT
+<integer>
+Description:
+Number of GPUs per energy point for SplitSolve. Needs to be a power of two
+INJECTION_METHOD
+🔗
+Type:
+enum
+Default:
+BEYN
+Usage:
+INJECTION_METHOD
+<method>
+Description:
+Method to solve the eigenvalue problem for the open boundary conditions.
+Valid values:
+EVP
+Full eigenvalue solver.
+BEYN
+Beyn eigenvalue solver.
+LINEAR_SOLVER
+🔗
+Type:
+enum
+Default:
+FULL
+Usage:
+LINEAR_SOLVER
+<solver>
+Description:
+Preferred solver for solving the linear system of equations.
+Valid values:
+SPLITSOLVE
+SUPERLU
+MUMPS
+FULL
+BANDED
+PARDISO
+UMFPACK
+MATRIX_INVERSION_METHOD
+🔗
+Type:
+enum
+Default:
+FULL
+Usage:
+MATRIX_INVERSION_METHOD
+<solver>
+Description:
+Preferred matrix inversion method.
+Valid values:
+FULL
+PEXSI
+PARDISO
+RGF
+MIN_INTERVAL
+🔗
+Type:
+real
+Default:
+1.00000000E-004
+Usage:
+MIN_INTERVAL
+<real>
+Description:
+Smallest enery distance in energy vector.
+NUM_INTERVAL
+🔗
+Type:
+integer
+Default:
+10
+Usage:
+NUM_INTERVAL
+<integer>
+Description:
+Max number of energy points per small interval.
+NUM_POLE
+🔗
+Type:
+integer
+Default:
+64
+Usage:
+NUM_POLE
+<integer>
+Description:
+The number of terms in the PEXSI’s pole expansion method.
+N_KPOINTS
+🔗
+Type:
+integer
+Default:
+64
+Usage:
+N_KPOINTS
+<integer>
+Description:
+The number of k points for determination of the singularities.
+N_POINTS_INV
+🔗
+Type:
+integer
+Default:
+64
+Usage:
+N_POINTS_INV
+<integer>
+Description:
+Number of integration points for the sigma solver on the complex contour.
+OBC_EQUILIBRIUM
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Compute the equilibrium density with open boundary conditions.
+QT_FORMALISM
+🔗
+Type:
+enum
+Default:
+QTBM
+Usage:
+QT_FORMALISM
+<method>
+Description:
+Preferred quantum transport formalism to compute the current and density.
+Valid values:
+NEGF
+The non-equilibrium Green’s function formalism.
+QTBM
+The quantum transmitting boundary method / wave-function formalism.
+REAL_AXIS_INTEGRATION_METHOD
+🔗
+Type:
+enum
+Default:
+GAUSS_CHEBYSHEV
+Usage:
+REAL_AXIS_INTEGRATION_METHOD
+<method>
+Description:
+Integration method for the real axis.
+Valid values:
+GAUSS_CHEBYSHEV
+Gauss-Chebyshev integration between singularity points.
+TRAPEZOIDAL_RULE
+Trapezoidal rule on the total range.
+READ
+Read integration points from a file (named E.dat).
+TASKS_PER_ENERGY_POINT
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+TASKS_PER_ENERGY_POINT
+<integer>
+Description:
+Number of tasks per energy point. The value should be a divisor of the total number of MPI ranks.
+TASKS_PER_POLE
+🔗
+Type:
+integer
+Default:
+1
+Usage:
+TASKS_PER_POLE
+<integer>
+Description:
+Number of tasks per pole in the pole expansion method. The value should be a divisor of the total number of MPI ranks.
+TEMPERATURE
+🔗
+Type:
+real
+Default:
+3.00000000E+002 [K]
+Usage:
+TEMPERATURE
+[K]
+300.0
+Description:
+Temperature.
+TRANSPORT_METHOD
+🔗
+Type:
+enum
+Default:
+TRANSPORT
+Usage:
+TRANSPORT_METHOD
+<method>
+Description:
+Preferred method for transport calculations.
+Valid values:
+TRANSPORT
+self-consistent CP2K and OMEN transport calculations
+LOCAL_SCF
+CP2K valence Hamiltonian + OMEN self-consistent calculations on conduction electrons
+TRANSMISSION
+self-consistent transmission calculations without applied bias voltage

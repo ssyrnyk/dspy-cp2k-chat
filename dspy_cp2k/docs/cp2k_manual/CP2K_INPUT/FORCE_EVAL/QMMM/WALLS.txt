@@ -1,0 +1,52 @@
+# WALLS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/WALLS.html
+
+WALLS
+Enables Walls for the QM box. This can be used to avoid that QM atoms move out of the QM box.
+Keywords
+K
+TYPE
+WALL_SKIN
+Keyword descriptions
+K
+🔗
+Type:
+real
+Default:
+[internal_cp2k]
+Usage:
+K
+<real>
+Description:
+Specify the value of the the force constant for the quadratic wall
+TYPE
+🔗
+Type:
+enum
+Default:
+REFLECTIVE
+Usage:
+TYPE
+REFLECTIVE
+Description:
+Specifies the type of wall
+Valid values:
+NONE
+No Wall around QM box
+REFLECTIVE
+Reflective Wall around QM box
+QUADRATIC
+Quadratic Wall around QM box
+WALL_SKIN
+🔗
+Type:
+real[3]
+Default:
+5.00000000E-001 5.00000000E-001 5.00000000E-001 [angstrom]
+Usage:
+WALL_SKIN
+<real>
+<real>
+<real>
+Description:
+Specify the value of the skin of the Wall in each dimension. The wall’s effect is felt when atoms fall within the skin of the Wall.

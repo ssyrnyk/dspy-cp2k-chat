@@ -1,0 +1,40 @@
+# SUBSYS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS.html
+
+SUBSYS
+a subsystem: coordinates, topology, molecules and cell
+Mentions:
+⭐
+Run a First Calculation
+, ⭐
+Surface Hopping with NEWTON-X
+Subsections
+CELL
+COLVAR
+COORD
+CORE_COORD
+CORE_VELOCITY
+KIND
+MULTIPOLES
+PRINT
+RNG_INIT
+SHELL_COORD
+SHELL_VELOCITY
+TOPOLOGY
+VELOCITY
+Keywords
+SEED
+Keyword descriptions
+SEED
+🔗
+Type:
+integer[ ]
+Default:
+12345
+Usage:
+SEED
+{INTEGER}
+..
+{INTEGER}
+Description:
+Initial seed for the (pseudo)random number generator for the Wiener process employed by the Langevin dynamics. Exactly 1 or 6 positive integer values are expected. A single value is replicated to fill up the full seed array with 6 numbers.

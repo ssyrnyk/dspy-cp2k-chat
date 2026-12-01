@@ -1,0 +1,19 @@
+# RESCALE_FORCES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/RESCALE_FORCES.html
+
+RESCALE_FORCES
+Section controlling the rescaling of forces. Useful when starting from quite bad geometries with unphysically large forces.
+Keywords
+MAX_FORCE
+Keyword descriptions
+MAX_FORCE
+🔗
+Type:
+real
+Default:
+4.21648784E-002 [bohr^-1*hartree]
+Description:
+Specify the Maximum Values of the force. If the force of one atom exceed this value it’s rescaled to the MAX_FORCE value.
+Mentions:
+⭐
+Geometry and cell optimization

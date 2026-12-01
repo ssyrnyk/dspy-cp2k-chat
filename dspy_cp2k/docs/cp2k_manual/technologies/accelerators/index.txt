@@ -1,0 +1,7 @@
+# Accelerators — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/technologies/accelerators/index.html
+
+Accelerators
+CUDA
+HIP / ROCm
+OpenCL

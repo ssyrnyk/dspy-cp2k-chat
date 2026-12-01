@@ -1,0 +1,32 @@
+# MULTIPLE_FORCE_EVALS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MULTIPLE_FORCE_EVALS.html
+
+MULTIPLE_FORCE_EVALS
+Describes how to handle multiple force_evals.
+Keywords
+FORCE_EVAL_ORDER
+MULTIPLE_SUBSYS
+Keyword descriptions
+FORCE_EVAL_ORDER
+🔗
+Type:
+integer[ ]
+Default:
+1
+Usage:
+FORCE_EVAL_ORDER
+<INTEGER>
+..
+<INTEGER>
+Description:
+Specify the orders of the different force_eval. When using a MIXED force_eval this does not need to be specified in this list, because it that takes into account only the real energy contributions
+MULTIPLE_SUBSYS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Specify if force_eval have different subsys. In case they share the same subsys, it needs to be specified only in the MIXED force_eval (if using MIXED) or in the force_eval corresponding to first force_eval of the previous order (when not using MIXED).

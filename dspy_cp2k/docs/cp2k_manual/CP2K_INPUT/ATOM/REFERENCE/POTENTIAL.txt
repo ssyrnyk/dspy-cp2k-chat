@@ -1,0 +1,97 @@
+# POTENTIAL — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/ATOM/REFERENCE/POTENTIAL.html
+
+POTENTIAL
+Section of information on potential.
+Subsections
+ECP
+GTH_POTENTIAL
+Keywords
+CONFINEMENT
+CONFINEMENT_TYPE
+POTENTIAL_FILE_NAME
+POTENTIAL_NAME
+PSEUDO_TYPE
+Keyword descriptions
+CONFINEMENT
+🔗
+Type:
+real[ ]
+Default:
+0.00000000E+000 0.00000000E+000 0.00000000E+000
+Usage:
+CONFINEMENT
+prefactor
+range
+exponent
+(POLYNOM)
+CONFINEMENT
+prefactor
+range
+r_onset
+(BARRIER)
+Description:
+Definition of parameters for confinement potential (a,b,c)
+CONFINEMENT_TYPE
+🔗
+Type:
+enum
+Default:
+POLYNOM
+Usage:
+CONFINEMENT_TYPE
+(NONE|POLYNOM|BARRIER)
+Description:
+Define functional form of confinement potential.
+Valid values:
+NONE
+Do not use confinement potential
+POLYNOM
+Use polynomial confinement potential: a*(R/b)^c
+BARRIER
+Use a smooth barrier potential: a*F[R-c)/b]
+POTENTIAL_FILE_NAME
+🔗
+Type:
+string
+Default:
+POTENTIAL
+Value must be double-quoted if followed by inline comments.
+Usage:
+POTENTIAL_FILE_NAME
+<FILENAME>
+Description:
+Name of the pseudo potential file, may include a path
+POTENTIAL_NAME
+🔗
+Type:
+string
+Aliases:
+POT_NAME
+Usage:
+POTENTIAL_NAME
+<PSEUDO-POTENTIAL-NAME>
+Description:
+The name of the pseudopotential for the defined kind.
+PSEUDO_TYPE
+🔗
+Type:
+enum
+Default:
+NONE
+Usage:
+PSEUDO_TYPE
+(NONE|GTH|UPF|ECP)
+Description:
+Pseudopotential type
+Valid values:
+NONE
+Do not use pseudopotentials
+GTH
+Use Goedecker-Teter-Hutter pseudopotentials
+UPF
+Use UPF norm-conserving pseudopotentials
+SGP
+Use SGP norm-conserving pseudopotentials
+ECP
+Use ECP semi-local pseudopotentials

@@ -1,0 +1,25 @@
+# PROPERTIES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES.html
+
+PROPERTIES
+This section is used to set up the PROPERTIES calculation.
+Mentions:
+⭐
+RESP Charges
+, ⭐
+Simulating Vibronic Effects in Optical Spectra
+Subsections
+ATOMIC
+BANDSTRUCTURE
+BSE
+ET_COUPLING
+FIT_CHARGE
+KUBO_TRANSPORT
+LINRES
+NONLINEAR_OPTICS
+QUADRATIC_PSEUDOSPECTRUM
+RESP
+RIXS
+SPECTRAL_LOCALIZER
+TDDFPT
+TIP_SCAN

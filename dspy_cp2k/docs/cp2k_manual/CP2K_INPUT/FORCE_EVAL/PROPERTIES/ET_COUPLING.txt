@@ -1,0 +1,33 @@
+# ET_COUPLING — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/ET_COUPLING.html
+
+ET_COUPLING
+References:
+Kondov2007
+,
+Futera2017
+specifies the two constraints/restraints for extracting ET coupling elements
+Subsections
+DDAPC_RESTRAINT_A
+DDAPC_RESTRAINT_B
+PROGRAM_RUN_INFO
+PROJECTION
+Keywords
+TYPE_OF_CONSTRAINT
+Keyword descriptions
+TYPE_OF_CONSTRAINT
+🔗
+Type:
+enum
+Default:
+NONE
+Usage:
+TYPE_OF_CONSTRAINT
+DDAPC
+Description:
+Specifies the type of constraint
+Valid values:
+NONE
+NONE
+DDAPC
+DDAPC Constraint

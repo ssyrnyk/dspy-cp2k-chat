@@ -1,0 +1,25 @@
+# HISTORY — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/SWARM/GLOBAL_OPT/HISTORY.html
+
+HISTORY
+Section controlling the history of visited minima and how minima are recognized at a later point.
+Keywords
+ENERGY_PRECISION
+FINGERPRINT_PRECISION
+Keyword descriptions
+ENERGY_PRECISION
+🔗
+Type:
+real
+Default:
+1.00000000E-005
+Description:
+If the difference of two energies is below this threshold they are considert equal.
+FINGERPRINT_PRECISION
+🔗
+Type:
+real
+Default:
+1.00000000E-002
+Description:
+If the euclidean distance of two fingerprints is below this threshold, they are considert equal.

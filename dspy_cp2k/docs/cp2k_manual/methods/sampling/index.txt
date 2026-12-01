@@ -1,0 +1,13 @@
+# Sampling — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/sampling/index.html
+
+Sampling
+Molecular Dynamics
+Constrained molecular dynamics
+Metadynamics
+Path Integrals
+Surface Hopping with NEWTON-X
+i-PI
+Monte Carlo
+Langevin Dynamics
+Real-Time Propagation and Ehrenfest MD

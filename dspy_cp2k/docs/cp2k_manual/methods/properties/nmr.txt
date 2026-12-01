@@ -1,0 +1,5 @@
+# Nuclear Magnetic Resonance — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/properties/nmr.html
+
+Nuclear Magnetic Resonance
+Unfortunately, nobody has gotten around to writing this page yet :-(

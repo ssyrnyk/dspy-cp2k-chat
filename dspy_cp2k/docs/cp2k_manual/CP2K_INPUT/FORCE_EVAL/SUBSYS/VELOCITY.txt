@@ -1,0 +1,34 @@
+# VELOCITY — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/VELOCITY.html
+
+VELOCITY
+The velocities for simple systems or the centroid mode in PI runs, xyz format by default
+Keywords
+DEFAULT_KEYWORD
+PINT_UNIT
+Keyword descriptions
+DEFAULT_KEYWORD
+🔗
+Type:
+real[3]
+Repeatable:
+yes
+Usage:
+{Real}
+{Real}
+{Real}
+Description:
+The atomic velocities in the format:
+\( v_x \ v_y \ v_z\)
+The same order as for the atomic coordinates is assumed.
+PINT_UNIT
+🔗
+Type:
+string
+Default:
+bohr*au_t^-1
+Usage:
+PINT_UNIT
+angstrom*au_t^-1
+Description:
+Specify the units of measurement for the velocities (currently works only for the path integral code). All available CP2K units can be used.

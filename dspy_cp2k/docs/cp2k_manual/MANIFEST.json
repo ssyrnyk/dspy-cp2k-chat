@@ -1,0 +1,10 @@
+{
+  "source_base": "https://manual.cp2k.org/trunk/",
+  "version": "trunk",
+  "fetched_at": "2026-11-14T23:18:31.744549+00:00",
+  "n_pages": 476,
+  "n_failed": 0,
+  "failed": [],
+  "include_input": true,
+  "total_chars": 1712158
+}

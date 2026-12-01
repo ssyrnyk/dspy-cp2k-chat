@@ -1,0 +1,19 @@
+# NOSE — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/NOSE.html
+
+NOSE
+Controls the Nose-Hoover thermostats
+Subsections
+COORD
+VELOCITY
+Keywords
+NNOS
+Keyword descriptions
+NNOS
+🔗
+Type:
+integer
+Default:
+2
+Description:
+length of nose-hoover chain. 0 means no thermostat

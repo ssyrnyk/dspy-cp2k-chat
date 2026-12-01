@@ -1,0 +1,42 @@
+# RIXS — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/PROPERTIES/RIXS.html
+
+RIXS
+References:
+VazdaCruz2021
+Resonant Inelastic Xray Scattering using XAS_TDP and TDDFPT.
+Subsections
+PRINT
+TDDFPT
+XAS_TDP
+Keywords
+SECTION_PARAMETERS
+CORE_STATES
+VALENCE_STATES
+Keyword descriptions
+SECTION_PARAMETERS
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Description:
+Controls the activation of the RIXS procedure
+CORE_STATES
+🔗
+Type:
+integer
+Default:
+-1
+Description:
+Number of core excited states to be used in the RIXS calculation. Restricting this number reduces computational cost. -1 means all available core states will be used.
+VALENCE_STATES
+🔗
+Type:
+integer
+Default:
+-1
+Description:
+Number of valence excited states to be used in the RIXS calculation. Restricting this number reduces computational cost, but removes spectral features corresponding to higher excitations. Should be used with care. -1 means all available valence states will be used.

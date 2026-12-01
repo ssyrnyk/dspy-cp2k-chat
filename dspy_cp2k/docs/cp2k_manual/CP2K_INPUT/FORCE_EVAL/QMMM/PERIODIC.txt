@@ -1,0 +1,52 @@
+# PERIODIC — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/QMMM/PERIODIC.html
+
+PERIODIC
+References:
+Laino2006
+Specify parameters for QM/MM periodic boundary conditions calculations
+Subsections
+CHECK_SPLINE
+INTERPOLATOR
+MULTIPOLE
+POISSON
+Keywords
+GMAX
+NGRIDS
+REPLICA
+Keyword descriptions
+GMAX
+🔗
+Type:
+real
+Default:
+1.00000000E+000
+Usage:
+GMAX
+<real>
+Description:
+Specifies the maximum value of G in the reciprocal space over which perform the Ewald sum.
+NGRIDS
+🔗
+Type:
+integer[3]
+Default:
+50 50 50
+Usage:
+NGRIDS
+<integer>
+<integer>
+<integer>
+Description:
+Specifies the number of grid points used for the Interpolation of the G-space term
+REPLICA
+🔗
+Type:
+integer
+Default:
+-1
+Usage:
+REPLICA
+<integer>
+Description:
+Specifies the number of replica to take into consideration for the real part of the calculation. Default is letting the qmmm module decide how many replica you really need.

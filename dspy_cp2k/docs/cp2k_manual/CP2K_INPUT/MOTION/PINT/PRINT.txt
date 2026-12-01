@@ -1,0 +1,23 @@
+# PRINT — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/PINT/PRINT.html
+
+PRINT
+Controls the path integral-specific output
+Subsections
+ACTION
+CENTROID_GYR
+CENTROID_POS
+CENTROID_VEL
+COM
+ENERGY
+Keywords
+IMAGINARY_TIME_STRIDE
+Keyword descriptions
+IMAGINARY_TIME_STRIDE
+🔗
+Type:
+integer
+Default:
+1
+Description:
+Prints only every nth bead trajectory

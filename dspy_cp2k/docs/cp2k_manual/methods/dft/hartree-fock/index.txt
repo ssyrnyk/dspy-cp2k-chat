@@ -1,0 +1,7 @@
+# Hartree-Fock Exchange — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/methods/dft/hartree-fock/index.html
+
+Hartree-Fock Exchange
+HFX with ADMM
+HFX-RI for Γ-Point (non-periodic)
+HFX-RI with k-Points

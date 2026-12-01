@@ -1,0 +1,140 @@
+# XC — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/DFT/XC.html
+
+XC
+Parameters needed for the calculation of the eXchange and Correlation potential
+Mentions:
+⭐
+Run a First Calculation
+, ⭐
+How to make a SCF run converge
+Subsections
+ADIABATIC_RESCALING
+GCP_POTENTIAL
+HF
+HFX_KERNEL
+VDW_POTENTIAL
+WF_CORRELATION
+XC_FUNCTIONAL
+XC_GRID
+XC_KERNEL
+XC_POTENTIAL
+Keywords
+2ND_DERIV_ANALYTICAL
+3RD_DERIV_ANALYTICAL
+DENSITY_CUTOFF
+DENSITY_SMOOTH_CUTOFF_RANGE
+GRADIENT_CUTOFF
+LIBXC_GPU_BACKEND
+NSTEPS
+STEP_SIZE
+TAU_CUTOFF
+Keyword descriptions
+2ND_DERIV_ANALYTICAL
+🔗
+Type:
+logical
+Default:
+T
+Lone keyword:
+T
+Usage:
+2ND_DERIV_ANALYTICAL
+logical
+Description:
+Use analytical formulas or finite differences for 2nd derivatives of XC
+3RD_DERIV_ANALYTICAL
+🔗
+Type:
+logical
+Default:
+F
+Lone keyword:
+T
+Usage:
+3RD_DERIV_ANALYTICAL
+logical
+Description:
+Use analytical formulas or finite differences for 3rd derivatives of XC
+DENSITY_CUTOFF
+🔗
+Type:
+real
+Default:
+1.00000000E-010
+Usage:
+density_cutoff
+1.e-11
+Description:
+The cutoff on the density used by the xc calculation
+DENSITY_SMOOTH_CUTOFF_RANGE
+🔗
+Type:
+real
+Default:
+0.00000000E+000
+Usage:
+DENSITY_SMOOTH_CUTOFF_RANGE
+{real}
+Description:
+Parameter for the smoothing procedure in xc calculation
+GRADIENT_CUTOFF
+🔗
+Type:
+real
+Default:
+1.00000000E-010
+Usage:
+gradient_cutoff
+1.e-11
+Description:
+The cutoff on the gradient of the density used by the xc calculation
+LIBXC_GPU_BACKEND
+🔗
+Type:
+enum
+Default:
+HOST
+Usage:
+LIBXC_GPU_BACKEND
+HOST
+Description:
+Runtime device/host backend selection for LibXC. DEVICE selects the GPU backend (the default on GPU builds), HOST the CPU backend. DEVICE is an error (abort) when no usable GPU is found at runtime; HOST always runs.
+Valid values:
+DEVICE
+LibXC GPU backend
+HOST
+LibXC CPU backend
+NSTEPS
+🔗
+Type:
+integer
+Default:
+3
+Usage:
+NSTEPS
+4
+Description:
+Number of steps to consider in each direction for the numerical evaluation of XC derivatives. Must be a value from 1 to 4 (Default: 3).
+STEP_SIZE
+🔗
+Type:
+real
+Default:
+1.00000000E-003
+Usage:
+STEP_SIZE
+1.0E-3
+Description:
+Step size in terms of the first order potential for the numerical evaluation of XC derivatives
+TAU_CUTOFF
+🔗
+Type:
+real
+Default:
+1.00000000E-010
+Usage:
+tau_cutoff
+1.e-11
+Description:
+The cutoff on tau used by the xc calculation

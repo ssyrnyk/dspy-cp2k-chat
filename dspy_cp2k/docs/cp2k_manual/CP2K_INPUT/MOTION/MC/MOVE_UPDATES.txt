@@ -1,0 +1,43 @@
+# MOVE_UPDATES — CP2K  documentation
+# source: https://manual.cp2k.org/trunk/CP2K_INPUT/MOTION/MC/MOVE_UPDATES.html
+
+MOVE_UPDATES
+Frequency for updating move maximum displacements.
+Keywords
+IUPCLTRANS
+IUPTRANS
+IUPVOLUME
+Keyword descriptions
+IUPCLTRANS
+🔗
+Type:
+integer
+Default:
+10000
+Usage:
+IUPCLTRANS
+{integer}
+Description:
+Every iupcltrans steps update maximum cluster translation.
+IUPTRANS
+🔗
+Type:
+integer
+Default:
+10000
+Usage:
+IUPTRANS
+{integer}
+Description:
+Every iuptrans steps update maximum translation/rotation/configurational changes.
+IUPVOLUME
+🔗
+Type:
+integer
+Default:
+10000
+Usage:
+IUPVOLUME
+{integer}
+Description:
+Every iupvolume steps update maximum volume displacement.

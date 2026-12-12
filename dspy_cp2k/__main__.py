@@ -4,7 +4,7 @@ Subcommands:
 
     python -m dspy_cp2k capabilities
     python -m dspy_cp2k demo --backend mock
-    python -m dspy_cp2k demo --backend xtb --sample Si
+    python -m dspy_cp2k demo --backend xtb --sample H2O
     python -m dspy_cp2k chat --lm deepseek/deepseek-chat
     python -m dspy_cp2k chat --lm deepseek/deepseek-chat --fallback-lm openai/gpt-4o-mini
     python -m dspy_cp2k chat --lm "deepseek/deepseek-chat,openai/gpt-4o-mini"
@@ -28,7 +28,7 @@ import os
 import sys
 from typing import List, Optional
 
-from . import tools
+from . import style, tools
 from .config import configure, get_config
 
 
@@ -51,6 +51,9 @@ def _cmd_demo(args) -> int:
     print("summary:", json.dumps(summ.get("structure"), default=str))
 
     sp = tools.run_single_point(rec, backend=args.backend)
+    if not sp.get("ok"):
+        print("single point failed:", sp.get("error"))
+        return 1
     print("single point energy (eV):", _fmt(sp.get("energy_eV")),
           "fmax:", _fmt(sp.get("fmax_eV_per_A")))
 
@@ -72,10 +75,9 @@ def _fmt(x):
 _BANNER = r"""
   dspy_cp2k chat  --  type a request, or 'help' / 'quit'.
   Examples:
-    - fetch wurtzite GaN from the Materials Project and summarize it
-    - build the m-plane (1 0 0) slab of GaN, 4 layers, 10 A vacuum
-    - make a 2x2x1 supercell and set pbc=[True,True,False]
-    - relax that slab with xtb and report the final energy and fmax
+    - load slab.xyz and let me place a CO on it, then relax it
+    - what would you use for the d-band of Cu, and why?
+    - show me the plan's CP2K input / use a bigger basis / go ahead
 """
 
 
@@ -129,7 +131,16 @@ def _cmd_chat(args) -> int:
 
     cfg = get_config()
     print(_BANNER)
-    print(f"  backend={cfg.backend}  mp_key={'set' if cfg.mp_api_key else 'UNSET'}")
+    from .workspace import default_root
+    print(f"  runs and edits are saved in: {default_root()}")
+    here = os.path.realpath(os.getcwd())
+    for place, what in ((sys.prefix, "the Python environment"),
+                        (os.path.dirname(os.path.abspath(__file__)), "the package")):
+        place = os.path.realpath(place)
+        if here == place or here.startswith(place + os.sep):
+            print(f"  !! you are inside {what} ({place}). Quit, cd to a folder "
+                  "for your project, and start again there.")
+    print(f"  Materials Project key: {'set' if cfg.mp_api_key else 'not set'}")
     print(f"  models : {lm_chain}   (tried left-to-right)")
     try:
         agent = build_agent(lm=lm_chain, max_iters=args.max_iters,
@@ -141,7 +152,7 @@ def _cmd_chat(args) -> int:
 
     while True:
         try:
-            request = input("\nyou > ").strip()
+            request = input("\n" + style.paint("you >", "bold", "blue") + " ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             break
@@ -158,7 +169,7 @@ def _cmd_chat(args) -> int:
             print(f"[agent error] {type(exc).__name__}: {exc}", file=sys.stderr)
             continue
         answer = result.get("answer") if isinstance(result, dict) else result
-        print("\nagent >", answer)
+        print("\n" + style.paint("agent >", "bold", "green"), answer)
     print("bye.")
     return 0
 
@@ -193,7 +204,7 @@ def main(argv=None) -> int:
                         help="Materials Project API key (default: $MP_API_KEY)")
     p_chat.add_argument("--workdir", default=None,
                         help="scratch/work directory")
-    p_chat.add_argument("--max-iters", type=int, default=12,
+    p_chat.add_argument("--max-iters", type=int, default=80,
                         help="max ReAct tool-calling iterations per request")
     p_chat.add_argument("--quiet", action="store_true",
                         help="suppress agent diagnostics")

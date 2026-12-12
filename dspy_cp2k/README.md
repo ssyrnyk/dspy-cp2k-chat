@@ -51,15 +51,15 @@ configure(backend="mock")            # or "xtb" / "cp2k"
 
 rec = tools.fetch_structure("Si", source="sample")
 print(tools.summarize_structure(rec))
-print(tools.run_single_point(rec, backend="xtb"))
+print(tools.run_single_point(rec))
 ```
 
-### With xtb (real, cheap physics)
+### With xtb (real, cheap physics; isolated molecules only)
 
 ```python
 from dspy_cp2k import configure, tools
 configure(backend="xtb")             # uses the `xtb` binary on $PATH
-rec = tools.fetch_structure("GaN", source="sample")
+rec = tools.fetch_structure("H2O", source="sample")
 print(tools.run_optimize_geometry(rec, backend="xtb"))
 ```
 
@@ -71,18 +71,32 @@ configure(mp_api_key="YOUR_KEY")     # or set $MP_API_KEY
 rec = tools.fetch_structure("GaN", source="materials_project")
 ```
 
-### The DSPy agent
+### Talking to the agent
 
-```python
-from dspy_cp2k.harness import build_agent
-
-agent = build_agent(lm="openai/gpt-4o-mini")   # requires `pip install dspy-ai`
-result = agent.run(
-    "Fetch GaN from the Materials Project, converge the k-points with xtb, "
-    "then relax the geometry and report the final energy."
-)
-print(result["answer"])
+```bash
+export CP2K_DATA_DIR=/path/to/cp2k/data    # basis sets and potentials
+export DSPY_CP2K_BINARY=cp2k
+export OPENAI_API_KEY=...                  # or any provider LiteLLM supports
+python -m dspy_cp2k chat --lm openai/gpt-4o-mini
 ```
+
+You describe the goal and set up the geometry (the agent opens ASE-GUI when
+atoms must be placed by hand). The agent then
+
+1. searches the CP2K input reference of *your* binary (`cp2k --xml`) and the
+   bundled guides, and lists the basis sets and potentials you have installed;
+2. presents **one setting at a time**, each with its reason, a sentence quoted
+   from the manual (checked to be really there) and the alternatives. You type
+   `y`, or say what to change or ask; Enter alone does nothing. Settings cannot
+   be skipped or batched, and changing one reopens those that depend on it.
+   Invented basis sets, mismatched potentials and impossible spin states are
+   refused before you see them;
+3. has CP2K parse the complete input (`cp2k --check`);
+4. runs it after **you** confirm at the prompt, leaving inputs, outputs, reasons
+   and results in `./calculations/<name>/`.
+
+Passing these checks means a plan is consistent, not that it is converged or
+that the method is right for the chemistry.
 
 ### Dependency-free harness (for tests)
 
@@ -110,8 +124,10 @@ Set via `dspy_cp2k.configure(...)` or environment variables:
 
 ## Status / caveats
 
-- The `cp2k` backend shells out to a real CP2K binary; it is not exercised in
-  the test suite here. The `xtb` backend is tested against a real `xtb` install.
+- The `cp2k` backend shells out to a real CP2K binary. `tests/test_cp2k_backend.py`
+  checks its forces and stress against finite differences (about 8 minutes;
+  skipped if no binary is found). Set `CP2K_DATA_DIR` if CP2K cannot find its
+  basis sets, and `DSPY_CP2K_BINARY` if it is not called `cp2k.psmp`. The `xtb` backend is tested against a real `xtb` install.
 - The mock backend returns synthetic energies/forces — never use it for
   scientific conclusions.
 - `converge_kpoints` / `run_neb` with the mock backend run the control flow

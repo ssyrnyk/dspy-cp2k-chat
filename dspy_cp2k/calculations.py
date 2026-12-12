@@ -85,7 +85,7 @@ def single_point(
             "fmax_eV_per_A": _fmax(atoms),
             "forces": forces.tolist(),
             "converged": result.converged,
-            "warnings": result.warnings,
+            "warnings": _warnings(calc, result),
         }
     finally:
         _safe_cleanup(calc)
@@ -95,6 +95,34 @@ def single_point(
 # --------------------------------------------------------------------------- #
 #  Geometry / cell optimization
 # --------------------------------------------------------------------------- #
+def _warnings(calc, result) -> List[str]:
+    """The last result's warnings, plus how many steps needed a fresh SCF guess."""
+    out = [w for w in result.warnings if "repeated this geometry" not in w]
+    n = getattr(calc, "_retries", 0)
+    if n:
+        out.append(f"{n} step(s) did not converge from the previous wavefunction "
+                   "and were repeated from a fresh guess (same geometry and "
+                   "settings)")
+    return out
+
+
+def _calculation_failed(exc: BaseException) -> bool:
+    """Whether ``exc`` came from the electronic-structure code, not the optimizer."""
+    from .calculator import CalculatorSetupError, CP2KError, XTBError
+    from ase.calculators.calculator import CalculationFailed
+    return isinstance(exc, (CP2KError, XTBError, CalculatorSetupError,
+                            CalculationFailed))
+
+
+def _optimizer(name: str):
+    """The ASE optimizer class for ``name`` (BFGS or FIRE)."""
+    classes = {"BFGS": BFGS, "FIRE": FIRE}
+    try:
+        return classes[name.upper()]
+    except KeyError:
+        raise ValueError(f"optimizer must be one of {list(classes)}, not {name!r}") from None
+
+
 def optimize_geometry(
     atoms: Atoms,
     *,
@@ -102,6 +130,7 @@ def optimize_geometry(
     optimizer: str = "BFGS",
     fmax: float = 0.05,
     max_steps: int = 200,
+    trajectory: Optional[str] = None,
     freeze_indices: Optional[List[int]] = None,
     fix_bonds: Optional[List[List[int]]] = None,
     charge: int = 0,
@@ -139,30 +168,39 @@ def optimize_geometry(
     reset_positions = atoms.get_positions().copy()
     try:
         e0 = atoms.get_potential_energy()
-        opt_cls = FIRE if optimizer.upper() == "FIRE" else BFGS
+        opt_cls = _optimizer(optimizer)
+        fallback = ""
         try:
-            opt = opt_cls(atoms, logfile=None)
+            opt = opt_cls(atoms, logfile=None, trajectory=trajectory)
             converged = opt.run(fmax=fmax, steps=max_steps)
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
             # BFGS (Hessian update) can diverge -- e.g. numpy "eigenvalues did
             # not converge" -- on chemical systems with loose / hand-placed
-            # geometries. FIRE is far more robust; retry with it.
-            if opt_cls is FIRE:
+            # geometries. FIRE is far more robust; retry with it. A failure of
+            # the calculation itself (no SCF convergence, a crash) is not the
+            # optimizer's fault: FIRE would hit it too, so report it.
+            if opt_cls is FIRE or _calculation_failed(exc):
                 raise
+            fallback = (f"BFGS failed ({type(exc).__name__}: {exc}); restarted "
+                        "from the initial geometry with FIRE")
             atoms.set_positions(reset_positions)
-            opt = FIRE(atoms, logfile=None)
+            if trajectory:  # keep the failed BFGS steps; FIRE gets its own file
+                trajectory = str(trajectory).replace(".traj", "") + "_FIRE.traj"
+                fallback += f"; FIRE steps are in {os.path.basename(trajectory)}"
+            opt = FIRE(atoms, logfile=None, trajectory=trajectory)
             converged = opt.run(fmax=fmax, steps=max_steps)
         e1 = atoms.get_potential_energy()
         result = calc.calc_result()
         out = {
             "task": "optimize_geometry",
             "backend": result.backend,
+            "optimizer": type(opt).__name__,
             "energy_initial_eV": float(e0),
             "energy_final_eV": float(e1),
             "fmax_eV_per_A": _fmax(atoms),
             "converged": bool(converged),
             "steps": getattr(opt, "get_number_of_steps", lambda: None)(),
-            "warnings": result.warnings,
+            "warnings": _warnings(calc, result) + ([fallback] if fallback else []),
             "positions": atoms.get_positions().tolist(),
             "cell": atoms.cell.array.tolist(),
             "symbols": atoms.get_chemical_symbols(),
@@ -176,8 +214,10 @@ def optimize_cell(
     atoms: Atoms,
     *,
     backend: Optional[str] = None,
+    optimizer: str = "BFGS",
     fmax: float = 0.05,
     max_steps: int = 100,
+    trajectory: Optional[str] = None,
     charge: int = 0,
     multiplicity: int = 1,
     cutoff: Optional[float] = None,
@@ -197,17 +237,18 @@ def optimize_cell(
 
     try:
         filter_cls = _make_cell_filter(atoms)
-        opt = BFGS(filter_cls, logfile=None)
+        opt = _optimizer(optimizer)(filter_cls, logfile=None, trajectory=trajectory)
         converged = opt.run(fmax=fmax, steps=max_steps)
         result = calc.calc_result()
         out = {
             "task": "optimize_cell",
             "backend": result.backend,
+            "optimizer": type(opt).__name__,
             "energy_final_eV": float(atoms.get_potential_energy()),
             "fmax_eV_per_A": _fmax(atoms),
             "converged": bool(converged),
             "steps": getattr(opt, "get_number_of_steps", lambda: None)(),
-            "warnings": result.warnings,
+            "warnings": _warnings(calc, result),
             "cell": atoms.cell.array.tolist(),
             "positions": atoms.get_positions().tolist(),
             "symbols": atoms.get_chemical_symbols(),
@@ -256,6 +297,7 @@ def converge_kpoints(
             "results": [],
         }
     records = []
+    warnings = set()
     for n in grids:
         ksec = CP2KSECTIONS.kpoints_section("MONKHORST-PACK", (n, n, n))
         res = single_point(
@@ -263,6 +305,7 @@ def converge_kpoints(
             cutoff=cutoff, kpoints_section=ksec, **calc_kwargs,
         )
         records.append({"grid": n, "energy_eV": res["energy_eV"]})
+        warnings.update(res["warnings"])
 
     dense = records[-1]["energy_eV"]
     converged_grid = grids[-1]
@@ -272,8 +315,10 @@ def converge_kpoints(
             break
     return {
         "task": "converge_kpoints",
-        "converged": True,
+        # The densest point always agrees with itself; that shows nothing.
+        "converged": converged_grid != grids[-1],
         "recommended_grid": converged_grid,
+        "warnings": sorted(warnings),
         "energy_tol_eV": energy_tol_eV,
         "results": records,
     }
@@ -292,12 +337,14 @@ def converge_cutoff(
     """Scan plane-wave cutoffs (Ry) and report the converged value."""
     cutoffs = cutoffs or [300.0, 400.0, 500.0, 600.0, 800.0]
     records = []
+    warnings = set()
     for c in cutoffs:
         res = single_point(
             atoms, backend=backend, charge=charge, multiplicity=multiplicity,
             cutoff=c, **calc_kwargs,
         )
         records.append({"cutoff_Ry": c, "energy_eV": res["energy_eV"]})
+        warnings.update(res["warnings"])
 
     dense = records[-1]["energy_eV"]
     recommended = cutoffs[-1]
@@ -307,8 +354,9 @@ def converge_cutoff(
             break
     return {
         "task": "converge_cutoff",
-        "converged": True,
+        "converged": recommended != cutoffs[-1],
         "recommended_cutoff_Ry": recommended,
+        "warnings": sorted(warnings),
         "energy_tol_eV": energy_tol_eV,
         "results": records,
     }
@@ -323,6 +371,7 @@ def run_neb(
     *,
     backend: Optional[str] = None,
     nimages: int = 5,
+    optimizer: str = "FIRE",
     fmax: float = 0.05,
     climb: bool = True,
     max_steps: int = 200,
@@ -391,11 +440,11 @@ def run_neb(
         # FIRE is markedly more robust than MDMin for tight-binding / DFT
         # potentials, where an aggressive MD step can push atoms into an
         # unphysical overlap and crash the calculator (e.g. xtb abort).
-        optimizer = FIRE(neb, logfile=None)
-        optimizer.run(fmax=fmax, steps=max_steps)
+        opt = _optimizer(optimizer)(neb, logfile=None)
+        converged = opt.run(fmax=fmax, steps=max_steps)
         if climb:
             neb.climb = True
-            optimizer.run(fmax=fmax, steps=max_steps)
+            converged = opt.run(fmax=fmax, steps=max_steps)
         energies = [float(img.get_potential_energy()) for img in images]
         ts_index = int(np.argmax(energies))
         barrier = energies[ts_index] - energies[0]
@@ -410,7 +459,7 @@ def run_neb(
             "ts_index": ts_index,
             "ts_positions": images[ts_index].get_positions().tolist(),
             "symbols": symbols,
-            "converged": True,
+            "converged": bool(converged),
             # Full relaxed path so the agent (or a human) can visualize it.
             "images": [
                 {"symbols": symbols, "positions": img.get_positions().tolist()}

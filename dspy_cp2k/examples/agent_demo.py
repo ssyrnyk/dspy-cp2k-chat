@@ -9,7 +9,8 @@ It demonstrates:
   * the dependency-free ScriptedAgent
   * how you would build the DSPy agent (commented, needs dspy + an LM)
 
-Backend defaults to ``mock``. Set ``--backend xtb`` to use a real xtb binary.
+Backend defaults to ``mock``. Set ``--backend xtb --sample H2O`` to
+use a real xtb binary (molecules only).
 """
 
 from __future__ import annotations
@@ -48,7 +49,9 @@ def main():
     ])
     for r in results:
         label = r.get("task", "?")
-        if label == "single_point":
+        if not r.get("ok"):
+            print(f"  {label}: FAILED: {r.get('error')}")
+        elif label == "single_point":
             print(f"  single_point: E = {r['energy_eV']:.3f} eV")
         elif label == "optimize_geometry":
             print(f"  optimize_geometry: {r['energy_initial_eV']:.3f} -> "

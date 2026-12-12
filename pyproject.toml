@@ -24,11 +24,11 @@ dependencies = [
 
 [project.optional-dependencies]
 # Agent harness (LLM-driven). Optional: the calculator/tool layers work without it.
-agents = ["dspy-ai>=2.4"]
+agents = ["dspy>=3.5"]
 # Materials Project structure source.
 mp = ["mp-api>=0.40"]
 # Everything, including test tooling.
-all = ["dspy-ai>=2.4", "mp-api>=0.40", "pytest>=7.0"]
+all = ["dspy>=3.5", "mp-api>=0.40", "pytest>=7.0"]
 dev = ["pytest>=7.0"]
 
 [project.scripts]
@@ -38,7 +38,8 @@ dspy-cp2k = "dspy_cp2k.__main__:main"
 packages = ["dspy_cp2k"]
 
 [tool.setuptools.package-data]
-dspy_cp2k = ["templates/*.inp", "README.md"]
+dspy_cp2k = ["templates/*.inp", "README.md", "docs/cp2k_manual/**/*.txt", "docs/cp2k_manual/*.json",
+             "docs/xtb_manual/**/*.txt", "docs/xtb_manual/*.json", "docs/xtb_manual/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["dspy_cp2k/tests"]

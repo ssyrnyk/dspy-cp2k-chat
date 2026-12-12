@@ -87,7 +87,7 @@ You'll get a `you >` prompt. Type a request and the agent calls the tools for yo
 ```
 you > fetch wurtzite GaN, build its m-plane (1 0 0) slab with 4 layers and
       10 A vacuum, make a 2x2x1 supercell, keep it periodic in x,y only, then
-      relax the atoms with xtb and report the final energy and fmax
+      relax the atoms with cp2k and report the final energy and fmax
 ```
 
 #### Fallback chains
@@ -123,7 +123,7 @@ from dspy_cp2k.harness import build_agent
 
 agent = build_agent(lm="openai/gpt-4o-mini")   # needs `pip install dspy-ai`
 result = agent.run(
-    "Fetch wurtzite GaN, converge the k-points with xtb, then relax the "
+    "Fetch wurtzite GaN, converge the k-points with cp2k, then relax the "
     "geometry and report the final energy and fmax."
 )
 print(result["answer"])

@@ -52,7 +52,7 @@ class StructureRecord:
             "natoms": len(self.atoms),
             "symbols": self.atoms.get_chemical_symbols(),
             "cell": self.atoms.cell.array.tolist(),
-            "pbc": list(self.atoms.get_pbc()),
+            "pbc": [bool(p) for p in self.atoms.get_pbc()],
             "energy": None,
         }
         d.update(self.extra)
@@ -237,7 +237,14 @@ def _tio2_rutile() -> Atoms:
     return Atoms(symbols=symbols, scaled_positions=frac, cell=cell, pbc=True)
 
 
+def _water() -> Atoms:
+    from ase.build import molecule
+
+    return molecule("H2O")
+
+
 _SAMPLES = {
+    "H2O": _water,
     "GaN": _gan_wurtzite,
     "Si": lambda: _bulk_sample("Si", "diamond", a=5.43),
     "Cu": lambda: _bulk_sample("Cu", "fcc", a=3.61),

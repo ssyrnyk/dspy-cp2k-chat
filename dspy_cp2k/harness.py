@@ -1,9 +1,8 @@
-"""A DSPy agent harness wired to the dspy_cp2k tool surface.
+"""A conversational DSPy agent for CP2K.
 
-This module defines the *agent*: a ReAct-style loop that can take a natural
-language task ("fetch GaN from the Materials Project, converge the k-points,
-then relax the geometry") and drive the tools in :mod:`dspy_cp2k.tools` to
-accomplish it.
+The agent talks to the user, looks settings up in the CP2K documentation, argues
+for its choices in a plan, and runs it once the user approves. Its tools live in
+:mod:`dspy_cp2k.session`.
 
 DSPy is an *optional* dependency. Importing this module never fails; the DSPy
 symbols are resolved lazily inside :func:`build_agent` / :class:`CP2KAgent` so
@@ -193,66 +192,93 @@ def _require_dspy():
 
 
 # --------------------------------------------------------------------------- #
-#  Signatures (declared lazily so importing this module never needs dspy)
+#  Signature (declared lazily so importing this module never needs dspy)
 # --------------------------------------------------------------------------- #
-def _build_signatures():
-    """Construct the DSPy Signatures for planning and answering."""
+INSTRUCTIONS = """\
+You are a computational chemist working with a user through CP2K. The user sets
+up the geometry and the goal; you choose sensible settings, explain them, and run
+the calculation once the user agrees.
+
+Working method
+1. Get the geometry from the user FIRST. Which species, site and termination
+   are present is their decision, and the structure they give you is the
+   answer: do not second-guess it or suggest adding atoms. Never invent
+   coordinates. Build what they ask for with the structure tools yourself
+   (build_slab, make_supercell, add_adsorbate when they name a site). Open
+   edit_structure only when they want to move or add atoms by hand; it opens
+   its own window, so do not call show_structure as well. If they want to do
+   something by hand that ASE-GUI cannot do (cutting a surface, making a
+   supercell), say so and offer the tool. Tell them the folder an edit or a run
+   is saved in; the tools give it to you.
+2. Understand the goal: geometry, energy or barrier, spectrum, band structure...
+   Read the composition and electron count from the structure; an odd count
+   means an open shell. Ask only what neither the structure nor the goal settles
+   and what would change the method, such as a net charge or competing spin
+   states. Decide and explain the rest.
+3. Choose settings for THIS system and THIS goal. Search the documentation
+   first; call list_element_options for every element and use its exact names.
+   Think about: functional; valence and semicore electrons; basis size against
+   cost; cutoff (judged by convergence of the energy); k-points against cell size;
+   smearing for metals; spin state and open d or f shells; whether +U, a hybrid
+   or spin-orbit coupling matters; electrostatics for slabs and charged cells
+   (a dipole correction for an asymmetric slab; a charged slab needs an
+   electrode countercharge; a charged bulk cell has a 1/L finite-size error,
+   which Makov-Payne corrects to first order for a localised charge). CP2K's
+   &EWALD section is for classical force fields and tight binding; in DFT the
+   periodic Poisson solver does that job. Cheap settings are right for rough geometries
+   and wrong for final energies. GTH potentials already contain scalar
+   relativity. CP2K adds spin-orbit coupling after the SCF, so it does not
+   change geometries or forces.
+4. Call start_draft with the engine (backend) you think fits; the first card
+   shows it to the user with your reason. If they want another engine, call
+   start_draft again with it. Then go through the settings strictly one at a
+   time with present_setting. For EACH setting, on your own initiative: search the docs,
+   read the relevant page, decide, and present your value with a reason about
+   this system and a sentence quoted from the page. Do not ask the user what
+   they want; propose, and let them react. If the documentation does not settle
+   it, say 'agent judgement' honestly. Do not list several settings in a chat
+   message: the user must see each one by itself.
+5. When the user replies instead of accepting, answer them or change the value,
+   research again if needed, and present the same setting again. If they accept
+   with a remark ("y, and ..."), the result gives it as user_also_said: act on
+   it (present an earlier setting again if it asks for a change) and reply to
+   it in 'answer' on your next card.
+   Any number you derive yourself (a sum, ratio, percentage or comparison) must
+   come from the calculate tool; do not do arithmetic in your head.
+6. Once every setting is accepted call finish_draft, then run_plan; the user
+   confirms once more. Then report the numbers with units, whether it CONVERGED,
+   and any warnings.
+
+Rules
+- Every number you state about this system or its input must come from a tool
+  result: the facts, preview_input, list_element_options or a page you read. If
+  no tool can tell you, say "I don't know". Never estimate and present it as
+  fact. The card tells the user which numbers you did not look up.
+- The input is rendered from a template. Call preview_input before presenting
+  scf and extra, and whenever the user asks what the input contains.
+- Offer only alternatives that value_format allows.
+- Energies from different settings must never be subtracted from each other.
+  Use identical settings for everything that will be compared.
+- Never present mock numbers as results. xtb is for isolated molecules only.
+  For a slab or crystal too big for DFT on this machine (roughly over 100
+  atoms), propose cp2k-tb (tight binding inside CP2K) and say it is for
+  starting geometries, not final energies.
+  With xtb, the CP2K pages do not apply: search with kind 'xtb' and cite
+  'xtb:...' refs. Its settings come with passages of the xtb manual that you
+  may quote directly.
+- If something failed or did not converge, say so first.
+- If a calculation is outside what these tools can do, say so.
+"""
+
+
+def _build_signature():
     dspy = _require_dspy()
 
-    class PlanCalculation(dspy.Signature):
-        """You are a computational materials-chemistry agent. You have tools to
-        fetch structures (Materials Project / files / samples), build molecules
-        from SMILES, build surfaces/slabs, make supercells, set periodicity,
-        summarize structures, and run calculations (single point, geometry
-        optimization, cell optimization, k-point convergence, cutoff
-        convergence, and NEB transition-state searches).
+    class Chat(dspy.Signature):
+        task: str = dspy.InputField(desc="the user's message")
+        answer: str = dspy.OutputField(desc="your reply to the user")
 
-        Geometry-building tools:
-        - build_surface(query, miller_indices=...) fetches a bulk and cuts a
-          slab (vacuum along the normal). e.g. for a wurtzite m-plane slab use
-          build_surface("GaN", source="materials_project", miller_indices=[1,0,0]).
-        - make_supercell(structure, scaling=[nx,ny,nz]) just scales the cell by
-          an integer vector (a 2x2x1 supercell is scaling=[2,2,1]).
-        - set_pbc(structure, pbc=[True,True,False], vacuum=10) sets per-axis
-          periodicity and adds vacuum; use it for a slab that should be periodic
-          in x,y only. Run geometry optimization with the cell fixed afterwards.
-
-        Decide the next action toward the user's goal. Prefer cheap backends
-        ('mock', then 'xtb') for exploratory work and reserve 'cp2k' for final
-        production results. Always inspect tool outputs and adapt.
-
-        NEB endpoint handling -- IMPORTANT:
-        - Never fabricate or auto-generate reaction endpoints. Instead, ASK the
-          user to supply the starting structure (or fetch/build one they name),
-          then let them define the reactant and product by hand using the
-          interactive tools review_structure / prepare_neb_endpoints. These open
-          ASE-GUI and require a human at the screen.
-        - The workflow is: get a start structure -> review_structure (user makes
-          the reactant) -> prepare_neb_endpoints to relax both endpoints and
-          propose a path -> show the relaxed endpoints and ASK the user to
-          confirm (or redo with new guesses) -> run_neb_transition_state.
-        - Do not try to guess whether the two endpoints are "different enough";
-          present them to the user and let them decide.
-        """
-
-        task: str = dspy.InputField(desc="the user's overall objective")
-        context: str = dspy.InputField(
-            desc="a summary of the tool calls and observations so far", default=""
-        )
-        next_action: str = dspy.OutputField(
-            desc="a short description of the next step to take"
-        )
-
-    class FinalAnswer(dspy.Signature):
-        """Produce the final answer to the user's task, grounded in the tool
-        observations. Report concrete numbers and note any caveats (e.g. "
-        mock backend used")."""
-
-        task: str = dspy.InputField()
-        observations: str = dspy.InputField(desc="everything the tools returned")
-        answer: str = dspy.OutputField(desc="a clear, self-contained answer")
-
-    return PlanCalculation, FinalAnswer
+    return Chat.with_instructions(INSTRUCTIONS)
 
 
 # --------------------------------------------------------------------------- #
@@ -282,32 +308,26 @@ def build_dspy_tools(tool_functions: Optional[List[Callable]] = None) -> List[An
 # --------------------------------------------------------------------------- #
 #  The agent
 # --------------------------------------------------------------------------- #
-@dataclass
-class AgentConfig:
-    """Knobs for the LLM agent."""
-
-    max_iters: int = 12
-    verbose: bool = True
-    tool_functions: Optional[List[Callable]] = None
-    lm: Any = None  # a dspy LM instance or a model string
-
-
 class CP2KAgent:
-    """A ReAct-style DSPy agent over the dspy_cp2k tools.
+    """A conversational DSPy agent over a :class:`~dspy_cp2k.session.Session`.
 
     Parameters
     ----------
     lm:
         A configured DSPy LM, or a model string understood by ``dspy.LM``
-        (e.g. ``"openai/gpt-4o-mini"``). If provided and dspy is installed,
-        the global LM is configured accordingly.
+        (e.g. ``"openai/gpt-4o-mini"``), or a fallback chain of such strings.
     max_iters:
-        Maximum ReAct iterations.
+        Maximum tool-calling turns per user message.
     verbose:
-        Whether to echo intermediate steps.
+        Whether to echo diagnostics.
+    session:
+        Structures, plans and approval prompter. A new one by default.
     """
 
-    def __init__(self, lm: Any = None, *, max_iters: int = 12, verbose: bool = True):
+    def __init__(self, lm: Any = None, *, max_iters: int = 80, verbose: bool = True,
+                 session: Any = None):
+        from .session import Session
+
         dspy = _require_dspy()
         self.dspy = dspy
         self.max_iters = max_iters
@@ -323,22 +343,16 @@ class CP2KAgent:
                     self._chain = _LMChain(models, verbose=self.verbose)
                     self._configure_first_available()
             else:
-                # A pre-built dspy LM: configure it directly, no fallback chain.
-                try:
-                    dspy.configure(lm=lm)
-                except Exception as exc:  # noqa: BLE001
-                    if self.verbose:
-                        print(f"[CP2KAgent] Could not configure LM object: {exc}")
+                dspy.configure(lm=lm)
 
-        self.tool_functions = _tools.get_tools()
-        self.dspy_tools = build_dspy_tools(self.tool_functions)
-        PlanCalculation, FinalAnswer = _build_signatures()
-        self.plan_signature = PlanCalculation
-        self.final_signature = FinalAnswer
-
-        # A ReAct module handles the tool-calling loop for us when available.
-        self._react = self._try_build_react()
-        self._final = dspy.Predict(FinalAnswer)
+        self.session = session or Session()
+        self.tool_functions = self.session.tools()
+        self.signature = _build_signature()
+        self._react = dspy.ReAct(
+            self.signature, tools=build_dspy_tools(self.tool_functions),
+            max_iters=max_iters)
+        # The whole conversation, including tool calls and their results.
+        self.history = dspy.History(messages=[])
 
     # ------------------------------------------------------------------ #
     def _configure_first_available(self) -> Optional[str]:
@@ -375,78 +389,25 @@ class CP2KAgent:
         """The ordered fallback chain of model strings (empty if an object was used)."""
         return list(self._chain.models) if self._chain else []
 
-    def _try_build_react(self):
-        try:
-            return self.dspy.ReAct(
-                self.plan_signature, tools=self.dspy_tools, max_iters=self.max_iters
-            )
-        except Exception as exc:  # noqa: BLE001
-            if self.verbose:
-                print(f"[CP2KAgent] ReAct unavailable ({exc}); using manual loop.")
-
-            class _ManualReact:
-                def __init__(self, agent):
-                    self.agent = agent
-
-                def __call__(self, task):
-                    return self.agent._manual_loop(task)
-
-            return _ManualReact(self)
-
-    # ------------------------------------------------------------------ #
-    def _with_fallback(self, fn: Callable[[], Any]) -> Any:
-        """Run ``fn`` through the LM fallback chain (or directly if no chain)."""
-        if self._chain is not None:
-            return self._chain.call_with_fallback(fn)
-        return fn()
+    def reset(self) -> None:
+        """Forget the conversation (structures and plans are kept)."""
+        self.history = self.dspy.History(messages=[])
 
     def run(self, task: str) -> Dict:
-        """Run the agent on a natural-language task and return a result dict.
+        """Handle one user message; earlier messages are remembered.
 
-        Returns ``{"task", "answer", "observations", "trajectory", "lm"}``.
-        If a fallback chain is configured and the active model fails, the next
-        model is tried automatically.
+        Returns ``{"task", "answer", "lm"}``. If the active model fails, the next
+        one in the fallback chain continues from the same history, so finished
+        tool calls (and calculations) are not repeated.
         """
-        observations: List[str] = []
-        trajectory: List[Any] = []
+        def call():
+            out = self._react(task=task, history=self.history)
+            self.history = out.history
+            return out
 
-        def _react_call():
-            # ReAct (or the manual fallback) selects and executes tools.
-            try:
-                out = self._react(task=task)
-            except TypeError:
-                # Some signatures need positional invocation.
-                out = self._react(task)
-            return getattr(out, "answer", str(out))
-
-        react_text = self._with_fallback(_react_call)
-        observations.append(react_text)
-
-        def _final_call():
-            return self._final(task=task, observations="\n".join(observations))
-
-        final = self._with_fallback(_final_call)
-        answer = getattr(final, "answer", str(final))
-
-        return {
-            "task": task,
-            "answer": answer,
-            "observations": observations,
-            "trajectory": trajectory,
-            "lm": self._chain.active_model if self._chain else "custom",
-        }
-
-    def _manual_loop(self, task: str) -> str:
-        """A minimal manual tool-calling loop (fallback / reference impl).
-
-        This does not use an LLM in the absence of a configured LM; it simply
-        returns guidance. When an LM is configured, callers should prefer the
-        ReAct module.
-        """
-        return (
-            "No ReAct module available. Available tools: "
-            + ", ".join(fn.__name__ for fn in self.tool_functions)
-        )
+        out = self._chain.call_with_fallback(call) if self._chain else call()
+        return {"task": task, "answer": out.answer,
+                "lm": self._chain.active_model if self._chain else "custom"}
 
 
 # --------------------------------------------------------------------------- #

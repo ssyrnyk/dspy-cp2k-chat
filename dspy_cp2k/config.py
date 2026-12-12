@@ -53,6 +53,10 @@ class Config:
         How many calculations an agent-controlled loop may run concurrently.
     keep_scratch:
         If ``False`` (default), scratch directories are cleaned up after a run.
+    input_viewer:
+        Program that opens the input file for review before a run is confirmed,
+        e.g. ``kate``. Falls back to ``$DSPY_CP2K_INPUT_VIEWER``; unset means the
+        input is only printed.
     """
 
     backend: str = field(default_factory=lambda: os.environ.get("DSPY_CP2K_BACKEND", "mock"))
@@ -64,6 +68,8 @@ class Config:
     default_xtb_method: str = "GFN2-xTB"
     n_parallel: int = 1
     keep_scratch: bool = False
+    input_viewer: Optional[str] = field(
+        default_factory=lambda: os.environ.get("DSPY_CP2K_INPUT_VIEWER") or None)
     template_dir: Path = TEMPLATE_DIR
 
     # ------------------------------------------------------------------ #

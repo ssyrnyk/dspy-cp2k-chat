@@ -25,7 +25,6 @@ The review *decision* (proceed / edit / abort) is separate and lives in
 from __future__ import annotations
 
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,6 +33,7 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional
 
 from ase import Atoms
+from ase.calculators.calculator import CalculatorSetupError
 from ase.io import read as ase_read, write as ase_write
 
 
@@ -70,14 +70,6 @@ def _has_display() -> bool:
     return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 
 
-def _ase_gui_exe() -> Optional[str]:
-    exe = shutil.which("ase")
-    if exe:
-        return exe
-    # Try `python -m ase gui`.
-    return None
-
-
 # --------------------------------------------------------------------------- #
 #  1. Export frames
 # --------------------------------------------------------------------------- #
@@ -93,9 +85,9 @@ def new_reaction_dir(base_dir: Optional[str] = None,
     import datetime
 
     if base_dir is None:
-        from .config import get_config
+        from .workspace import default_root
 
-        base_dir = str(get_config().resolved_workdir())
+        base_dir = str(default_root() / "edits")
     os.makedirs(base_dir, exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     path = os.path.join(base_dir, f"{prefix}_{stamp}")
@@ -167,8 +159,6 @@ def open_in_ase_gui(path: str, *, interpolate: Optional[int] = None,
     """
     if not _has_display():
         return False
-    exe = _ase_gui_exe()
-
     # Launch in the reaction folder so the file appears with its bare name and
     # the Save dialog defaults near it.
     run_cwd = cwd or os.path.dirname(os.path.abspath(path)) or None
@@ -182,15 +172,14 @@ def open_in_ase_gui(path: str, *, interpolate: Optional[int] = None,
             except Exception:  # noqa: BLE001
                 return None
 
-    args = [exe, "gui", path] if exe else None
-    if args is not None and interpolate:
+    # This interpreter's ASE: an `ase` on $PATH may belong to another one.
+    args = [sys.executable, "-m", "ase", "gui", path]
+    if interpolate:
         args += ["--interpolate", str(interpolate)]
-    if args is not None and extra_args:
+    if extra_args:
         args += list(extra_args)
 
-    proc = _launch(args) if args is not None else None
-    if proc is None:
-        proc = _launch([sys.executable, "-m", "ase", "gui", path])
+    proc = _launch(args)
     if proc is None:
         return False
 
@@ -308,52 +297,77 @@ def _mtime(path: str) -> float:
         return 0.0
 
 
+_STRUCTURE_SUFFIXES = (".traj", ".xyz", ".extxyz", ".cif", ".vasp", ".pdb", ".json")
+_CHECK = ("", "done", "ok", "okay", "y", "yes", "saved")
+_SKIP = ("skip", "s", "cancel", "no change", "unchanged")
+
+
+def saved_since(folder: str, since: float, exclude: str = "") -> List[str]:
+    """Structure files in ``folder`` written after ``since``, newest first."""
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return []
+    found = []
+    for name in names:
+        full = os.path.join(folder, name)
+        if (full != exclude and name.lower().endswith(_STRUCTURE_SUFFIXES)
+                and os.path.isfile(full) and _mtime(full) > since):
+            found.append(full)
+    return sorted(found, key=_mtime, reverse=True)
+
+
 def _wait_for_saved_edit(path: str, *, exported_mtime: float,
                          prompt: str,
                          prompter: Optional[Callable[[str], bool]] = None,
                          wait: bool = True,
-                         max_attempts: int = 100) -> bool:
-    """Wait for the user to save an edit back to ``path``.
+                         max_attempts: int = 100,
+                         ask: Callable[[str], str] = None) -> Optional[str]:
+    """Wait for the user to save their edit; return the file they saved.
 
-    Because ASE-GUI's Ctrl-S opens a *Save As* dialog that does not default to
-    the opened file's directory, the user can accidentally save somewhere else,
-    leaving ``path`` untouched. We detect that (file mtime unchanged since we
-    exported it) and re-prompt instead of silently proceeding with the original.
+    ASE-GUI's Ctrl-S opens a *Save As* dialog, so the user may save under a
+    different name. Anything saved into the same folder after we exported the
+    file counts, after the user confirms it. Returns None if they skip, or if
+    nobody is at the terminal.
 
-    Returns True when ``path`` has been modified since ``exported_mtime``, or
-    False if the user explicitly typed 'skip' / there is no interactive stdin.
-
-    ``prompter`` (used by tests) overrides the stdin loop: it is called once
-    with ``path`` and we then trust the file state.
+    ``prompter`` (used by tests and GUIs) replaces the terminal: it is called
+    once, and then only the exported file itself is accepted.
     """
     if prompter is not None:
         prompter(path)
-        return _mtime(path) > exported_mtime
-
-    if not (sys.stdin and sys.stdin.isatty()):
-        return False
-
-    attempts = 0
+        return path if _mtime(path) > exported_mtime else None
+    if ask is None:
+        if not (sys.stdin and sys.stdin.isatty()):
+            return None
+        ask = input
+    folder = os.path.dirname(os.path.abspath(path))
     message = prompt
-    while attempts < max_attempts:
-        attempts += 1
+    for _ in range(max_attempts):
         try:
-            ans = input(message).strip().lower()
+            ans = ask(message).strip().lower()
         except EOFError:
-            return False
-        if ans == "skip":
-            return False
+            return None
+        if ans in _SKIP:
+            return None
+        if ans not in _CHECK:
+            message = ("   Press Enter once you have saved, or type 'skip' to keep "
+                       "the structure unchanged: ")
+            continue
         if _mtime(path) > exported_mtime:
-            return True
-        # Not saved (or saved elsewhere): warn and ask again.
-        message = (
-            f"\n!! {os.path.basename(path)} was NOT modified. Did you save it "
-            f"to a different folder or filename?\n"
-            f"   Use File > Save As and save it EXACTLY as:\n"
-            f"       {path}\n"
-            f"   then press Enter again (or type 'skip' to continue unchanged): "
-        )
-    return _mtime(path) > exported_mtime
+            return path
+        for other in saved_since(folder, exported_mtime, exclude=path):
+            try:
+                yes = ask(f"   Found {os.path.basename(other)} saved in that folder. "
+                          "Use it? [y/n]: ").strip().lower()
+            except EOFError:
+                return None
+            if yes in ("y", "yes"):
+                return other
+        message = (f"\n!! Nothing new is saved in {folder}\n"
+                   "   In ASE-GUI use File > Save As, go to that folder, and save "
+                   "under any name\n   (.traj keeps the cell). Then press Enter, "
+                   "or type 'skip': ")
+    return None
 
 
 # --------------------------------------------------------------------------- #
@@ -454,7 +468,6 @@ def review_structure(
     # Print an unambiguous banner BEFORE the GUI opens, so the user knows whether
     # they are editing the START or the END of the reaction.
     banner = _round_banner(round_label, title, role, path)
-    _announce(banner)
 
     gui_launched = open_in_ase_gui(path, cwd=os.path.dirname(os.path.abspath(path)))
     if not gui_launched:
@@ -464,19 +477,27 @@ def review_structure(
             f"guess was staged at {path}."
         )
 
-    file_name = os.path.basename(path)
     prompt = (
-        f"{banner}\n"
-        f"In ASE-GUI: move atoms for the {title.upper()}.\n"
-        f"ASE-GUI's Ctrl-S pops up a Save dialog (it does NOT save in place), so\n"
-        f"make sure you save it EXACTLY as:\n"
-        f"    {path}\n"
-        f"(File > Save As, filename '{file_name}', in '{os.path.dirname(path)}')\n"
-        "Then press Enter when done, or type 'skip' to keep it unchanged: "
+        f"\n{banner}\n"
+        "In the ASE-GUI window:\n"
+        "  - move atoms: select them, then Tools > Move atoms (Ctrl+M)\n"
+        "  - add atoms or a molecule: select the atom(s) to place it near, then\n"
+        "    Edit > Add atoms (Ctrl+A) and type an element or a molecule (e.g. CO)\n"
+        "  - when done: File > Save As, into the folder above, under any name\n"
+        "    (.traj keeps the cell; ASE-GUI does not save in place).\n"
+        "Press Enter once saved, or type 'skip' to keep it unchanged: "
     )
+    from . import style
+    lines = prompt.split("\n")
+    prompt = "\n".join([style.banner(ln) if ln.startswith(("=", "  EDIT", "  folder",
+                                                          "  file", "  role"))
+                         else ln for ln in lines[:-1]] + [style.prompt(lines[-1])])
+    saved = None
     if prompter is not None or wait:
-        _wait_for_saved_edit(path, exported_mtime=exported_mtime, prompt=prompt,
-                             prompter=prompter, wait=wait)
+        saved = _wait_for_saved_edit(path, exported_mtime=exported_mtime,
+                                     prompt=prompt, prompter=prompter, wait=wait)
+    if saved:
+        path = saved
 
     edited_frames = _read_frames_or_original(path, [original])
     # If the human changed the number of atoms or elements, that's a red flag;
@@ -486,14 +507,14 @@ def review_structure(
     changed = not _frames_equal([original], [edited])
     saved = _mtime(path) > exported_mtime
     if changed:
-        note = "human editing captured"
+        note = f"the user's edit was read from {os.path.basename(path)}"
         if not same_topology:
-            note += " (WARNING: atom count/elements changed during editing)"
+            note += (f"; atoms changed: {original.get_chemical_formula()} -> "
+                     f"{edited.get_chemical_formula()}")
     elif saved:
-        note = "file re-saved but geometry unchanged"
+        note = "the user saved, but the geometry is unchanged"
     else:
-        note = ("file was not saved (kept the original); if you edited it, "
-                "save it to the exact path shown above and re-run")
+        note = "the user skipped without saving; the structure is unchanged"
     return ReviewResult(
         frames=[edited],
         edited=changed,
@@ -517,7 +538,8 @@ def _round_banner(round_label: Optional[str], title: str, role: Optional[str],
     lines.append(f"  {label + ': ' if label else ''}EDIT THE {title.upper()}")
     if role:
         lines.append(f"  role: {role.upper()}")
-    lines.append(f"  file: {path}")
+    lines.append(f"  folder: {os.path.dirname(os.path.abspath(path))}")
+    lines.append(f"  file:   {os.path.basename(path)}")
     lines.append("=" * 64)
     return "\n".join(lines)
 
@@ -577,7 +599,8 @@ def optimize_endpoints(
     its early iterations undoing bad contacts.
 
     Each frame is optimized independently. Returns the relaxed copies in the
-    same order. Failures leave the corresponding frame unchanged.
+    same order. Failures leave the corresponding frame unchanged, except that
+    a system the backend cannot handle at all raises ``CalculatorSetupError``.
     """
     from . import calculations as calc
 
@@ -595,6 +618,8 @@ def optimize_endpoints(
             new = frame.copy()
             new.set_positions(res["positions"])
             relaxed.append(new)
+        except CalculatorSetupError:
+            raise
         except Exception:  # noqa: BLE001
             relaxed.append(frame.copy())
     return relaxed

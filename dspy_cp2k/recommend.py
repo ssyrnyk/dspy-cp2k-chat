@@ -102,6 +102,8 @@ def recommend_settings(
     ]
 
     if backend == "xtb":
+        if not molecular:
+            raise ValueError("xtb handles isolated molecules only; use cp2k")
         return {
             "backend": "xtb",
             "method": "GFN2-xTB",

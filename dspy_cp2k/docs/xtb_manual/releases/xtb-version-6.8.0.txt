@@ -1,0 +1,48 @@
+:date: 2026-11-05
+:author: Thomas Froitzheim
+:category: release
+:tags: xtb
+
+xtb version 6.8.0 released
+==========================
+
+We are happy to release a new version of xtb.
+This release combines new features with extensive bug fixes and numerical consistency improvements. As a result, xtb 6.8.0 introduces small changes to calculated energies compared to previous releases: differences in absolute total energies can reach the mEh range, particularly for large systems, but the impact on relative energies is generally negligible (e.g., WTMAD2 on GMTKN55 changes by less than 0.0002 kcal/mol for GFN0–GFN2 compared to xtb 6.7.1). Furthermore, the native xtb and tblite implementations are now fully consistent (< 1e-10 Eh deviations), preparing the complete transition to tblite in the next releases.
+
+Major updates include expanded tblite integration (supporting solvation models, electric fields, localized orbitals, docking, ONIOM, and periodic GFN1/GFN2 calculations).
+Hessian calculations now support the O1NumHess algorithm and include several improvements to vibrational analysis and thermochemistry.
+GFN-FF has been reparameterized for lanthanides, extended to actinides, and improved in topology handling and stability.
+Docking, ONIOM, and molecular dynamics now feature improved constraint handling.
+In addition, the C-API supports solvent-model selection and Hessian access, and we have improved the build system and extended platform support (Linux x86_64 and aarch64, macOS x86_64 and arm64, and Windows x86_64).
+Numerous performance optimizations and bug fixes accelerate SCF, gradient, and integral evaluations while reducing memory usage and improving OpenMP parallelization and numerical reliability.
+
+Many thanks to Alberto Boldrini (@AlbertoBoldrini),
+Ty Balduf (@TyBalduf),
+M. Chandler Bennett (@mcbennet),
+James H. Brown (@james-qbraid),
+Robin Dahl (@robin-dahl),
+Sebastian Ehlert (@awvwgk),
+Ikko Eltociear Ashimine (@eltociear),
+Thomas Froitzheim (@thfroitzheim),
+Marvin Friede (@marvinfriede),
+Igor Gerasimov (@foxtran),
+Johannes Gorges (@gorges97),
+Albert Katbashev (@Albkat),
+Sreekanth Kunchapu (@sreekanth221998),
+Rasmus Sloth Lundkvist (@rasmusslothlundkvist),
+Niels Maeder (@nmaeder),
+Marcel Müller (@marcelmbn),
+Christoph Plett (@cplett),
+Felix Pultar (@pultar),
+Thomas Rose (@Thomas3R),
+Tim Schramm (@tkschramm),
+Leopold Seidler (@lmseidler),
+Christian Selzer (@chselz),
+Yoel Sevi (@g8j39),
+Philip Turner (@philipturner),
+SY Wang (@Growl1234),
+Daniel Wiczew (@DanielWicz),
+Lukas Wittmann (@lukaswittmann), and
+Shan Yu (@shaneraphel) for contributing to this release.
+
+Find the complete release notes here and the full changelog here.

@@ -223,7 +223,8 @@ def describe_capabilities() -> Dict:
         human_in_the_loop=True,
         notes=(
             "Backend 'mock' produces synthetic numbers for control-flow testing; "
-            "use 'xtb' or 'cp2k' for real physics. Materials Project access "
+            "use 'xtb' (isolated molecules only) or 'cp2k' (anything, required "
+            "for crystals and slabs) for real physics. Materials Project access "
             "requires mp-api and an API key. Expensive tasks (and the cp2k "
             "backend) require human approval by default; call "
             "set_approval_policy(...) to tune this."
@@ -234,7 +235,8 @@ def describe_capabilities() -> Dict:
 def set_backend(backend: str) -> Dict:
     """Set the global compute backend for subsequent calculations.
 
-    backend must be one of 'mock', 'xtb', or 'cp2k'.
+    backend must be one of 'mock', 'xtb', or 'cp2k'. 'xtb' handles isolated
+    molecules only; crystals and slabs need 'cp2k'.
     """
     if backend not in ("mock", "xtb", "cp2k"):
         return _err("set_backend", f"unknown backend '{backend}'")
@@ -366,7 +368,7 @@ def _payload_from_atoms(atoms) -> Dict:
         "symbols": atoms.get_chemical_symbols(),
         "positions": atoms.get_positions().tolist(),
         "cell": atoms.cell.array.tolist() if any(atoms.get_pbc()) else None,
-        "pbc": list(atoms.get_pbc()),
+        "pbc": [bool(p) for p in atoms.get_pbc()],
         "formula": atoms.get_chemical_formula(),
         "natoms": len(atoms),
     }
@@ -475,6 +477,15 @@ def prepare_neb_endpoints(start: Dict,
     except Exception as exc:  # noqa: BLE001
         return _err("prepare_neb_endpoints", f"{type(exc).__name__}: {exc}")
 
+    # Find out now, not after the user has edited two structures, whether the
+    # backend can handle this system.
+    if relax:
+        try:
+            calc._safe_cleanup(calc.make_calculator(
+                r, backend=backend, charge=charge, multiplicity=multiplicity))
+        except Exception as exc:  # noqa: BLE001
+            return _err("prepare_neb_endpoints", f"{type(exc).__name__}: {exc}")
+
     # A dedicated per-reaction folder so start.xyz / end.xyz (and later the NEB
     # files) live together and are easy for the user to find and name.
     reaction_dir = stage_dir or _editor.new_reaction_dir()
@@ -515,11 +526,15 @@ def prepare_neb_endpoints(start: Dict,
     endpoint_energies = None
     relaxed = False
     if relax:
-        rp, pp = _editor.optimize_endpoints(
-            [reactant, product], backend=backend, fmax=fmax, max_steps=max_steps,
-            charge=charge, multiplicity=multiplicity,
-            fix_bonds_per_frame=[fix_bonds, fix_bonds] if fix_bonds else None,
-        )
+        try:
+            rp, pp = _editor.optimize_endpoints(
+                [reactant, product], backend=backend, fmax=fmax,
+                max_steps=max_steps, charge=charge, multiplicity=multiplicity,
+                fix_bonds_per_frame=[fix_bonds, fix_bonds] if fix_bonds else None,
+            )
+        except Exception as exc:  # noqa: BLE001
+            return _err("prepare_neb_endpoints", f"{type(exc).__name__}: {exc}",
+                        start_file=round1.path, end_file=round2.path)
         try:
             e_r = calc.single_point(rp, backend=backend, charge=charge,
                                     multiplicity=multiplicity)["energy_eV"]
@@ -574,7 +589,7 @@ def summarize_structure(structure: Dict) -> Dict:
         "natoms": len(atoms),
         "symbols": atoms.get_chemical_symbols(),
         "cell": atoms.cell.array.tolist(),
-        "pbc": list(atoms.get_pbc()),
+        "pbc": [bool(p) for p in atoms.get_pbc()],
     }
     try:
         if any(atoms.get_pbc()):
@@ -798,7 +813,7 @@ def set_pbc(structure: Dict, pbc: List[bool], vacuum: Optional[float] = None) ->
         cell = atoms.cell.array.copy()
         for i, on in enumerate(pbc):
             if not on:
-                extent = atoms.positions[:, i].ptp() if len(atoms) else 0.0
+                extent = float(np.ptp(atoms.positions[:, i])) if len(atoms) else 0.0
                 needed = max(float(vacuum), 0.0) + extent
                 if cell[i, i] > 0 and cell[i, i] < needed:
                     cell[i, i] = needed
@@ -823,8 +838,8 @@ def set_pbc(structure: Dict, pbc: List[bool], vacuum: Optional[float] = None) ->
         "vacuum_A": vacuum,
         "cell_lengths_A": [round(float(x), 4) for x in lengths],
         "note": (
-            "pbc set; for an x,y-periodic slab the CP2K backend now uses "
-            "PERIODIC XY and surface-dipole correction automatically."
+            "pbc set; for a neutral slab the CP2K backend uses a 3D-periodic "
+            "cell with the surface-dipole correction along the vacuum axis."
         ),
     })
     return _ok(**payload)

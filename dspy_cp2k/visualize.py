@@ -47,8 +47,6 @@ def _has_module(name: str) -> bool:
 def _has_display() -> bool:
     if os.environ.get("DISPLAY"):
         return True
-    if os.name == "posix" and Path("/tmp/.X11-unix").exists():
-        return True
     if os.environ.get("WAYLAND_DISPLAY"):
         return True
     return False
@@ -59,9 +57,7 @@ def available_backends() -> List[str]:
     usable = ["text", "file"]  # always available
     if _has_module("ase"):
         # The `ase gui` script needs a display.
-        import shutil
-
-        if shutil.which("ase") and _has_display():
+        if _has_display():
             usable.append("ase_gui")
     if _has_module("nglview"):
         usable.append("nglview")
@@ -156,7 +152,7 @@ def show_structure(atoms, backend: Optional[str] = None, *, title: str = "",
         except Exception:  # noqa: BLE001
             pass
         backend = "text"
-        shown = True
+        shown = False
 
     return {
         "backend": backend,
@@ -191,6 +187,7 @@ def _write_xyz(atoms, title: str, outdir: Optional[str]) -> str:
     from ase.io import write as ase_write
 
     outdir = outdir or tempfile.mkdtemp(prefix="dspy_vis_")
+    os.makedirs(outdir, exist_ok=True)
     safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in (title or "structure"))
     path = os.path.join(outdir, f"{safe or 'structure'}.xyz")
     ase_write(path, atoms)
@@ -212,14 +209,19 @@ def _structure_text(atoms, title: str = "") -> str:
 
 def _show_ase_gui(atoms, title: str, outdir: Optional[str]):
     # `ase gui` is a separate process; we launch it non-blocking on the temp xyz.
-    import shutil
     import subprocess
+    import sys
+    import time
 
     path = _write_xyz(atoms, title, outdir)
-    exe = shutil.which("ase")
-    if exe is None:
-        raise RuntimeError("`ase` command not found on $PATH")
-    subprocess.Popen([exe, "gui", path])
+    # This interpreter's ASE: an `ase` on $PATH may belong to another one.
+    # Start in the file's folder so ASE-GUI's Save dialog opens there.
+    proc = subprocess.Popen([sys.executable, "-m", "ase", "gui", path],
+                            cwd=os.path.dirname(os.path.abspath(path)),
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.5)
+    if proc.poll() not in (None, 0):
+        raise RuntimeError("ASE-GUI could not open a window")
     return True, path, "launched `ase gui` (non-blocking)"
 
 
@@ -261,6 +263,7 @@ def _show_matplotlib(atoms, title: str, outdir: Optional[str]):
     from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 
     outdir = outdir or tempfile.mkdtemp(prefix="dspy_vis_")
+    os.makedirs(outdir, exist_ok=True)
     positions = atoms.get_positions()
     fig = plt.figure(figsize=(6, 6))
     ax = fig.add_subplot(111, projection="3d")

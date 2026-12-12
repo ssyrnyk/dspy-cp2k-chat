@@ -13,12 +13,16 @@ import shutil
 import numpy as np
 import pytest
 
-from dspy_cp2k import configure, tools
+from ase import Atoms
+from ase.calculators.calculator import CalculatorSetupError
+
+from dspy_cp2k import calculations, configure, get_config, tools
 from dspy_cp2k.calculator import (
     CP2KCalculator,
     CP2KSECTIONS,
     MockCalculator,
     XTBCalculator,
+    XTBError,
     make_calculator,
 )
 from dspy_cp2k.harness import ScriptedAgent, Step, dspy_available, tool_manifest
@@ -54,7 +58,8 @@ def test_make_calculator_selects_backend():
     atoms = sources.fetch_sample("Si").atoms
     assert isinstance(make_calculator(atoms, backend="mock"), MockCalculator)
     assert isinstance(make_calculator(atoms, backend="cp2k"), CP2KCalculator)
-    assert isinstance(make_calculator(atoms, backend="xtb"), XTBCalculator)
+    water = sources.fetch_sample("H2O").atoms
+    assert isinstance(make_calculator(water, backend="xtb"), XTBCalculator)
     with pytest.raises(ValueError):
         make_calculator(atoms, backend="nonsense")
 
@@ -109,7 +114,7 @@ def test_list_samples():
     assert "Si" in samples and "GaN" in samples
 
 
-@pytest.mark.parametrize("name", ["Si", "GaN", "Cu", "TiO2", "Pt"])
+@pytest.mark.parametrize("name", ["Si", "GaN", "Cu", "TiO2", "Pt", "H2O"])
 def test_fetch_sample_builds_atoms(name):
     rec = sources.fetch_sample(name)
     assert len(rec.atoms) > 0
@@ -314,14 +319,14 @@ def test_wait_for_saved_edit_detects_stale(tmp_path):
     m0 = editor._mtime(str(p))
 
     assert editor._wait_for_saved_edit(
-        str(p), exported_mtime=m0, prompt="", prompter=lambda _p: None) is False
+        str(p), exported_mtime=m0, prompt="", prompter=lambda _p: None) is None
 
     def save(_p):
         time.sleep(0.01)
         write(str(p), Atoms("H2", positions=[[0, 0, 0], [0.80, 0, 0]]))
 
     assert editor._wait_for_saved_edit(
-        str(p), exported_mtime=m0, prompt="", prompter=save) is True
+        str(p), exported_mtime=m0, prompt="", prompter=save) == str(p)
 
 
 def _nudge(atoms, idx, dz, write, path):
@@ -368,7 +373,7 @@ def test_dspy_available_is_bool():
 # --------------------------------------------------------------------------- #
 @pytest.mark.skipif(not HAS_XTB, reason="xtb binary not on $PATH")
 def test_xtb_single_point_real():
-    rec = tools.fetch_structure("Si", source="sample")
+    rec = tools.fetch_structure("H2O", source="sample")
     out = tools.run_single_point(rec, backend="xtb")
     assert out["ok"]
     assert isinstance(out["energy_eV"], float)
@@ -377,7 +382,189 @@ def test_xtb_single_point_real():
 
 @pytest.mark.skipif(not HAS_XTB, reason="xtb binary not on $PATH")
 def test_xtb_optimization_lowers_energy():
-    rec = tools.fetch_structure("Si", source="sample")
+    rec = tools.fetch_structure("H2O", source="sample")
     out = tools.run_optimize_geometry(rec, backend="xtb", fmax=0.2, max_steps=30)
     assert out["ok"]
     assert out["energy_final_eV"] <= out["energy_initial_eV"] + 1e-6
+
+
+# --------------------------------------------------------------------------- #
+#  Backends refuse what they cannot do
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize("pbc", [(1, 1, 1), (1, 1, 0), (0, 0, 1)])
+def test_xtb_refuses_periodic_systems(pbc):
+    atoms = sources.fetch_sample("H2O").atoms
+    atoms.set_cell([8, 8, 8])
+    calc = XTBCalculator(atoms)      # still isolated here
+    atoms.set_pbc(pbc)
+    with pytest.raises(CalculatorSetupError, match="isolated molecules only"):
+        XTBCalculator(atoms)
+    atoms.calc = calc                # ... and it is checked again when used
+    with pytest.raises(CalculatorSetupError, match="isolated molecules only"):
+        atoms.get_potential_energy()
+
+
+@pytest.mark.parametrize("call", [
+    lambda s: tools.run_single_point(s, backend="xtb"),
+    lambda s: tools.run_optimize_geometry(s, backend="xtb"),
+    lambda s: tools.run_neb_transition_state(s, s, backend="xtb"),
+    lambda s: tools.prepare_neb_endpoints(s, backend="xtb"),
+    lambda s: tools.run_converge_kpoints(s, backend="xtb"),
+])
+def test_xtb_refusal_reaches_the_tools(call):
+    set_auto = tools.set_approval_policy
+    set_auto(auto_approve=True)
+    try:
+        out = call(tools.fetch_structure("Si", source="sample"))
+    finally:
+        set_auto(auto_approve=False)
+    assert out["ok"] is False
+    assert "does not support" in out["error"] or "isolated" in out["error"]
+
+
+def test_xtb_refuses_cutoff_scan():
+    with pytest.raises(CalculatorSetupError, match="cutoff"):
+        calculations.converge_cutoff(sources.fetch_sample("H2O").atoms, backend="xtb")
+
+
+def test_xtb_refuses_unknown_method():
+    with pytest.raises(CalculatorSetupError, match="unknown xtb method"):
+        XTBCalculator(method="PM7")
+
+
+def test_xtb_uses_configured_method():
+    before = get_config().default_xtb_method
+    configure(default_xtb_method="GFN1-xTB")
+    try:
+        assert XTBCalculator()._gfn_flag() == ["--gfn", "1"]
+    finally:
+        configure(default_xtb_method=before)
+
+
+@pytest.mark.parametrize("backend", ["mock", "xtb", "cp2k"])
+def test_typos_in_settings_are_refused(backend):
+    with pytest.raises(CalculatorSetupError, match="cutof"):
+        make_calculator(sources.fetch_sample("H2O").atoms, backend=backend, cutof=1)
+
+
+def test_xtb_failure_does_not_reuse_old_results(tmp_path):
+    # Succeeds once, then fails: the second energy must not be the first one's.
+    script = tmp_path / "xtb"
+    script.write_text(
+        "#!/bin/sh\n"
+        "[ -e ran ] && exit 1\n"
+        "touch ran\n"
+        "printf '1\\n-0.5\\n0.0\\n0.0\\n0.0\\n' > xtbjob.engrad\n")
+    script.chmod(0o755)
+    atoms = Atoms("H", [[0, 0, 0]])
+    atoms.calc = XTBCalculator(atoms, binary=str(script))
+    assert atoms.get_potential_energy() == pytest.approx(-13.6057, abs=1e-3)
+    atoms.positions[0, 0] = 1.0
+    with pytest.raises(XTBError):
+        atoms.get_potential_energy()
+
+
+def test_scans_pass_on_the_mock_warning():
+    out = calculations.converge_kpoints(sources.fetch_sample("Si").atoms,
+                                        backend="mock", grids=[1, 2])
+    assert any("synthetic" in w for w in out["warnings"])
+
+
+@pytest.mark.parametrize("name", ["Cu", "Pt"])
+def test_metal_samples_have_cp2k_kinds(name):
+    assert f"&KIND {name}" in CP2KSECTIONS.kinds_for([name])
+
+
+def _scripted(answers, actions=None):
+    """A terminal: returns answers in turn; runs actions[i] before answer i."""
+    answers, actions, seen = list(answers), dict(actions or {}), []
+
+    def ask(prompt):
+        seen.append(prompt)
+        i = len(seen) - 1
+        if i in actions:
+            actions[i]()
+        return answers.pop(0)
+    ask.seen = seen
+    return ask
+
+
+def test_a_save_under_another_name_is_found_and_confirmed(tmp_path):
+    import time
+    from ase import Atoms
+    from ase.io import write
+    from dspy_cp2k import editor
+
+    p = tmp_path / "slab.traj"
+    write(str(p), Atoms("Cu"))
+    m0 = editor._mtime(str(p))
+    time.sleep(0.01)
+
+    def save_elsewhere():
+        write(str(tmp_path / "end.xyz"), Atoms("CuCO"))
+    ask = _scripted(["ok thats fine", "", "y"], {1: save_elsewhere})
+    got = editor._wait_for_saved_edit(str(p), exported_mtime=m0, prompt="go",
+                                      ask=ask)
+    assert got == str(tmp_path / "end.xyz")
+    assert "Press Enter once you have saved" in ask.seen[1]   # a hint, not a check
+    assert "Found end.xyz" in ask.seen[2]
+
+
+def test_skip_and_nothing_saved(tmp_path):
+    from ase import Atoms
+    from ase.io import write
+    from dspy_cp2k import editor
+
+    p = tmp_path / "slab.traj"
+    write(str(p), Atoms("Cu"))
+    m0 = editor._mtime(str(p))
+    ask = _scripted(["", "skip"])
+    assert editor._wait_for_saved_edit(str(p), exported_mtime=m0, prompt="",
+                                       ask=ask) is None
+    assert "Nothing new is saved in" in ask.seen[1] and str(tmp_path) in ask.seen[1]
+
+
+def test_edit_folders_live_with_the_runs(tmp_path, monkeypatch):
+    from dspy_cp2k import configure, editor
+    configure(workdir=str(tmp_path / "calc"))
+    d = editor.new_reaction_dir(prefix="cu111")
+    assert d.startswith(str(tmp_path / "calc" / "edits" / "cu111_"))
+
+
+def test_colour_only_when_wanted(monkeypatch):
+    from dspy_cp2k import style
+    card = "-----\n[1/2]  SPIN      (w)\n-----\n  charge = 0\n\n  Why:    because\n  CHECK:  x"
+    monkeypatch.setenv("DSPY_CP2K_COLOR", "0")
+    assert style.card(card) == card and style.plan(card) == card
+    monkeypatch.setenv("DSPY_CP2K_COLOR", "1")
+    painted = style.card(card)
+    assert "\x1b[" in painted
+    assert __import__("re").sub(r"\x1b\[[0-9;]*m", "", painted) == card  # same words
+    monkeypatch.delenv("DSPY_CP2K_COLOR")
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert style.paint("x", "red") == "x"
+
+
+def test_a_failed_calculation_is_not_retried_with_fire(monkeypatch, tmp_path):
+    from ase.build import molecule
+    from ase.calculators.emt import EMT
+    from dspy_cp2k import calculations
+    from dspy_cp2k.calculator import CP2KError
+
+    class Flaky(EMT):
+        calls = 0
+
+        def calculate(self, *args, **kwargs):
+            Flaky.calls += 1
+            if Flaky.calls > 3:
+                raise CP2KError("SCF run NOT converged")
+            super().calculate(*args, **kwargs)
+        calc_result = lambda self: None  # noqa: E731
+        cleanup = lambda self: None      # noqa: E731
+
+    monkeypatch.setattr(calculations, "make_calculator", lambda atoms, **kw: Flaky())
+    traj = tmp_path / "optimization.traj"
+    with pytest.raises(CP2KError):
+        calculations.optimize_geometry(molecule("H2O"), backend="mock",
+                                       trajectory=str(traj))
+    assert not (tmp_path / "optimization_FIRE.traj").exists()

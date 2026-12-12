@@ -191,9 +191,10 @@ class InteractivePrompter(Prompter):
                 reason="no interactive TTY available; failing safe (deny)",
                 approver=self.name,
             )
-        print("\n" + "=" * 70)
-        print("APPROVAL REQUESTED")
-        print("=" * 70)
+        from . import style
+        print("\n" + style.paint("=" * 70, "yellow"))
+        print(style.paint("APPROVAL REQUESTED", "bold", "yellow"))
+        print(style.paint("=" * 70, "yellow"))
         print(f"  task      : {request.get('task')}")
         print(f"  backend   : {request.get('backend')}")
         print(f"  reason    : {request.get('reason')}")
@@ -206,12 +207,13 @@ class InteractivePrompter(Prompter):
         vis = request.get("visualization")
         if vis:
             print(f"  shown via : {vis.get('backend')}  files={vis.get('files')}")
+        from . import style
         if request.get("text"):
             print("-" * 70)
-            print(request["text"])
+            print(style.plan(request["text"]))
         print("-" * 70)
         try:
-            answer = input("Proceed? [y/N] ").strip().lower()
+            answer = input(style.prompt("Proceed? [y/N] ")).strip().lower()
         except EOFError:
             return ApprovalDecision(decision="denied", reason="no input (EOF)",
                                     approver=self.name)

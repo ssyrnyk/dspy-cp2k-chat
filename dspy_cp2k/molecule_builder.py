@@ -392,7 +392,7 @@ def _atoms_to_payload(atoms: Atoms) -> Dict:
         "symbols": atoms.get_chemical_symbols(),
         "positions": atoms.get_positions().tolist(),
         "cell": atoms.cell.array.tolist() if any(atoms.get_pbc()) else None,
-        "pbc": list(atoms.get_pbc()),
+        "pbc": [bool(p) for p in atoms.get_pbc()],
         "formula": atoms.get_chemical_formula(),
     }
 

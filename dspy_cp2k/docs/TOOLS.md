@@ -105,8 +105,9 @@ slab = tools.build_surface("GaN", source="materials_project",
 
 Returns the slab payload (`symbols`/`positions`/`cell`/`pbc`/`natoms`) plus
 `miller_indices`, `vacuum_A`, `source_ref`, `bulk_formula`, `note`. With the
-CP2K backend the resulting `pbc=[True,True,False]` automatically produces
-`PERIODIC XY` + surface-dipole correction in the input.
+CP2K backend the resulting `pbc=[True,True,False]` makes a
+neutral slab run in a 3D-periodic cell with the surface-dipole correction along
+the vacuum axis (equivalent to a 2D Poisson solver).
 
 ### `make_supercell(structure, scaling) → dict`
 Scale the cell by an integer vector `[nx, ny, nz]` and replicate the atoms. This
@@ -224,8 +225,10 @@ One-shot energy + forces. Returns `energy_eV`, `fmax_eV_per_A`, `forces`,
 
 ### `run_optimize_geometry(structure, backend=None, fmax=0.05, max_steps=200,
                            freeze_indices=None, charge=0, multiplicity=1) → dict`
-Relax positions at fixed cell. `freeze_indices` holds atoms fixed (e.g. bottom
-slab layers). Falls back from BFGS to FIRE automatically if BFGS diverges.
+Relax positions at fixed cell with ASE's BFGS. `freeze_indices` holds atoms fixed
+(e.g. bottom slab layers). If BFGS fails numerically it restarts from the initial
+geometry with FIRE and says so in `warnings`. In a draft the agent proposes BFGS
+or FIRE as part of the optimization setting.
 Returns `energy_initial_eV`, `energy_final_eV`, `fmax_eV_per_A`, `converged`,
 `steps`, `positions`, `cell`, `symbols`, `warnings`.
 
